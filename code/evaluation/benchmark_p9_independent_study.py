@@ -56,8 +56,10 @@ def compute_dice_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray) -> float:
 
 def compute_betti0_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray, min_size: int = 20) -> tuple:
     s = np.ones((3, 3, 3), dtype=bool)
-    p_labeled, p_num = label(pred_mask, structure=s)
-    g_labeled, g_num = label(gt_mask, structure=s)
+    p_arr = np.asarray(pred_mask, dtype=bool).squeeze()
+    g_arr = np.asarray(gt_mask, dtype=bool).squeeze()
+    p_labeled, p_num = label(p_arr, structure=s)
+    g_labeled, g_num = label(g_arr, structure=s)
     if min_size <= 1:
         p_b0, g_b0 = p_num, g_num
     else:

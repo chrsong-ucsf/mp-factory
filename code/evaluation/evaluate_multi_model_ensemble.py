@@ -173,7 +173,8 @@ def compute_betti_0(binary_mask, min_size: int = 20):
     1-voxel artifacts from artificially inflating topological component counts.
     Uses 26-connectivity for 3D abdominal anatomy.
     """
-    if not np.any(binary_mask):
+    binary_mask = np.asarray(binary_mask, dtype=bool).squeeze()
+    if binary_mask.ndim != 3 or not np.any(binary_mask):
         return 0
     from scipy.ndimage import generate_binary_structure
     s = generate_binary_structure(3, 3)

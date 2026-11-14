@@ -44,9 +44,9 @@ def process_subject(row_dict, consensus_dir, mednext_dir, swin_dir, min_size=20)
         return row_dict
 
     try:
-        cons_data = nib.load(cons_path).get_fdata().astype(np.uint8)
-        mednext_data = nib.load(mednext_path).get_fdata().astype(np.uint8)
-        swin_data = nib.load(swin_path).get_fdata().astype(np.uint8)
+        cons_data = np.asarray(nib.load(cons_path).get_fdata(), dtype=np.uint8).squeeze()
+        mednext_data = np.asarray(nib.load(mednext_path).get_fdata(), dtype=np.uint8).squeeze()
+        swin_data = np.asarray(nib.load(swin_path).get_fdata(), dtype=np.uint8).squeeze()
 
         max_betti_diff = 0
         total_fg_components = 0

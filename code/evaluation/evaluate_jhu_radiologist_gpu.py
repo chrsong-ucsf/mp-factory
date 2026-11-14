@@ -163,7 +163,8 @@ def compute_gpu_tensor_metrics(gt_tensor, pred_tensor, label_id):
 
 def compute_betti_0(binary_mask_np, min_size: int = 20):
     """Compute 0th Betti number (number of 3D connected components)."""
-    if not np.any(binary_mask_np):
+    binary_mask_np = np.asarray(binary_mask_np, dtype=bool).squeeze()
+    if binary_mask_np.ndim != 3 or not np.any(binary_mask_np):
         return 0
     from scipy.ndimage import generate_binary_structure
     s = generate_binary_structure(3, 3)
