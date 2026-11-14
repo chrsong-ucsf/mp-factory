@@ -531,7 +531,7 @@ def evaluate_subject(subject_id, model_files, model_names, out_dir):
                 m_t = torch.tensor(m_clamped, dtype=torch.long, device=device)
                 t = torch.zeros((5,) + m.shape, dtype=torch.float32, device=device)
                 t.scatter_(0, m_t.unsqueeze(0), 1.0)
-                supp_arr = (m_clamped > 0).astype(np.uint8)
+                supp_arr = np.ones(ref_shape, dtype=np.uint8)
 
             if supp_arr is None:
                 supp_arr = np.ones(ref_shape, dtype=np.uint8)
@@ -598,8 +598,13 @@ def evaluate_subject(subject_id, model_files, model_names, out_dir):
         res['uncertainty_sha256'] = unc_sha
         res['input_fingerprint'] = compute_input_fingerprint(subject_id, model_files, model_names=model_names)
 
-        res['mean_uncertainty'] = round(float(np.mean(uncertainty_map)), 4)
-        res['max_uncertainty'] = round(float(np.max(uncertainty_map)), 4)
+        valid_unc = uncertainty_map[consensus_support > 0]
+        if len(valid_unc) > 0:
+            res['mean_uncertainty'] = round(float(np.mean(valid_unc)), 4)
+            res['max_uncertainty'] = round(float(np.max(valid_unc)), 4)
+        else:
+            res['mean_uncertainty'] = 0.0
+            res['max_uncertainty'] = 0.0
 
         # 4. Metric Audit per organ against Consensus
         eval_dices = []
