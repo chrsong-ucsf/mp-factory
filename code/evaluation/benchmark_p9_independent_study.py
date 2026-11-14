@@ -66,18 +66,21 @@ def compute_hd95_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray, spacing=(1.0,
     Physical surface-to-surface 95th percentile Hausdorff Distance (HD95).
     Extracts 3D boundary shells to prevent interior voxel dilution.
     """
-    if np.sum(pred_mask) == 0 or np.sum(gt_mask) == 0:
+    pred_bool = pred_mask.astype(bool)
+    gt_bool = gt_mask.astype(bool)
+
+    if np.sum(pred_bool) == 0 or np.sum(gt_bool) == 0:
         return float("nan")
 
     from scipy.ndimage import binary_erosion, generate_binary_structure
     s = generate_binary_structure(3, 1)
-    pred_border = pred_mask ^ binary_erosion(pred_mask, structure=s)
-    gt_border = gt_mask ^ binary_erosion(gt_mask, structure=s)
+    pred_border = pred_bool ^ binary_erosion(pred_bool, structure=s)
+    gt_border = gt_bool ^ binary_erosion(gt_bool, structure=s)
 
     if np.sum(pred_border) == 0:
-        pred_border = pred_mask
+        pred_border = pred_bool
     if np.sum(gt_border) == 0:
-        gt_border = gt_mask
+        gt_border = gt_bool
 
     dt_gt = distance_transform_edt(~gt_border, sampling=spacing)
     dt_pred = distance_transform_edt(~pred_border, sampling=spacing)

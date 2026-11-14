@@ -171,6 +171,8 @@ def compute_betti_0(binary_mask_np):
 
 def compute_hd95_fast(gt_mask_np, pred_mask_np, voxel_spacing=(1.5, 1.5, 2.0)):
     """Fast EDT-based 95th Percentile Hausdorff Distance with bounding box cropping."""
+    gt_mask_np = np.asarray(gt_mask_np, dtype=bool)
+    pred_mask_np = np.asarray(pred_mask_np, dtype=bool)
     if not np.any(gt_mask_np) or not np.any(pred_mask_np):
         return np.nan
     if np.array_equal(gt_mask_np, pred_mask_np):

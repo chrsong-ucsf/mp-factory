@@ -176,9 +176,10 @@ def compute_betti_0(binary_mask):
 
 def get_border_and_edt(mask, voxel_spacing):
     """Compute surface border and Euclidean Distance Transform (sampling=voxel_spacing)."""
-    if not np.any(mask):
+    mask_b = np.asarray(mask, dtype=bool)
+    if not np.any(mask_b):
         return None, None
-    border = mask ^ binary_erosion(mask)
+    border = mask_b ^ binary_erosion(mask_b)
     if not np.any(border):
         return None, None
     dt = distance_transform_edt(~border, sampling=voxel_spacing)
