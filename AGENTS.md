@@ -205,4 +205,7 @@ sbatch code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch
 - **Proactive Specialized Subagents (PERMISSION GRANTED):**
   - **Proactively define and spin up specialized subagents** (`define_subagent` and `invoke_subagent`) whenever a repetitive, intensive, multi-step, or heavy background task is needed (e.g. codebase AST indexing, knowledge graph synchronization, dataset integrity auditing, log analysis, parallel sweeps, evaluation monitoring, or batch data preprocessing).
   - Do not hesitate or wait for explicit manual requests before delegating heavy or repetitive tasks to specialized subagents. Equip each subagent with an appropriate domain-specific role, system prompt, and required tool permissions so they can operate autonomously in the background and report back upon completion.
+- **No Wasteful Polling Timers (Token & Turn Efficiency):**
+  - **Do NOT schedule short one-shot timers or recurring cron triggers (e.g. via the `schedule` tool) to poll or wait on Slurm jobs, background processes, or log files.**
+  - Setting short wake-up timers repeatedly triggers model turns and consumes tokens pointlessly. When a Slurm job or long-running process is dispatched, report the submission details, job ID, and expected log paths, or proceed immediately with other independent tasks. Never set intermediate timers to poll running jobs.
 
