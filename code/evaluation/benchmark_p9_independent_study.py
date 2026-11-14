@@ -54,10 +54,15 @@ def compute_dice_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray) -> float:
     return float((2.0 * inter) / (gt_sum + pred_sum + 1e-6))
 
 
-def compute_betti0_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray) -> tuple:
+def compute_betti0_numpy(pred_mask: np.ndarray, gt_mask: np.ndarray, min_size: int = 20) -> tuple:
     s = np.ones((3, 3, 3), dtype=bool)
-    _, p_b0 = label(pred_mask, structure=s)
-    _, g_b0 = label(gt_mask, structure=s)
+    p_labeled, p_num = label(pred_mask, structure=s)
+    g_labeled, g_num = label(gt_mask, structure=s)
+    if min_size <= 1:
+        p_b0, g_b0 = p_num, g_num
+    else:
+        p_b0 = int(np.sum(np.bincount(p_labeled.ravel())[1:] >= min_size)) if p_num > 0 else 0
+        g_b0 = int(np.sum(np.bincount(g_labeled.ravel())[1:] >= min_size)) if g_num > 0 else 0
     return int(p_b0), int(g_b0), int(abs(p_b0 - g_b0))
 
 

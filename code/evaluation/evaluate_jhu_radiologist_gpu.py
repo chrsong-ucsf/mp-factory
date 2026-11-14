@@ -161,12 +161,17 @@ def compute_gpu_tensor_metrics(gt_tensor, pred_tensor, label_id):
     }
 
 
-def compute_betti_0(binary_mask_np):
+def compute_betti_0(binary_mask_np, min_size: int = 20):
     """Compute 0th Betti number (number of 3D connected components)."""
     if not np.any(binary_mask_np):
         return 0
-    _, num_features = label(binary_mask_np)
-    return int(num_features)
+    from scipy.ndimage import generate_binary_structure
+    s = generate_binary_structure(3, 3)
+    labeled, num_features = label(binary_mask_np, structure=s)
+    if min_size <= 1 or num_features <= 1:
+        return int(num_features)
+    counts = np.bincount(labeled.ravel())[1:]
+    return int(np.sum(counts >= min_size))
 
 
 def compute_hd95_fast(gt_mask_np, pred_mask_np, voxel_spacing=(1.5, 1.5, 2.0)):

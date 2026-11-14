@@ -166,12 +166,22 @@ def triage_case(mean_consensus_dice, mean_inter_model_dice, max_betti_diff,
     return category, TRIAGE_ACTIONS[category]
 
 
-def compute_betti_0(binary_mask):
-    """Compute 0th Betti number (number of 3D connected components)."""
+def compute_betti_0(binary_mask, min_size: int = 20):
+    """Compute 0th Betti number (number of 3D connected components).
+    
+    Filters out noise specks smaller than min_size voxels to prevent spurious
+    1-voxel artifacts from artificially inflating topological component counts.
+    Uses 26-connectivity for 3D abdominal anatomy.
+    """
     if not np.any(binary_mask):
         return 0
-    _, num_features = label(binary_mask)
-    return int(num_features)
+    from scipy.ndimage import generate_binary_structure
+    s = generate_binary_structure(3, 3)
+    labeled, num_features = label(binary_mask, structure=s)
+    if min_size <= 1 or num_features <= 1:
+        return int(num_features)
+    counts = np.bincount(labeled.ravel())[1:]
+    return int(np.sum(counts >= min_size))
 
 
 def get_border_and_edt(mask, voxel_spacing):
