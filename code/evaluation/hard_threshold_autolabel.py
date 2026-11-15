@@ -206,8 +206,8 @@ def autolabel_subject(subject_id, data_dir, consensus_dir, out_dir, overwrite=Fa
         # conflicting foreground voxels: human has an organ label, consensus does NOT match
         conflict = fg_mask & (human_arr != cons_arr)
         if supp_arr is not None:
-            # Out-of-support regions cannot supervise training
-            conflict = conflict | (supp_arr == 0)
+            # Only out-of-support FOREGROUND voxels are masked to ignore (background remains 0)
+            conflict = conflict | (fg_mask & (supp_arr == 0))
 
         n_ignore = int(conflict.sum())
         pct_ignore = round((n_ignore / n_fg * 100.0) if n_fg > 0 else 0.0, 2)

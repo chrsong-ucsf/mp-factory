@@ -51,7 +51,8 @@ python -u /mnt/scratch/user/chrsong/mp-factory/code/evaluation/hard_threshold_au
     --out_dir "${AUTOLABEL_DIR}" \
     --audit_csv "${AUDIT_CSV}" \
     --out_csv "${OUT_CSV}" \
-    --num_workers "${SLURM_CPUS_PER_TASK:-16}"
+    --num_workers "${SLURM_CPUS_PER_TASK:-16}" \
+    --overwrite
 
 echo "====================================================================="
 echo "  Merge & Autolabeling completed successfully at $(date)"

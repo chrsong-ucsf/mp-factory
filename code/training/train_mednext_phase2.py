@@ -713,7 +713,6 @@ def main():
     best_ckpt_path = os.path.join(args.out_dir, "best_mednext_phase2.pt")
     last_ckpt_path = os.path.join(args.out_dir, "last_mednext_phase2.pt")
 
-    import hashlib
     _script_hash = hashlib.md5(open(__file__, "rb").read()).hexdigest()[:8]
     log(f"\n[Phase 2] Starting training (epochs {args.start_epoch} -> {args.epochs})...")
     log(f"[Phase 2] Script hash: {_script_hash}  (must match local: run git log --oneline -1 to verify cluster pulled latest)\n")
