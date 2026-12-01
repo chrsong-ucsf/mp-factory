@@ -21,22 +21,26 @@ export PYTHONUNBUFFERED=1
 BASE_DIR="/mnt/scratch/user/chrsong/mp-factory"
 LOGS_DIR="${BASE_DIR}/logs"
 REPORT_DIR="${BASE_DIR}/results/project10/evaluation_reports"
+FAKE_DIR="${SYNTH_OUT_DIR:-${BASE_DIR}/results/project10/synthetic_volumes_v2}"
+REAL_DIR="${REAL_VOL_DIR:-${BASE_DIR}/results/project10/registered_volumes}"
+OUT_CSV="${SYNTH_METRICS_CSV:-${REPORT_DIR}/synthesis_metrics_v2.csv}"
 
 mkdir -p "${LOGS_DIR}"
 mkdir -p "${REPORT_DIR}"
 
 echo "====================================================================="
-echo "  Project 10 Multiphase Synthesis Evaluation Pipeline (8 GPUs)"
-echo "  Worker: ${SLURM_ARRAY_TASK_ID} / 8 GPUs"
+echo "  Project 10 Multiphase Synthesis Evaluation Pipeline (8 Workers)"
+echo "  Worker: ${SLURM_ARRAY_TASK_ID} / 8"
 echo "  Date:   $(date)"
-echo "  Output: ${REPORT_DIR}"
+echo "  Input:  ${FAKE_DIR}"
+echo "  Output: ${OUT_CSV}"
 echo "====================================================================="
 
 STATUS=0
 python -u "${BASE_DIR}/code/project10/evaluation/evaluate_synthesis.py" \
-    --fake_dir "${BASE_DIR}/results/project10/synthetic_volumes" \
-    --real_dir "${BASE_DIR}/results/project10/registered_volumes" \
-    --output_csv "${REPORT_DIR}/synthesis_metrics.csv" \
+    --fake_dir "${FAKE_DIR}" \
+    --real_dir "${REAL_DIR}" \
+    --output_csv "${OUT_CSV}" \
     --array_id "${SLURM_ARRAY_TASK_ID}" \
     --total_workers 8 || STATUS=$?
 

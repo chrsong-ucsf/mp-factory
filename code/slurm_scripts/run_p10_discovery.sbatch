@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --partition=community,community_short,cpu
+#SBATCH --qos=hpc_core
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00

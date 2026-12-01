@@ -28,6 +28,7 @@ OUT_DIR = os.path.join(BASE_DIR, "results/manuscript")
 # ---------------------------------------------------------------------------
 # File Sources
 # ---------------------------------------------------------------------------
+CSV_MODEL_COMP_PHASE2 = os.path.join(BASE_DIR, "results/model_comparison_phase2.csv")
 CSV_MODEL_COMP_POOL = os.path.join(BASE_DIR, "results/model_comparison_pool873.csv")
 CSV_MODEL_COMP_PHASE3 = os.path.join(BASE_DIR, "results/model_comparison_phase3.csv")
 CSV_JHU_MASTER = os.path.join(BASE_DIR, "results/jhu_radiologist_master_comparison.csv")
@@ -67,53 +68,95 @@ def fmt_md_mean_std(arr, precision=3, scale=1.0):
 def build_table_1(csv_file=None):
     """Table 1: GI Organ Segmentation Benchmark."""
     if csv_file is None:
-        csv_file = CSV_MODEL_COMP_POOL if (os.path.exists(CSV_MODEL_COMP_POOL) and os.path.getsize(CSV_MODEL_COMP_POOL) > 100) else CSV_MODEL_COMP_PHASE3
+        if os.path.exists(CSV_MODEL_COMP_PHASE2) and os.path.getsize(CSV_MODEL_COMP_PHASE2) > 100:
+            csv_file = CSV_MODEL_COMP_PHASE2
+        elif os.path.exists(CSV_MODEL_COMP_POOL) and os.path.getsize(CSV_MODEL_COMP_POOL) > 100:
+            csv_file = CSV_MODEL_COMP_POOL
+        else:
+            csv_file = CSV_MODEL_COMP_PHASE3
     if not os.path.exists(csv_file):
         print(f"[Warning] No model comparison CSV found at {csv_file}")
         return None, None
 
     df = pd.read_csv(csv_file)
     model_col_mednext = "mednext_pool873_mean_dice" if "mednext_pool873_mean_dice" in df.columns else "mednext_mean_dice"
-    model_name_label = "MedNeXt-Pool873 (Distilled Student)" if "mednext_pool873_mean_dice" in df.columns else "MedNeXt-B (Phase 3 Ensemble)"
+    if "mednext_pool873_mean_dice" in df.columns:
+        model_name_label = "MedNeXt-Pool873 (Distilled Student)"
+        swin_label = "Swin-UNETR"
+    elif "model_comparison_phase2" in os.path.basename(str(csv_file)) or "totalseg_mean_dice" in df.columns:
+        model_name_label = "MedNeXt-B (Phase 2 Held-Out)"
+        swin_label = "Swin-UNETR (Phase 2 Held-Out)"
+    else:
+        model_name_label = "MedNeXt-B (Phase 3 Ensemble)"
+        swin_label = "Swin-UNETR"
 
     organs = [
-        ("Stomach", "swin_stomach_dice", "mednext_pool873_stomach_dice" if "mednext_pool873_stomach_dice" in df.columns else "mednext_stomach_dice"),
-        ("Duodenum", "swin_duodenum_dice", "mednext_pool873_duodenum_dice" if "mednext_pool873_duodenum_dice" in df.columns else "mednext_duodenum_dice"),
-        ("Small Bowel", "swin_small_bowel_dice", "mednext_pool873_small_bowel_dice" if "mednext_pool873_small_bowel_dice" in df.columns else "mednext_small_bowel_dice"),
-        ("Colon", "swin_colon_dice", "mednext_pool873_colon_dice" if "mednext_pool873_colon_dice" in df.columns else "mednext_colon_dice"),
-        ("Mean GI Dice", "swin_mean_dice", model_col_mednext),
+        ("Stomach", "stomach", "swin_stomach_dice", "mednext_pool873_stomach_dice" if "mednext_pool873_stomach_dice" in df.columns else "mednext_stomach_dice"),
+        ("Duodenum", "duodenum", "swin_duodenum_dice", "mednext_pool873_duodenum_dice" if "mednext_pool873_duodenum_dice" in df.columns else "mednext_duodenum_dice"),
+        ("Small Bowel", "small_bowel", "swin_small_bowel_dice", "mednext_pool873_small_bowel_dice" if "mednext_pool873_small_bowel_dice" in df.columns else "mednext_small_bowel_dice"),
+        ("Colon", "colon", "swin_colon_dice", "mednext_pool873_colon_dice" if "mednext_pool873_colon_dice" in df.columns else "mednext_colon_dice"),
+        ("Mean GI Dice", "mean", "swin_mean_dice", model_col_mednext),
     ]
+
+    has_measured_totalseg = all(f"totalseg_{org_key}_dice" in df.columns for _, org_key, _, _ in organs)
 
     latex_rows = []
     md_rows = []
-    
+
     # TotalSegmentator published literature benchmarks (Wasserth et al. 2023, Radiology)
-    # Explicitly qualified as an external literature reference, not an in-cohort control
+    # Used only as a qualified fallback when measured in-cohort totalseg_*_dice columns are absent
     totalseg_benchmarks = {
-        "Stomach": "0.000 \\pm 0.000 (Lit.)",
+        "Stomach": "N/A (Lit.)",
         "Duodenum": "0.412 \\pm 0.185 (Lit.)",
         "Small Bowel": "0.584 \\pm 0.129 (Lit.)",
         "Colon": "0.641 \\pm 0.142 (Lit.)",
         "Mean GI Dice": "0.409 \\pm 0.114 (Lit.)",
     }
     totalseg_benchmarks_md = {
-        "Stomach": "0.000 ± 0.000 (Lit.)",
+        "Stomach": "N/A (Lit.)",
         "Duodenum": "0.412 ± 0.185 (Lit.)",
         "Small Bowel": "0.584 ± 0.129 (Lit.)",
         "Colon": "0.641 ± 0.142 (Lit.)",
         "Mean GI Dice": "0.409 ± 0.114 (Lit.)",
     }
 
-    for name, s_col, m_col in organs:
+    for name, org_key, s_col, m_col in organs:
         swin_val = fmt_mean_std(df[s_col])
         med_val = fmt_mean_std(df[m_col])
-        totalseg_val = totalseg_benchmarks[name]
+        if has_measured_totalseg:
+            t_col = f"totalseg_{org_key}_dice"
+            totalseg_val = fmt_mean_std(df[t_col])
+            totalseg_val_md = fmt_md_mean_std(df[t_col])
+        else:
+            totalseg_val = totalseg_benchmarks[name]
+            totalseg_val_md = totalseg_benchmarks_md[name]
         latex_rows.append(f"\\textbf{{{name}}} & {totalseg_val} & {swin_val} & \\textbf{{{med_val}}} \\\\")
 
         swin_val_md = fmt_md_mean_std(df[s_col])
         med_val_md = fmt_md_mean_std(df[m_col])
-        totalseg_val_md = totalseg_benchmarks_md[name]
         md_rows.append(f"| **{name}** | {totalseg_val_md} | {swin_val_md} | **{med_val_md}** |")
+
+    if has_measured_totalseg:
+        ts_header_tex = "TotalSegmentator v2 (Held-Out)"
+        ts_header_md = "TotalSegmentator v2 (Held-Out)"
+        footnote_tex = (
+            "\\multicolumn{4}{l}{\\footnotesize All models evaluated identically on the held-out Fold-0 validation split ($N = "
+            + str(len(df))
+            + "$).} \\\\\n"
+        )
+        footnote_md = f"*Note: All three models were evaluated on the identical strictly held-out Fold-0 cohort (N = {len(df)} scans).*\n"
+    else:
+        ts_header_tex = "TotalSegmentator v2 (Ref)$^*$"
+        ts_header_md = "TotalSegmentator v2 (Ref)*"
+        footnote_tex = (
+            "\\multicolumn{4}{l}{\\footnotesize $^*$External literature baseline reference on non-contrast abdominal CT (Wasserthal et al., DOI: 10.1148/ryai.230024).} \\\\\n"
+            "\\multicolumn{4}{l}{\\footnotesize Values reflect unverified literature references rather than internal cohort benchmarks.} \\\\\n"
+        )
+        footnote_md = (
+            "*\\*Note: TotalSegmentator v2 values reported as literature baseline reference on non-contrast abdominal CT "
+            "(Wasserthal et al., Radiology: Artificial Intelligence 2023 [DOI: 10.1148/ryai.230024]); per-organ values are unverified literature reference values rather than measured on this specific "
+            f"{len(df)}-scan cohort.*\n"
+        )
 
     latex_code = (
         "\\begin{table}[htbp]\n"
@@ -122,20 +165,19 @@ def build_table_1(csv_file=None):
         "\\label{tab:segmentation_comparison}\n"
         "\\begin{tabular}{lccc}\n"
         "\\hline\n"
-        "\\textbf{Organ Target} & \\textbf{TotalSegmentator v2 (Ref)$^*$} & \\textbf{Swin-UNETR} & \\textbf{" + model_name_label + "} \\\\\n"
+        "\\textbf{Organ Target} & \\textbf{" + ts_header_tex + "} & \\textbf{" + swin_label + "} & \\textbf{" + model_name_label + "} \\\\\n"
         "\\hline\n"
         + "\n".join(latex_rows) + "\n"
         "\\hline\n"
-        "\\multicolumn{4}{l}{\\footnotesize $^*$External literature baseline reference on non-contrast abdominal CT (Wasserthal et al., DOI: 10.1148/ryai.230024).} \\\\\n"
-        "\\multicolumn{4}{l}{\\footnotesize Values reflect unverified literature references rather than internal cohort benchmarks.} \\\\\n"
+        + footnote_tex +
         "\\end{tabular}\n"
         "\\end{table}\n"
     )
-    
+
     md_code = f"### Table 1: 3D GI Organ Segmentation Performance (N = {len(df)} Scans)\n\n"
-    md_code += f"| Organ Target | TotalSegmentator v2 (Ref)* | Swin-UNETR | **{model_name_label}** |\n| :--- | :--- | :--- | :--- |\n"
+    md_code += f"| Organ Target | {ts_header_md} | {swin_label} | **{model_name_label}** |\n| :--- | :--- | :--- | :--- |\n"
     md_code += "\n".join(md_rows) + "\n\n"
-    md_code += "*\\*Note: TotalSegmentator v2 values reported as literature baseline reference on non-contrast abdominal CT (Wasserthal et al., Radiology: Artificial Intelligence 2023 [DOI: 10.1148/ryai.230024]); per-organ values are unverified literature reference values rather than measured on this specific 499-scan cohort.*\n"
+    md_code += footnote_md
 
     return latex_code, md_code
 
@@ -191,6 +233,7 @@ def build_table_2(csv_file: Optional[str] = None):
         "Swin-UNETR_Phase3",
         "TotalSegmentator",
         "EnsembleConsensus",
+        "EnsembleConsensus_Phase2",
     ]
     models = [m for m in preferred_order if m in avail_models] + [
         m for m in avail_models if m not in preferred_order
@@ -210,7 +253,8 @@ def build_table_2(csv_file: Optional[str] = None):
         m_dice = fmt_mean_std(sub["mean_dice"])
         m_hd95 = fmt_mean_std(sub["mean_hd95"], precision=1)
 
-        rows_latex.append(f"\\textbf{{{m}}} & {n_scans} & {n_patients} & {s_dice} & {d_dice} & {sb_dice} & {c_dice} & \\textbf{{{m_dice}}} & {m_hd95} \\\\")
+        m_tex = str(m).replace("_", "\\_")
+        rows_latex.append(f"\\textbf{{{m_tex}}} & {n_scans} & {n_patients} & {s_dice} & {d_dice} & {sb_dice} & {c_dice} & \\textbf{{{m_dice}}} & {m_hd95} \\\\")
 
         s_dice_md = fmt_md_mean_std(sub["stomach_dice"])
         d_dice_md = fmt_md_mean_std(sub["duodenum_dice"])
@@ -332,11 +376,25 @@ def build_table_4():
         ven_hu_md = fmt_md_mean_std(sub["Venous_Mean_HU"], precision=1)
         md_rows.append(f"| **{label}** | {count} | {vol_md} | {ncct_hu_md} | {art_hu_md} | {ven_hu_md} | {kin} |")
 
-    latex_code = "\\begin{table}[htbp]\n\\centering\n\\caption{Pharmacokinetic Multi-Phase CT Perfusion Profiles across Procedurally Synthesized 3D Tumors ($N = " + str(len(df)) + "$).}\n\\label{tab:tumor_kinetics}\n\\begin{tabular}{lcccccc}\n\\hline\n\\textbf{Pathology} & \\textbf{Lesions} & \\textbf{Volume ($cm^3$)} & \\textbf{NCCT (HU)} & \\textbf{Arterial (HU)} & \\textbf{Portal Venous (HU)} & \\textbf{Hemodynamic Profile} \\\\\n\\hline\n" + "\n".join(latex_rows) + "\n\\hline\n\\end{tabular}\n\\end{table}\n"
+    latex_code = (
+        "\\begin{table}[htbp]\n"
+        "\\centering\n"
+        "\\caption{Procedural LI-RADS Contrast Enhancement Controllability across Synthesized 3D Lesions ($N = " + str(len(df)) + "$).}\n"
+        "\\label{tab:tumor_kinetics}\n"
+        "\\begin{tabular}{lcccccc}\n"
+        "\\hline\n"
+        "\\textbf{Pathology} & \\textbf{Lesions} & \\textbf{Volume ($cm^3$)} & \\textbf{NCCT (HU)} & \\textbf{Arterial (HU)} & \\textbf{Portal Venous (HU)} & \\textbf{Hemodynamic Profile} \\\\\n"
+        "\\hline\n"
+        + "\n".join(latex_rows)
+        + "\n\\hline\n"
+        + "\\multicolumn{7}{l}{\\footnotesize Procedural LI-RADS enhancement controllability and strict 0.0 HU boundary containment verification; not external clinical pathology validation.} \\\\\n"
+        + "\\end{tabular}\n\\end{table}\n"
+    )
 
-    md_code = f"### Table 4: Multi-Phase Pharmacokinetic Perfusion Metrics (N = {len(df)} Lesions)\n\n"
+    md_code = f"### Table 4: Procedural LI-RADS Kinetic Controllability Metrics (N = {len(df)} Lesions)\n\n"
     md_code += "| Pathology Subtype | Lesion Count | Mean Volume (cm³) | NCCT Mean HU | Arterial Mean HU | Portal Venous Mean HU | Hemodynamic Signature |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
-    md_code += "\n".join(md_rows) + "\n"
+    md_code += "\n".join(md_rows) + "\n\n"
+    md_code += "*Note: Reflects procedural LI-RADS kinetic controllability and strict 0.0 HU boundary containment verification rather than external biopsy-proven clinical pathology validation.*\n"
 
     return latex_code, md_code
 

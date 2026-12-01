@@ -36,6 +36,7 @@ import shutil
 import tempfile
 import argparse
 import numpy as np
+import pandas as pd
 import torch
 import nibabel as nib
 from torch.utils.data import DataLoader
@@ -779,6 +780,7 @@ def run_single_sweep(
     csv_rows = []
     best_dice = 0.0
     best_epoch = 1
+    best_ckpt_path = os.path.join(n_dir, "best_checkpoint.pt")
 
     for epoch in range(1, epochs + 1):
         # ---- Train ----
@@ -930,7 +932,7 @@ def run_single_sweep(
         model.eval()
         test_records = []
         test_long_records = []
-        test_ds = Dataset(data=test_cases, transform=val_transforms)
+        test_ds = Dataset(data=test_cases, transform=build_transforms(roi_size, is_train=False))
         test_loader = DataLoader(test_ds, batch_size=1, shuffle=False)
 
         with torch.no_grad():
@@ -941,7 +943,7 @@ def run_single_sweep(
                 t_pid = extract_patient_id(t_name)
 
                 t_pred = sliding_window_inference(
-                    inputs=t_img, roi_size=roi_size, sw_batch_size=sw_batch_size, predictor=model
+                    inputs=t_img, roi_size=roi_size, sw_batch_size=1, predictor=model, overlap=0.25
                 )
                 probs = torch.softmax(t_pred, dim=1)
                 preds = torch.argmax(probs, dim=1, keepdim=True)

@@ -2,9 +2,8 @@
 #SBATCH --job-name=gi_active_learning
 #SBATCH --output=/mnt/scratch/user/chrsong/mp-factory/logs/active_learning_%j.out
 #SBATCH --error=/mnt/scratch/user/chrsong/mp-factory/logs/active_learning_%j.err
-#SBATCH --partition=gpu,large_gpu
+#SBATCH --partition=community,community_short,cpu
 #SBATCH --qos=hpc_core
-#SBATCH --gres=gpu:nvidia_l40s:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00

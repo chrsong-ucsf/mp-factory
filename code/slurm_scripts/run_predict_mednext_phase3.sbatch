@@ -20,14 +20,16 @@ export PYTHONUNBUFFERED=1
 mkdir -p /mnt/scratch/user/chrsong/mp-factory/logs
 mkdir -p /mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3_predictions
 
+BEST_FOLD=${BEST_FOLD:-0}
+
 echo "====================================================================="
-echo "  Executing Phase 3 MedNeXt Batch Inference (Worker ${SLURM_ARRAY_TASK_ID}/4)"
+echo "  Executing Phase 3 MedNeXt Batch Inference (Worker ${SLURM_ARRAY_TASK_ID}/4, Fold ${BEST_FOLD})"
 echo "  Date: $(date)"
 echo "====================================================================="
 
 python -u /mnt/scratch/user/chrsong/mp-factory/code/prediction/predict_mednext.py \
     --data_dir  "/mnt/scratch/user/chrsong/mp-factory/CancerVerse_dbox" \
-    --model_path "/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_2/best_mednext_phase2.pt" \
+    --model_path "/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_${BEST_FOLD}/best_mednext_phase2.pt" \
     --out_dir   "/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3_predictions" \
     --model_id B \
     --kernel_size 3 \

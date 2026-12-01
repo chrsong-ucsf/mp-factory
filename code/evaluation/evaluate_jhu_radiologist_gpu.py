@@ -79,8 +79,9 @@ MODEL_LABEL_REMAP = {
     'Swin-UNETR':          {1: 2, 2: 3, 3: 4, 4: 5},
     'Swin-UNETR_Phase2':   {1: 2, 2: 3, 3: 4, 4: 5},
     'Swin-UNETR_Phase3':   {1: 2, 2: 3, 3: 4, 4: 5},
-    'EnsembleConsensus':   {1: 2, 2: 3, 3: 4, 4: 5},
-    'TotalSegmentator':    {6: 2, 19: 3, 18: 4, 20: 5},
+    'EnsembleConsensus':        {1: 2, 2: 3, 3: 4, 4: 5},
+    'EnsembleConsensus_Phase2': {1: 2, 2: 3, 3: 4, 4: 5},
+    'TotalSegmentator':         {6: 2, 19: 3, 18: 4, 20: 5},
 }
 
 # Keep ORGAN_MAP as alias for compatibility
@@ -352,7 +353,17 @@ def run_gpu_evaluation(jhu_dir, pred_dirs, model_names, out_csv):
                 # 2. Load Model Prediction with Full Image-Coordinate Physical Space Resampling
                 pred_itk = sitk.ReadImage(pred_path)
                 if pred_itk.GetDimension() == 4:
-                    pred_itk = pred_itk[0, :, :, :]
+                    import tempfile
+                    pred_nii_4d = nib.load(pred_path)
+                    arr_3d = np.asanyarray(pred_nii_4d.dataobj).squeeze()
+                    with tempfile.NamedTemporaryFile(suffix=".nii.gz", delete=False) as tf:
+                        tmp_3d_path = tf.name
+                    try:
+                        nib.save(nib.Nifti1Image(arr_3d, pred_nii_4d.affine), tmp_3d_path)
+                        pred_itk = sitk.ReadImage(tmp_3d_path)
+                    finally:
+                        if os.path.exists(tmp_3d_path):
+                            os.remove(tmp_3d_path)
 
                 # Check if prediction natively matches reference grid in size, spacing, origin, and direction
                 is_exact_match = (

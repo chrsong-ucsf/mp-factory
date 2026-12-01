@@ -26,12 +26,16 @@ echo "  Date: $(date)"
 echo "  Node: $(hostname) | GPU: ${CUDA_VISIBLE_DEVICES}"
 echo "====================================================================="
 
+SYNTH_DIR="${SYNTH_OUT_DIR:-/mnt/scratch/user/chrsong/mp-factory/results/project10/synthetic_volumes_v2}"
+REAL_DIR="${REAL_VOL_DIR:-/mnt/scratch/user/chrsong/mp-factory/results/project10/registered_volumes}"
+MEDNEXT_CKPT="${MEDNEXT_CKPT:-/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase2/fold_0/best_mednext_phase2.pt}"
+
 python -u /mnt/scratch/user/chrsong/mp-factory/code/project10/evaluation/run_clinical_turing_test.py \
-    --synthetic_dir /mnt/scratch/user/chrsong/mp-factory/results/project10/synthetic_volumes \
-    --real_dir /mnt/scratch/user/chrsong/mp-factory/results/project10/registered_volumes \
-    --model_path /mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_2/best_mednext_phase2.pt \
-    --out_csv /mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/clinical_turing_test_chunk_${SLURM_ARRAY_TASK_ID}.csv \
-    --num_cases 100 \
+    --synthetic_dir "${SYNTH_DIR}" \
+    --real_dir "${REAL_DIR}" \
+    --model_path "${MEDNEXT_CKPT}" \
+    --out_csv "/mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/clinical_turing_test_v2_chunk_${SLURM_ARRAY_TASK_ID}.csv" \
+    --num_cases 300 \
     --array_id "${SLURM_ARRAY_TASK_ID}" \
     --total_workers 4
 

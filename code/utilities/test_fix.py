@@ -31,6 +31,22 @@ val_transforms_fixed = Compose([
     Spacingd(keys=["image", "label"], pixdim=(1.5, 1.5, 2.0), mode=("bilinear", "nearest")),
 ])
 
+def test_fix_liar_label_affined_unit():
+    import numpy as np
+    import torch
+    from monai.data import MetaTensor
+
+    img_aff = np.diag([1.5, 1.5, 2.0, 1.0])
+    lbl_aff = np.eye(4)
+    img = MetaTensor(torch.zeros((1, 8, 8, 8)), affine=torch.tensor(img_aff))
+    lbl = MetaTensor(torch.zeros((1, 16, 16, 16)), affine=torch.tensor(lbl_aff))
+
+    xform = FixLiarLabelAffined(keys=["label"], image_key="image", target_spacing=(1.5, 1.5, 2.0))
+    out = xform({"image": img, "label": lbl})
+    assert out["label"].shape == lbl.shape
+    assert np.allclose(np.diag(out["label"].affine.numpy())[:3], np.array([1.5, 1.5, 2.0]), atol=1e-3)
+
+
 if __name__ == '__main__':
     ct_path = "/mnt/scratch/user/chrsong/mp-factory/CancerVerse_dbox/BDMAP_00242142/ct.nii.gz"
     lbl_path = "/mnt/scratch/user/chrsong/mp-factory/results/ensemble_out/BDMAP_00242142_consensus.nii.gz"

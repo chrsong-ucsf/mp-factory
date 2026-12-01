@@ -7,8 +7,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=04:00:00
-#SBATCH --array=0-3
+#SBATCH --time=12:00:00
+#SBATCH --array=0-7%8
 
 # Load environment
 module load CBI
@@ -23,7 +23,7 @@ mkdir -p /mnt/scratch/user/chrsong/mp-factory/results/swin_unetr_phase2_predicti
 
 BEST_FOLD=${BEST_FOLD:-0}
 
-echo "[Swin-UNETR Phase 2 Pred] Starting Worker ${SLURM_ARRAY_TASK_ID}/4 using Fold ${BEST_FOLD} on GPU: ${CUDA_VISIBLE_DEVICES}"
+echo "[Swin-UNETR Phase 2 Pred] Starting Worker ${SLURM_ARRAY_TASK_ID}/8 using Fold ${BEST_FOLD} on GPU: ${CUDA_VISIBLE_DEVICES}"
 
 python -u /mnt/scratch/user/chrsong/mp-factory/code/prediction/predict_swin_unetr.py \
     --data_dir   "/mnt/scratch/user/chrsong/mp-factory/CancerVerse_dbox" \
@@ -33,6 +33,5 @@ python -u /mnt/scratch/user/chrsong/mp-factory/code/prediction/predict_swin_unet
     --sw_batch_size 4 \
     --overlap    0.5 \
     --array_id   "${SLURM_ARRAY_TASK_ID}" \
-    --total_workers 4 \
-    --save_probs \
-    --overwrite
+    --total_workers 8 \
+    --save_probs

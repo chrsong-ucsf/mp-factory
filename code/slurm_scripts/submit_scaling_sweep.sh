@@ -136,7 +136,8 @@ echo \"[sweep N=${N} seed=${SEED}] Done.\""
                 --output="${LOG_DIR}/sweep_N${N_PADDED}_s${SEED}_%j.out" \
                 --error="${LOG_DIR}/sweep_N${N_PADDED}_s${SEED}_%j.err" \
                 --partition=gpu \
-                --gres="gpu:nvidia_l40s:1" \
+                --qos=gpu \
+                --gres="gpu:1" \
                 --cpus-per-task=8 \
                 --mem=64G \
                 --time=48:00:00 \

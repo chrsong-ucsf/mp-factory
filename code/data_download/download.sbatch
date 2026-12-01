@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=hf_download
-#SBATCH --partition=gpu
+#SBATCH --partition=community,community_short,cpu
+#SBATCH --qos=hpc_core
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=05:00:00

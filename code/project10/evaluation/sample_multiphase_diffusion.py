@@ -84,6 +84,7 @@ class DDIMSampler:
         num_inference_steps: int = 50,
         eta: float = 0.0,
         phase_labels: Optional[torch.Tensor] = None,
+        clamp_val: float = 3.0,
     ) -> torch.Tensor:
         """
         Run DDIM reverse diffusion trajectory from pure Gaussian noise.
@@ -127,7 +128,8 @@ class DDIMSampler:
 
             # Estimate x_0 (clean latent)
             pred_x0 = (x_t - torch.sqrt(1.0 - alpha_bar_t) * eps_pred) / torch.sqrt(alpha_bar_t)
-            pred_x0 = torch.clamp(pred_x0, -3.0, 3.0)
+            if clamp_val is not None and clamp_val > 0:
+                pred_x0 = torch.clamp(pred_x0, -clamp_val, clamp_val)
 
             # DDIM update formula
             sigma = eta * torch.sqrt((1 - alpha_bar_prev) / (1 - alpha_bar_t) * (1 - alpha_bar_t / alpha_bar_prev))
@@ -393,6 +395,12 @@ def build_arg_parser():
     parser.add_argument("--pairs_csv", type=str,
                         default="results/project10/manifests/multiphase_pairs.csv",
                         help="Path to multiphase_pairs.csv for authoritative phase metadata lookup")
+    parser.add_argument("--registration_csv", type=str, default="",
+                        help="Optional registration_log.csv to restrict sampling to status==OK registered pairs")
+    parser.add_argument("--only_pairs_in_manifest", action="store_true",
+                        help="Restrict sampling strictly to pairs present in --pairs_csv")
+    parser.add_argument("--ddim_clamp", type=float, default=3.0,
+                        help="Absolute pred_x0 clamp bound in scaled latent space during DDIM sampling (default: 3.0)")
     parser.add_argument("--target_phase", type=str, default="auto",
                         help="Target contrast acquisition phase ('auto', 'arterial_early', 'arterial_late', 'venous', 'delayed', or 0..4)")
     parser.add_argument("--num_steps", type=int, default=50, help="Number of DDIM sampling steps (default: 50)")
@@ -408,6 +416,76 @@ def build_arg_parser():
                         help="Force regenerate existing synthetic volumes and provenance sidecars")
     parser.add_argument("--max_samples", type=int, default=None, help="Maximum scans to sample per worker")
     return parser
+
+
+ALLOWED_REG_STATUSES = {"PROVISIONAL_PASS_QA_SCREEN", "OK", "APPROVED_INDEPENDENT_LANDMARK"}
+
+
+def filter_registered_files(
+    all_files: List[str],
+    pairs_csv: str = "",
+    registration_csv: str = "",
+    only_pairs_in_manifest: bool = False,
+) -> List[str]:
+    """Filter discovered *_reg.nii.gz files against pairs_csv and/or registration_csv."""
+    filtered = list(all_files)
+
+    if only_pairs_in_manifest and pairs_csv:
+        pdf = pd.read_csv(pairs_csv, dtype=str)
+        allowed_keys = set()
+        for _, prow in pdf.iterrows():
+            s_p0 = str(prow.get("subject_p0", "")).strip()
+            s_tgt = str(prow.get("subject_target", "")).strip()
+            pid = str(prow.get("pair_id", "")).strip()
+            if s_p0 and s_tgt:
+                allowed_keys.add(f"{s_p0}--{s_tgt}")
+                allowed_keys.add(f"{s_p0}_{s_tgt}")
+            if pid and pid.lower() != "nan":
+                allowed_keys.add(pid)
+        filtered = [
+            f for f in filtered
+            if os.path.basename(f).replace("_reg.nii.gz", "") in allowed_keys
+        ]
+        log.info(f"Filtered to {len(filtered)} pairs present in manifest {pairs_csv}")
+
+    if registration_csv:
+        if not os.path.isfile(registration_csv):
+            raise FileNotFoundError(f"Specified --registration_csv not found: {registration_csv}")
+        with open(registration_csv, "r", encoding="utf-8") as rf:
+            first_line = rf.readline()
+        has_header = "pair_id" in first_line or "status" in first_line
+        if has_header:
+            rdf = pd.read_csv(registration_csv, dtype=str)
+        else:
+            fieldnames_9 = [
+                "pair_id", "patient_id", "subject_p0", "subject_target",
+                "phase_target", "status", "elapsed_sec", "error", "out_reg_path",
+            ]
+            rdf = pd.read_csv(registration_csv, header=None, names=fieldnames_9, dtype=str)
+        if "status" in rdf.columns:
+            rdf = rdf[rdf["status"].astype(str).str.strip().isin(ALLOWED_REG_STATUSES)]
+        reg_keys = set()
+        reg_basenames = set()
+        for _, rrow in rdf.iterrows():
+            pid = str(rrow.get("pair_id", "")).strip()
+            s_p0 = str(rrow.get("subject_p0", "")).strip()
+            s_tgt = str(rrow.get("subject_target", "")).strip()
+            out_p = str(rrow.get("out_reg_path", "")).strip()
+            if pid and pid.lower() != "nan":
+                reg_keys.add(pid)
+            if s_p0 and s_tgt and s_p0.lower() != "nan" and s_tgt.lower() != "nan":
+                reg_keys.add(f"{s_p0}--{s_tgt}")
+                reg_keys.add(f"{s_p0}_{s_tgt}")
+            if out_p and out_p.lower() != "nan":
+                reg_basenames.add(os.path.basename(out_p))
+        filtered = [
+            f for f in filtered
+            if os.path.basename(f) in reg_basenames
+            or os.path.basename(f).replace("_reg.nii.gz", "") in reg_keys
+        ]
+        log.info(f"Filtered to {len(filtered)} QA-verified pairs in {registration_csv}")
+
+    return filtered
 
 
 def main():
@@ -443,8 +521,14 @@ def main():
 
     # Discover candidate CT volumes
     all_files = sorted(glob.glob(os.path.join(args.registered_dir, "*_reg.nii.gz")))
+    all_files = filter_registered_files(
+        all_files,
+        pairs_csv=args.pairs_csv,
+        registration_csv=args.registration_csv,
+        only_pairs_in_manifest=args.only_pairs_in_manifest,
+    )
     if not all_files:
-        log.error(f"No *_reg.nii.gz files found in {args.registered_dir}")
+        log.error(f"No *_reg.nii.gz files found matching filters in {args.registered_dir}")
         return
 
     chunk_size = (len(all_files) + args.total_workers - 1) // args.total_workers
@@ -472,7 +556,7 @@ def main():
     else:
         ae_cfg = AutoEncoder3DConfig()
 
-    ae = LightweightAutoEncoder3D(ae_cfg).to(device)
+    ae = build_autoencoder(ae_cfg).to(device)
     state_dict_ae = ckpt_ae["model"] if "model" in ckpt_ae else ckpt_ae
     ae.load_state_dict(state_dict_ae, strict=True)
     ae.eval()
@@ -543,6 +627,8 @@ def main():
     model.eval()
 
     trained_timesteps = ckpt_diff.get("timesteps", 1000) if isinstance(ckpt_diff, dict) else 1000
+    latent_scale_factor = float(ckpt_diff.get("latent_scale_factor", 1.0)) if isinstance(ckpt_diff, dict) else 1.0
+    log.info(f"Sampling config: timesteps={trained_timesteps} | latent_scale_factor={latent_scale_factor:.5f} | ddim_clamp={args.ddim_clamp}")
     sampler = DDIMSampler(timesteps=trained_timesteps).to(device)
 
     # 3. Inference Loop
@@ -689,6 +775,8 @@ def main():
                         and prov_data.get("totalseg_task") == args.totalseg_task
                         and prov_data.get("target_phase") == target_phase_id
                         and prov_data.get("num_steps") == args.num_steps
+                        and abs(float(prov_data.get("latent_scale_factor", 1.0)) - latent_scale_factor) < 1e-6
+                        and float(prov_data.get("ddim_clamp", 3.0)) == float(args.ddim_clamp)
                         and prov_data.get("code_version") == CODE_VERSION_TAG
                     ):
                         test_nii = nib.load(out_path)
@@ -714,7 +802,7 @@ def main():
 
             with torch.no_grad():
                 # Encode NCCT to latent space: (1, 4, 16, 16, 16)
-                z_ncct = ae.encode(ncct_tensor)
+                z_ncct = ae.encode(ncct_tensor) * latent_scale_factor
 
                 # Sample target latent via DDIM with target phase conditioning (F06)
                 z_syn = sampler.sample(
@@ -724,10 +812,11 @@ def main():
                     num_inference_steps=args.num_steps,
                     eta=0.0,
                     phase_labels=target_phase_tensor,
+                    clamp_val=args.ddim_clamp,
                 )
 
                 # Decode latent to full 3D CT volume (1, 1, 128, 128, 128)
-                fake_vol = ae.decode(z_syn)
+                fake_vol = ae.decode(z_syn / latent_scale_factor)
 
                 # Denormalize back to real Hounsfield Units [-1000, 2000]
                 fake_hu = denormalise_hu(fake_vol).squeeze().cpu().numpy()
@@ -754,6 +843,8 @@ def main():
                     "target_phase": target_phase_id,
                     "target_phase_name": target_phase_name,
                     "num_steps": args.num_steps,
+                    "latent_scale_factor": latent_scale_factor,
+                    "ddim_clamp": float(args.ddim_clamp),
                     "target_shape": [128, 128, 128],
                     "spacing_mm": 1.5,
                     "code_version": CODE_VERSION_TAG,

@@ -26,8 +26,7 @@ echo "  Starting Pytest Suite on $(hostname)"
 echo "  Date: $(date)"
 echo "====================================================================="
 
-pytest -v tests/test_reaudit_implementation_f01_f13.py
-pytest -v tests/test_audit_remediation_regressions.py tests/test_reaudit_remediation.py
+pytest -v tests/ code/
 
 echo "====================================================================="
 echo "  Pytest completed successfully at $(date)"

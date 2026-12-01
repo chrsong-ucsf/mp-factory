@@ -1,17 +1,17 @@
 {
-  "registry_schema_version": "QUARANTINE-v1.0",
-  "updated_at": "2026-11-08T06:00:00Z",
+  "registry_schema_version": "QUARANTINE-v1.1",
+  "updated_at": "2026-11-17T19:45:00Z",
   "records": [
     {
       "artifact_id": "QR-2026-001",
       "artifact_path": "results/ensemble_phase3_audit_summary.csv",
-      "verification_date": "2026-11-08",
+      "verification_date": "2026-11-17",
       "actual_existence_verified": true,
       "original_storage_location": "results/ensemble_phase3_audit_summary.csv",
-      "sha256_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_hash": "6a2f3341ba43692028cc631295cf0728ba6db9a0a1a3ac3495f9069643556465",
       "generating_git_commit": "b3ff512",
       "defect_type": "FALSE_BACKGROUND_SUPERVISION_AND_AFFINE_MISMATCH",
-      "invalidation_evidence": "Audit F12: out-of-support background vote injection and legacy shape-only affine inheritance produced 1,598 false REJECTs.",
+      "invalidation_evidence": "Audit F12: out-of-support background vote injection and legacy shape-only affine inheritance produced 1,598 REJECT / 34 WEAK / 0 CLEAN across 1,632 scans (previous registry entry erroneously recorded empty-file SHA-256 e3b0c442...).",
       "downstream_reports_affected": [
         "docs/SHOWCASE.md Table 2",
         "results/ensemble_audit_summary.csv"
@@ -21,35 +21,103 @@
     },
     {
       "artifact_id": "QR-2026-002",
-      "artifact_path": "CancerVerse/multiphase_pairs.csv",
-      "verification_date": "2026-11-08",
+      "artifact_path": "docs/manifests/multiphase_pairs.csv",
+      "verification_date": "2026-11-17",
       "actual_existence_verified": true,
       "original_storage_location": "CancerVerse/multiphase_pairs.csv",
-      "sha256_hash": "UNKNOWN_SCRATCH_TIER",
+      "sha256_hash": "0c33d574c981ecce826f44c36837670e92bb4d910111151f3c7cd56a115e5a7c",
       "generating_git_commit": "historical_pre_b3ff512",
       "defect_type": "UNVERIFIED_TEMPORAL_SESSION_PAIRING",
-      "invalidation_evidence": "Audit F08 & F13: 1,545 pairs have source and target exam dates blank; lack accession confirmation for genuine same-session status.",
+      "invalidation_evidence": "Audit F08 & F13: 1,545 archived pairs have source and target exam dates blank and 1,277/1,545 in strict discovery fail accession matching (268 verified same-session retained).",
       "downstream_reports_affected": [
-        "code/project10/datasets/multiphase_paired_dataset.py"
+        "code/project10/datasets/multiphase_paired_dataset.py",
+        "results/project10/evaluation_reports/synthesis_metrics.csv"
       ],
       "quarantine_status": "QUARANTINED_UNVERIFIED",
-      "replacement_artifact_id": "discover_multiphase_cohort_strict_v2"
+      "replacement_artifact_id": "results/project10/manifests/multiphase_pairs_verified_same_session.csv"
     },
     {
       "artifact_id": "QR-2026-003",
       "artifact_path": "results/lesion_augmentation_benchmark_summary.json",
-      "verification_date": "2026-11-08",
-      "actual_existence_verified": true,
+      "verification_date": "2026-11-17",
+      "actual_existence_verified": false,
       "original_storage_location": "results/lesion_augmentation_benchmark_summary.json",
-      "sha256_hash": "UNKNOWN_SCRATCH_TIER",
+      "sha256_hash": "PURGED_PRIOR_TO_AUDIT_50F493D",
       "generating_git_commit": "historical_pre_b3ff512",
       "defect_type": "GAUSSIAN_JITTER_FABRICATION_AND_UNMATCHED_BUDGET",
-      "invalidation_evidence": "Audit F04/F06: Fallback inserted Normal(0,5)/Normal(0,8) noise and real training labels for missing synthetic features.",
+      "invalidation_evidence": "Audit F04/F06: Fallback inserted Normal(0,5)/Normal(0,8) noise and real training labels for missing synthetic features; file purged from scratch before commit 50f493d.",
       "downstream_reports_affected": [
         "docs/SHOWCASE.md Section 5"
       ],
       "quarantine_status": "KNOWN_INVALID",
       "replacement_artifact_id": "benchmark_lesion_augmentation_utility_v2"
+    },
+    {
+      "artifact_id": "QR-2026-004",
+      "artifact_path": "results/quarantine/misaligned_nov15_phase2_checkpoints/mednext/fold_0/best_mednext_phase2.pt",
+      "verification_date": "2026-11-17",
+      "actual_existence_verified": true,
+      "original_storage_location": "results/mednext_phase2/fold_0/best_mednext_phase2.pt",
+      "sha256_hash": "8e3cb0fe6509e3c7fb91880d7496c6a0d04d9bc320ae9959862c66aff7fa460e",
+      "generating_git_commit": "50f493d",
+      "defect_type": "MISALIGNED_AUTOLABEL_99_997PCT_IGNORE",
+      "invalidation_evidence": "Nov 15 Phase 2 training ingested pre-repair 99.997%-ignored autolabels (507/513 at 100% ignore), leaving 46 usable pairs and 0.0854 Val Dice (Fold 0).",
+      "downstream_reports_affected": [
+        "results/mednext_phase2/fold_0..3/best_mednext_phase2.pt",
+        "results/jhu_radiologist_master_comparison.csv"
+      ],
+      "quarantine_status": "KNOWN_INVALID",
+      "replacement_artifact_id": "PENDING_PHASE2_RETRAIN_POST_AFFINE_FIX"
+    },
+    {
+      "artifact_id": "QR-2026-005",
+      "artifact_path": "results/project10/evaluation_reports/clinical_turing_test_summary.csv",
+      "verification_date": "2026-11-17",
+      "actual_existence_verified": true,
+      "original_storage_location": "results/project10/evaluation_reports/clinical_turing_test_summary.csv",
+      "sha256_hash": "bb73fcee677d13815ee7b0556c2ac8c3d9e1f0e8043e42a12ecd80a7af4271c8",
+      "generating_git_commit": "historical_pre_b3ff512",
+      "defect_type": "EMPTY_MASK_EQUALS_ONE_BINARY_DICE_ARTIFACT",
+      "invalidation_evidence": "Pre-fix Oct 28 CSV omits reference_coverage/eligible_organs_count and contains strictly binary {0.0, 1.0} Dice across all 400 rows and all 4 GI organs (false 0.9219 mean).",
+      "downstream_reports_affected": [
+        "docs/SHOWCASE.md",
+        "results/project10/evaluation_reports/clinical_turing_test_chunk_*.csv"
+      ],
+      "quarantine_status": "KNOWN_INVALID",
+      "replacement_artifact_id": "PENDING_PROSPECTIVE_TURING_RERUN"
+    },
+    {
+      "artifact_id": "QR-2026-006",
+      "artifact_path": "results/project10/evaluation_reports/contrast_perturbation_stress_test.csv",
+      "verification_date": "2026-11-17",
+      "actual_existence_verified": true,
+      "original_storage_location": "results/project10/evaluation_reports/contrast_perturbation_stress_test.csv",
+      "sha256_hash": "39ea0459fa78b8368e4725430958f89224bb15764d1788ccfccd9db2d22ffd6b",
+      "generating_git_commit": "historical_pre_b3ff512",
+      "defect_type": "EMPTY_ORGAN_SUPPORT_AND_CONTRADICTORY_SUMMARY",
+      "invalidation_evidence": "Stomach, Duodenum, and Colon are NaN for all 400/400 rows; only 7/50 (14.0%) Baseline scans had >=50 voxels for Small Bowel while summary claims '>95% mask retention'.",
+      "downstream_reports_affected": [
+        "results/project10/evaluation_reports/contrast_perturbation_summary.md",
+        "docs/SHOWCASE.md Section 3"
+      ],
+      "quarantine_status": "KNOWN_INVALID",
+      "replacement_artifact_id": "PENDING_PROSPECTIVE_STRESS_RERUN"
+    },
+    {
+      "artifact_id": "QR-2026-007",
+      "artifact_path": "results/dataset_annotation_completeness_summary.json",
+      "verification_date": "2026-11-17",
+      "actual_existence_verified": true,
+      "original_storage_location": "results/dataset_annotation_completeness_summary.json",
+      "sha256_hash": "1c12b5468a7c376a5c40b280ea6af51f23bde2b1bab591fc37821a212007b9aa",
+      "generating_git_commit": "historical_pre_b3ff512",
+      "defect_type": "VISIBLE_LABELS_CONFLATED_WITH_VERIFIED_REVIEW",
+      "invalidation_evidence": "Audit F03: Stale Nov 8 JSON reports 1,621/1,632 (99.33%) complete GI cases in CancerVerse_dbox despite 0 case_metadata.json files and live audit_case() returning EXCLUDED_UNVERIFIED_METADATA.",
+      "downstream_reports_affected": [
+        "results/dataset_annotation_completeness_audit.csv"
+      ],
+      "quarantine_status": "KNOWN_INVALID",
+      "replacement_artifact_id": "PENDING_CASE_METADATA_PROVENANCE"
     }
   ]
 }

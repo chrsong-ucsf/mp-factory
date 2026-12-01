@@ -1,0 +1,172 @@
+{
+  "captured_at_utc": "2026-11-17T19:16:05Z",
+  "git_head": "50f493de2dc3b72e426d78b63212bf48df2ac060",
+  "git_status_lines": [
+    "M code/evaluation/evaluate_jhu_radiologist_gpu.py",
+    " M code/slurm_scripts/run_merge_and_autolabel.sbatch",
+    " M code/slurm_scripts/run_p10_discovery.sbatch",
+    " M code/slurm_scripts/run_p10_registration_array.sbatch",
+    " M code/slurm_scripts/run_predict_mednext_phase2.sbatch",
+    " M code/slurm_scripts/run_predict_swin_unetr_phase2.sbatch",
+    "?? code/utilities/fix_phase1_and_consensus_affines.py",
+    "?? docs/audit_evidence_50f493d_2026-11-17/"
+  ],
+  "git_diff_stat_lines": [
+    "code/evaluation/evaluate_jhu_radiologist_gpu.py    | 12 +++++++++-",
+    " code/slurm_scripts/run_merge_and_autolabel.sbatch  | 27 ++++++++++++++++++++--",
+    " code/slurm_scripts/run_p10_discovery.sbatch        |  1 +",
+    " .../run_p10_registration_array.sbatch              |  8 +++----",
+    " .../run_predict_mednext_phase2.sbatch              | 13 +++++------",
+    " .../run_predict_swin_unetr_phase2.sbatch           | 13 +++++------",
+    " 6 files changed, 53 insertions(+), 21 deletions(-)"
+  ],
+  "squeue_u_chrsong": [
+    "JOBID             NAME    PARTITION      STATE       TIME          NODELIST(REASON)",
+    "   3098727_0          p10_reg    community    RUNNING      26:09                  ccpu1-09",
+    "   3098727_1          p10_reg    community    RUNNING      26:09                  ccpu1-32",
+    "   3098727_2          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "   3098727_3          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "   3098727_4          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "   3098727_5          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "   3098727_6          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "   3098727_7          p10_reg    community    RUNNING      26:09                  ccpu1-17",
+    "     3098736   compile_tables community,co    PENDING       0:00              (Dependency)",
+    "     3098728    p10_reg_merge community,co    PENDING       0:00              (Dependency)",
+    "3098735_[0-3      ens_p2_eval          gpu    PENDING       0:00              (Dependency)",
+    "     3098734     jhu_rad_eval          gpu    PENDING       0:00              (Dependency)",
+    "3098733_[0-7     swin_p2_pred          gpu    PENDING       0:00              (Dependency)",
+    "3098732_[0-7  mednext_p2_pred          gpu    PENDING       0:00              (Dependency)",
+    "3098731_[0-3    swin_unetr_p2          gpu    PENDING       0:00 (DependencyNeverSatisfied",
+    "3098730_[0-3       mednext_p2          gpu    PENDING       0:00 (DependencyNeverSatisfied",
+    "     3098729     jhu_rad_eval          gpu    PENDING       0:00 (DependencyNeverSatisfied"
+  ],
+  "observed_concurrent_timeline_notes": [
+    "10:21 PST: HEAD 50f493de2dc3b72e426d78b63212bf48df2ac060 with empty squeue and 3 uncommitted .sbatch modifications.",
+    "10:33 PST: probe3_3098619.out printed MedNeXt Phase 2 Fold 0..3 present (40.2 MB, hashes 8e3cb0fe6509e3c7, f0e51e2b2e303371, e5579a6bc99436bd, 62204eae39cb2523) matching results/quarantine/misaligned_nov15_phase2_checkpoints/mednext/.",
+    "10:49 PST: external session ran merge_autolabel_3098725 (fix_phase1_and_consensus_affines.py mutating 1,611/1,734 ensemble_out/*_consensus.nii.gz by injecting TotalSeg small bowel class 18->3; exited non-zero on BDMAP_00242583 2D shape (294, 294)), stranding downstream jobs 3098729..3098731 in DependencyNeverSatisfied.",
+    "10:51 PST: external session ran pytest_3098726 (3/6 test files passed: 98 passed, omitting tests/test_marginal_loss.py) and queued p10_reg_3098727_[0-7].",
+    "11:11 PST: probe3b_3099212.out showed results/mednext_phase2/fold_0..3/best_mednext_phase2.pt MISSING_ON_DISK and results/project10/manifests/registration_log.csv FileNotFoundError while 8 p10_reg_3098727 shards wrote registration_log_0..7.csv and expanded registered_volumes to 1,538 volumes."
+  ],
+  "relevant_concurrent_logs": [
+    {
+      "file": "logs/merge_autolabel_3058406.err",
+      "size": 0,
+      "mtime": 1794621629.1191387
+    },
+    {
+      "file": "logs/merge_autolabel_3058406.out",
+      "size": 1689,
+      "mtime": 1794621633.7053337
+    },
+    {
+      "file": "logs/merge_autolabel_3072168.err",
+      "size": 0,
+      "mtime": 1794751727.094962
+    },
+    {
+      "file": "logs/merge_autolabel_3072168.out",
+      "size": 2987,
+      "mtime": 1794752870.092023
+    },
+    {
+      "file": "logs/merge_autolabel_3098725.err",
+      "size": 0,
+      "mtime": 1794941396.4563067
+    },
+    {
+      "file": "logs/merge_autolabel_3098725.out",
+      "size": 1246,
+      "mtime": 1794941950.321247
+    },
+    {
+      "file": "logs/pytest_3098726.err",
+      "size": 0,
+      "mtime": 1794941396.442995
+    },
+    {
+      "file": "logs/pytest_3098726.out",
+      "size": 13987,
+      "mtime": 1794941481.2002635
+    },
+    {
+      "file": "logs/p10_reg_3098727_0.err",
+      "size": 0,
+      "mtime": 1794941397.6070917
+    },
+    {
+      "file": "logs/p10_reg_3098727_0.out",
+      "size": 2060,
+      "mtime": 1794942056.7990196
+    },
+    {
+      "file": "logs/p10_reg_3098727_1.err",
+      "size": 0,
+      "mtime": 1794941397.0303197
+    },
+    {
+      "file": "logs/p10_reg_3098727_1.out",
+      "size": 3239,
+      "mtime": 1794942430.191227
+    },
+    {
+      "file": "logs/p10_reg_3098727_2.err",
+      "size": 0,
+      "mtime": 1794941397.0365608
+    },
+    {
+      "file": "logs/p10_reg_3098727_2.out",
+      "size": 2518,
+      "mtime": 1794942870.3661044
+    },
+    {
+      "file": "logs/p10_reg_3098727_3.err",
+      "size": 0,
+      "mtime": 1794941397.0355492
+    },
+    {
+      "file": "logs/p10_reg_3098727_3.out",
+      "size": 2061,
+      "mtime": 1794942246.7495651
+    },
+    {
+      "file": "logs/p10_reg_3098727_4.err",
+      "size": 0,
+      "mtime": 1794941397.0281801
+    },
+    {
+      "file": "logs/p10_reg_3098727_4.out",
+      "size": 3231,
+      "mtime": 1794942550.3654966
+    },
+    {
+      "file": "logs/p10_reg_3098727_5.err",
+      "size": 0,
+      "mtime": 1794941397.0312014
+    },
+    {
+      "file": "logs/p10_reg_3098727_5.out",
+      "size": 2061,
+      "mtime": 1794942397.8406587
+    },
+    {
+      "file": "logs/p10_reg_3098727_6.err",
+      "size": 0,
+      "mtime": 1794941397.027094
+    },
+    {
+      "file": "logs/p10_reg_3098727_6.out",
+      "size": 3231,
+      "mtime": 1794942829.4071822
+    },
+    {
+      "file": "logs/p10_reg_3098727_7.err",
+      "size": 0,
+      "mtime": 1794941397.0375507
+    },
+    {
+      "file": "logs/p10_reg_3098727_7.out",
+      "size": 891,
+      "mtime": 1794941619.0382607
+    }
+  ]
+}

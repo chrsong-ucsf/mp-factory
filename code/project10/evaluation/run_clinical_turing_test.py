@@ -177,6 +177,29 @@ def run_model_inference(ct_vol: np.ndarray, model: torch.nn.Module, device: torc
     return pred
 
 
+def merge_turing_chunks(chunk_pattern: str, out_csv: str) -> pd.DataFrame:
+    """Merge sharded clinical Turing test CSVs into a single deterministic summary CSV."""
+    shard_paths = sorted(glob.glob(chunk_pattern))
+    if not shard_paths:
+        raise FileNotFoundError(f"No Turing chunk CSVs matched pattern: {chunk_pattern}")
+
+    dfs = []
+    for sp in shard_paths:
+        if os.path.getsize(sp) > 0:
+            dfs.append(pd.read_csv(sp))
+    if not dfs:
+        raise ValueError(f"All matched Turing shard CSVs are empty for pattern: {chunk_pattern}")
+
+    merged = pd.concat(dfs, ignore_index=True)
+    if "pair_id" in merged.columns:
+        merged = merged.drop_duplicates(subset=["pair_id"]).sort_values("pair_id").reset_index(drop=True)
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_csv)), exist_ok=True)
+    merged.to_csv(out_csv, index=False)
+    log.info(f"Merged {len(shard_paths)} shards ({len(merged)} unique pairs) -> {out_csv}")
+    return merged
+
+
 def main():
     parser = argparse.ArgumentParser(description="Clinical Turing Test for Project 10")
     parser.add_argument("--synthetic_dir", type=str,
@@ -186,7 +209,7 @@ def main():
                         default="/mnt/scratch/user/chrsong/mp-factory/results/project10/registered_volumes",
                         help="Path to real registered volumes")
     parser.add_argument("--model_path", type=str,
-                        default="/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_2/best_mednext_phase2.pt",
+                        default="/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase2/fold_0/best_mednext_phase2.pt",
                         help="Path to frozen Project 9 MedNeXt model checkpoint")
     parser.add_argument("--out_csv", type=str,
                         default="/mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/clinical_turing_test_summary.csv",
@@ -199,7 +222,24 @@ def main():
                         help="Total parallel workers")
     parser.add_argument("--min_reference_coverage", type=float, default=0.10,
                         help="Minimum required reference coverage fraction (default: 0.10)")
+    parser.add_argument("--merge_only", action="store_true",
+                        help="Merge existing shard CSVs matched by --chunk_pattern and exit")
+    parser.add_argument("--chunk_pattern", type=str, default="",
+                        help="Glob pattern of shard CSVs to merge when --merge_only is set")
     args = parser.parse_args()
+
+    if args.merge_only:
+        pattern = args.chunk_pattern or os.path.join(
+            os.path.dirname(os.path.abspath(args.out_csv)),
+            "clinical_turing_test_chunk_*.csv",
+        )
+        merged = merge_turing_chunks(pattern, args.out_csv)
+        print("\n" + "=" * 60)
+        print(" CLINICAL TURING TEST MERGED SUMMARY")
+        print("=" * 60)
+        print(merged[["turing_dice_stomach", "turing_dice_duodenum", "turing_dice_small_bowel", "turing_dice_colon", "mean_turing_dice"]].mean().to_string())
+        print(f"Total Cases Passed: {merged['passed_turing_test'].sum()} / {len(merged)} ({merged['passed_turing_test'].mean() * 100:.1f}%)")
+        return
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     log.info(f"Using compute device: {device}")

@@ -17,6 +17,7 @@ mamba activate /mnt/scratch/user/chrsong/envs/mp-factory
 
 export PYTHONUNBUFFERED=1
 
+cd /mnt/scratch/user/chrsong/mp-factory
 mkdir -p /mnt/scratch/user/chrsong/mp-factory/logs
 mkdir -p /mnt/scratch/user/chrsong/mp-factory/results/autolabel_out
 mkdir -p /mnt/scratch/user/chrsong/mp-factory/results/dataset_splits
@@ -29,9 +30,17 @@ AUTOLABEL_DIR="/mnt/scratch/user/chrsong/mp-factory/results/autolabel_out"
 OUT_CSV="/mnt/scratch/user/chrsong/mp-factory/results/autolabel_summary.csv"
 
 echo "====================================================================="
-echo "  Step 1: Merging 8 Ensemble Chunks & Materializing Dataset Splits"
+echo "  Step 0: Repairing Phase 1 & Ensemble Affines + Small Bowel Enrichment"
 echo "  Date: $(date)"
 echo "  Node: $(hostname)"
+echo "====================================================================="
+
+python -u /mnt/scratch/user/chrsong/mp-factory/code/utilities/fix_phase1_and_consensus_affines.py \
+    --num_workers "${SLURM_CPUS_PER_TASK:-16}"
+
+echo "====================================================================="
+echo "  Step 1: Merging 8 Ensemble Chunks & Materializing Dataset Splits"
+echo "  Date: $(date)"
 echo "====================================================================="
 
 python -u /mnt/scratch/user/chrsong/mp-factory/code/utilities/merge_ensemble_chunks.py \
@@ -55,5 +64,19 @@ python -u /mnt/scratch/user/chrsong/mp-factory/code/evaluation/hard_threshold_au
     --overwrite
 
 echo "====================================================================="
-echo "  Merge & Autolabeling completed successfully at $(date)"
+echo "  Step 3: Verifying Dataset Integrity & Usable Phase 2 Pairs"
+echo "====================================================================="
+
+python -u /mnt/scratch/user/chrsong/mp-factory/code/evaluation/unified_gastro_dataset.py \
+    --audit_csv "${AUDIT_CSV}" \
+    --data_dir "${DATA_DIR}" \
+    --consensus_dir "${CONSENSUS_DIR}" \
+    --autolabel_dir "${AUTOLABEL_DIR}" \
+    --use_weak \
+    --verify
+
+python -u -c "from code.training.train_mednext_phase2 import discover_phase2_dataset; pairs = discover_phase2_dataset('${DATA_DIR}', '${AUDIT_CSV}', '${CONSENSUS_DIR}', '${AUTOLABEL_DIR}', use_weak=True); assert len(pairs) >= 500, f'Expected >=500 pairs, got {len(pairs)}'"
+
+echo "====================================================================="
+echo "  Merge, Autolabeling & Dataset Verification completed successfully at $(date)"
 echo "====================================================================="

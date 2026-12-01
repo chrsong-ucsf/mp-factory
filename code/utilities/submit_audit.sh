@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=audit_gi_db
-#SBATCH --partition=cpu
+#SBATCH --partition=community,community_short,cpu
+#SBATCH --qos=hpc_core
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
@@ -15,4 +16,4 @@ module load miniforge3/26.3.2-3
 eval "$(mamba shell hook --shell bash)"
 mamba activate /mnt/scratch/user/chrsong/envs/mp-factory
 
-python /mnt/scratch/user/chrsong/mp-factory/code/evaluate_gi_masks.py
+python -u /mnt/scratch/user/chrsong/mp-factory/code/evaluation/evaluate_gi_masks.py

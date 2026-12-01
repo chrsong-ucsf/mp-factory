@@ -10,17 +10,17 @@
 #   LOSS_TYPE=dice_ce sbatch code/slurm_scripts/sbatch_train_mednext.sh
 #
 # GPU count is a Slurm directive, not an env var; change it with a CLI override:
-#   sbatch --gres=gpu:nvidia_l40s:4 code/slurm_scripts/sbatch_train_mednext.sh
+#   sbatch --gres=gpu:4 code/slurm_scripts/sbatch_train_mednext.sh
 #
 # Runs a 4-fold cross-validation array; each array task trains one fold on the
-# allocated L40S GPUs via torch DataParallel.
+# allocated GPUs via torch DataParallel.
 # =============================================================================
 #SBATCH --job-name=mednext_b
 #SBATCH --output=/mnt/scratch/user/chrsong/mp-factory/logs/mednext_b_%A_%a.out
 #SBATCH --error=/mnt/scratch/user/chrsong/mp-factory/logs/mednext_b_%A_%a.err
-#SBATCH --partition=gpu,large_gpu
-#SBATCH --qos=hpc_core
-#SBATCH --gres=gpu:nvidia_l40s:2
+#SBATCH --partition=gpu
+#SBATCH --qos=gpu
+#SBATCH --gres=gpu:2
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16

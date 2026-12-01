@@ -138,6 +138,7 @@ def stage2_checkpoint_payload(
     ae_checkpoint_sha256: str,
     conditioning: dict,
     timesteps: int = 1000,
+    latent_scale_factor: float = 1.0,
 ) -> dict:
     """Build complete checkpoint payload with training state and provenance."""
     raw_model = model.module if hasattr(model, "module") else model
@@ -150,6 +151,7 @@ def stage2_checkpoint_payload(
         "ae_checkpoint_sha256": ae_checkpoint_sha256,
         "conditioning": conditioning,
         "timesteps": timesteps,
+        "latent_scale_factor": float(latent_scale_factor),
     }
 
 
@@ -308,6 +310,12 @@ def parse_args() -> argparse.Namespace:
                    help="Path to Stage 2 checkpoint to resume from")
     p.add_argument("--allow_legacy_ae_resume", action="store_true",
                    help="Allow resuming from legacy checkpoints without recorded AE SHA256 or conditioning identity")
+    p.add_argument("--allow_subject_p0_split_fallback", action="store_true",
+                   help="Allow falling back to subject_p0 split when patient_id column is absent")
+    p.add_argument("--latent_scale_factor", type=float, default=1.0,
+                   help="Multiplicative scale applied to Stage 1 AE latents before diffusion")
+    p.add_argument("--auto_scale_latents", action="store_true",
+                   help="Auto-calibrate latent_scale_factor = 1 / std(z_target) on first batch")
     return p.parse_args()
 
 
@@ -376,10 +384,14 @@ def main() -> None:
     # Patient-independent train/val split: group by patient_id to strictly prevent phase leakage
     if hasattr(full_ds, "df") and "patient_id" in full_ds.df.columns:
         patient_series = full_ds.df["patient_id"].astype(str)
-    elif hasattr(full_ds, "df") and "subject_p0" in full_ds.df.columns:
+    elif args.allow_subject_p0_split_fallback and hasattr(full_ds, "df") and "subject_p0" in full_ds.df.columns:
         patient_series = full_ds.df["subject_p0"].astype(str)
-    else:
+    elif args.allow_subject_p0_split_fallback:
         patient_series = pd.Series([f"pt_{i}" for i in range(n_total)])
+    else:
+        raise ValueError(
+            "Stage 2 training requires 'patient_id' column in registration_csv to prevent cross-visit patient leakage."
+        )
 
     unique_pts = np.sort(patient_series.unique())
     # Deterministic immutable patient hashing ensures zero cross-stage patient leakage under attrition (F07/F13)
@@ -426,6 +438,8 @@ def main() -> None:
 
     start_epoch = 0
     best_val_loss = float("inf")
+    latent_scale_factor = float(args.latent_scale_factor)
+    latent_scale_locked = bool((not args.auto_scale_latents) or args.latent_scale_factor != 1.0)
     if args.resume and os.path.exists(args.resume):
         start_epoch, best_val_loss = restore_stage2_checkpoint(
             path=args.resume,
@@ -439,8 +453,15 @@ def main() -> None:
             allow_legacy_ae_resume=args.allow_legacy_ae_resume,
             expected_timesteps=args.timesteps,
         )
+        resume_meta = torch.load(args.resume, map_location="cpu", weights_only=False)
+        if isinstance(resume_meta, dict) and resume_meta.get("latent_scale_factor") is not None:
+            latent_scale_factor = float(resume_meta["latent_scale_factor"])
+            latent_scale_locked = True
         if is_master:
-            log.info(f"Resumed from {args.resume} (epoch {start_epoch}, best_val_loss {best_val_loss:.5f})")
+            log.info(
+                f"Resumed from {args.resume} (epoch {start_epoch}, best_val_loss {best_val_loss:.5f}, "
+                f"latent_scale_factor={latent_scale_factor:.5f})"
+            )
 
     if is_ddp:
         model = DDP(model, device_ids=[local_rank])
@@ -476,8 +497,24 @@ def main() -> None:
 
             with torch.no_grad():
                 # Encode into latent space: (B, 4, 16, 16, 16)
-                z_ncct = ae.encode(ncct)
-                z_target = ae.encode(target)
+                z_ncct_raw = ae.encode(ncct)
+                z_target_raw = ae.encode(target)
+                if args.auto_scale_latents and not latent_scale_locked:
+                    z_std = z_target_raw.detach().float().std().clamp(min=0.1, max=10.0)
+                    if is_ddp and dist.is_initialized():
+                        dist.all_reduce(z_std, op=dist.ReduceOp.SUM)
+                        z_std = z_std / float(world_size)
+                    latent_scale_factor = float(1.0 / z_std.item())
+                    latent_scale_locked = True
+                    if is_master:
+                        log.info(
+                            f"[Latent Scaling] Auto-calibrated latent_scale_factor={latent_scale_factor:.5f} "
+                            f"(raw std={z_std.item():.4f})"
+                        )
+                elif not latent_scale_locked:
+                    latent_scale_locked = True
+                z_ncct = z_ncct_raw * latent_scale_factor
+                z_target = z_target_raw * latent_scale_factor
 
                 # Prepare one-hot condition mask downsampled to latent grid
                 mask_one_hot = F.one_hot(mask.squeeze(1).long(), num_classes=5).permute(0, 4, 1, 2, 3).float()
@@ -530,8 +567,8 @@ def main() -> None:
                         target = batch["target"].to(device)
                         mask = batch["mask"].to(device)
 
-                        z_ncct = ae.encode(ncct)
-                        z_target = ae.encode(target)
+                        z_ncct = ae.encode(ncct) * latent_scale_factor
+                        z_target = ae.encode(target) * latent_scale_factor
                         mask_one_hot = F.one_hot(mask.squeeze(1).long(), num_classes=5).permute(0, 4, 1, 2, 3).float()
                         mask_down = F.interpolate(mask_one_hot, size=z_target.shape[2:], mode="nearest")
 
@@ -580,6 +617,7 @@ def main() -> None:
                                 ae_checkpoint_sha256=ae_sha,
                                 conditioning=conditioning,
                                 timesteps=args.timesteps,
+                                latent_scale_factor=latent_scale_factor,
                             )
                             torch.save(payload, best_path)
                             log.info(f"  [Epoch {epoch+1:03d}] New best val_loss={val_loss:.5f} -> saved {best_path}")
@@ -607,15 +645,17 @@ def main() -> None:
         # Periodic checkpoint
         if is_master and (epoch + 1) % 10 == 0:
             last_path = os.path.join(args.out_dir, "last_synthesis_net.pt")
+            raw_model = model.module if is_ddp else model
             payload = stage2_checkpoint_payload(
                 epoch=epoch + 1,
-                model=model,
+                model=raw_model,
                 optimizer=optimizer,
                 scheduler=scheduler,
                 best_val_loss=best_val_loss,
                 ae_checkpoint_sha256=ae_sha,
                 conditioning=conditioning,
                 timesteps=args.timesteps,
+                latent_scale_factor=latent_scale_factor,
             )
             torch.save(payload, last_path)
 

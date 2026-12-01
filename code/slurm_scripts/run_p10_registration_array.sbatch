@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --partition=community,community_short,cpu
+#SBATCH --qos=hpc_core
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
@@ -45,13 +46,12 @@ echo "Started:        $(date)"
 echo "========================================="
 
 python -u code/project10/datasets/register_multiphase_pairs.py \
-    --pairs        results/project10/manifests/multiphase_pairs.csv \
+    --pairs        results/project10/manifests/multiphase_pairs_verified_same_session.csv \
     --out_dir      results/project10/registered_volumes \
-    --log_csv      results/project10/manifests/registration_log.csv \
+    --log_csv      results/project10/manifests/registration_log_${SLURM_ARRAY_TASK_ID}.csv \
     --chunk_idx    $SLURM_ARRAY_TASK_ID \
     --total_chunks $TOTAL_CHUNKS \
-    --nthreads     8 \
-    --skip_existing
+    --nthreads     8
 
 echo ""
 echo "Chunk $SLURM_ARRAY_TASK_ID finished at: $(date)"

@@ -1,6 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=qwen_harness
 #SBATCH --partition=gpu
+#SBATCH --qos=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

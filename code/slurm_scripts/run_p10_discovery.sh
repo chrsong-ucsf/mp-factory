@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --partition=gpu,large_gpu
+#SBATCH --partition=community,community_short,cpu
 #SBATCH --qos=hpc_core
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
@@ -24,6 +24,8 @@
 cd /mnt/scratch/user/chrsong/mp-factory
 mkdir -p logs results/project10/manifests
 
+module load CBI
+module load miniforge3/26.3.2-3
 eval "$(mamba shell hook --shell bash)"
 mamba activate /mnt/scratch/user/chrsong/envs/mp-factory
 

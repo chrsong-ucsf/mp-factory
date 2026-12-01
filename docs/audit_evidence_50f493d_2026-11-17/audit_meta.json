@@ -1,0 +1,6 @@
+{
+  "audit_target_commit": "50f493de2dc3b72e426d78b63212bf48df2ac060",
+  "audit_date": "2026-11-17",
+  "scope": "Full scientific and technical consistency audit of mp-factory (Project 9, Project 10, SyntheticTumors, Slurm infra, tests, docs, on-disk results)",
+  "non_destructive_mode": true
+}

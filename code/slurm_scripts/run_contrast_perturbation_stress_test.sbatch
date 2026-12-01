@@ -27,13 +27,17 @@ echo "  Host: $(hostname)"
 echo "  GPU:  $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || echo 'Unknown')"
 echo "====================================================================="
 
+SYNTH_DIR="${SYNTH_OUT_DIR:-/mnt/scratch/user/chrsong/mp-factory/results/project10/synthetic_volumes_v2}"
+MEDNEXT_CKPT="${MEDNEXT_CKPT:-/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase2/fold_0/best_mednext_phase2.pt}"
+
 python -u /mnt/scratch/user/chrsong/mp-factory/code/project10/evaluation/stress_test_contrast_perturbation.py \
-    --synthetic_dir /mnt/scratch/user/chrsong/mp-factory/results/project10/synthetic_volumes \
-    --model_path /mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_2/best_mednext_phase2.pt \
+    --synthetic_dir "${SYNTH_DIR}" \
+    --model_path "${MEDNEXT_CKPT}" \
     --out_csv /mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/contrast_perturbation_stress_test.csv \
     --out_md /mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/contrast_perturbation_summary.md \
     --out_fig /mnt/scratch/user/chrsong/mp-factory/docs/figures/project10_contrast_perturbation_robustness.png \
     --num_cases 50 \
+    --min_baseline_organs 2 \
     --device cuda
 
 echo "====================================================================="

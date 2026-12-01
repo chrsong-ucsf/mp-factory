@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --partition=gpu,large_gpu
-#SBATCH --qos=hpc_core
-#SBATCH --gpus=1
+#SBATCH --partition=gpu
+#SBATCH --qos=gpu
+#SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=24:00:00

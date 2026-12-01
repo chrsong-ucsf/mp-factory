@@ -429,6 +429,7 @@ def evaluate_subject(subject_id, model_files, model_names, out_dir):
     try:
         loaded_masks = []   # list of np.uint8 arrays in reference voxel grid
         loaded_niis  = []   # parallel list of nibabel NIfTI images
+        model_affines = []  # parallel native affines preserved for probability fallback
         affine       = None
         ref_nii      = None  # reference voxel grid = first model file
         ref_affine   = None
@@ -467,6 +468,7 @@ def evaluate_subject(subject_id, model_files, model_names, out_dir):
 
             loaded_masks.append(aligned_arr)
             loaded_niis.append(nii)
+            model_affines.append(nii.affine.copy())
 
         model_masks = np.stack(loaded_masks, axis=0)  # (N_models, X, Y, Z)
 
@@ -499,8 +501,10 @@ def evaluate_subject(subject_id, model_files, model_names, out_dir):
                         # Geometry validation contract: require explicit verified affine or match segmentation
                         if 'affine' in npz:
                             prob_affine = npz['affine']
-                        elif probs.shape[1:] == model_masks[i].shape:
+                        elif probs.shape[1:] == loaded_niis[i].shape[:3]:
                             prob_affine = model_affines[i]
+                        elif probs.shape[1:] == model_masks[i].shape:
+                            prob_affine = ref_affine
                         else:
                             raise ValueError(f"Legacy probability archive {prob_path} lacks verified geometry metadata and does not match segmentation shape.")
 

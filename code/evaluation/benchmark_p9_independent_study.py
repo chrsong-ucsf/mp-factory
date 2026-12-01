@@ -297,10 +297,16 @@ def run_benchmark(
                 gt_arr = sitk.GetArrayFromImage(img_itk)  # (Z, Y, X)
                 gt_arr = np.transpose(gt_arr, (2, 1, 0))  # to (X, Y, Z)
                 spacing = img_itk.GetSpacing()
+                dir_mat = np.array(img_itk.GetDirection(), dtype=np.float64).reshape(3, 3)
+                aff_lps = np.eye(4, dtype=np.float64)
+                aff_lps[:3, :3] = dir_mat @ np.diag(np.array(spacing, dtype=np.float64))
+                aff_lps[:3, 3] = np.array(img_itk.GetOrigin(), dtype=np.float64)
+                gt_affine = np.diag([-1.0, -1.0, 1.0, 1.0]) @ aff_lps
             else:
                 nii = nib.load(gt_path)
                 gt_arr = np.asanyarray(nii.dataobj)
                 spacing = nii.header.get_zooms()[:3] if nii.header else (1.0, 1.0, 1.0)
+                gt_affine = nii.affine.copy()
         except Exception as e:
             print(f"  [CORRUPT_GT] {g_fname}: {e}")
             continue
@@ -340,7 +346,7 @@ def run_benchmark(
                 p_arr = np.asanyarray(p_nii.dataobj)
                 if p_arr.shape != gt_arr.shape:
                     import nibabel.processing as nip
-                    ref_nii = nib.Nifti1Image(gt_arr.astype(np.uint8), np.eye(4))
+                    ref_nii = nib.Nifti1Image(gt_arr.astype(np.uint8), gt_affine)
                     p_res = nip.resample_from_to(p_nii, ref_nii, order=0)
                     p_arr = np.asanyarray(p_res.dataobj)
 
@@ -355,7 +361,7 @@ def run_benchmark(
                         union = np.sum(p_bin) + np.sum(g_bin)
                         d_val = round(float((2.0 * intersect) / (union + 1e-7)), 4)
                         h_val = round(float(compute_hd95_numpy(p_bin, g_bin, spacing)), 2)
-                        _, _, b_val = compute_betti0_error(p_bin, g_bin)
+                        _, _, b_val = compute_betti0_numpy(p_bin, g_bin)
                         fpv_val = 0.0
                     else:
                         d_val = float("nan")

@@ -250,9 +250,15 @@ def generate_markdown_report(df: pd.DataFrame, out_md: str):
     # Derive observations strictly from measured metrics (F08)
     md_lines.append("\n### Measured Output Segmentation Consistency Findings:\n")
     if not summary_df.empty:
-        shift_rows = summary_df[summary_df["category"] == "Systematic HU Shift"]
-        noise_rows = summary_df[summary_df["category"] == "High Gaussian Noise"]
-        dual_rows = summary_df[summary_df["category"] == "Combined (Dual Stress)"]
+        shift_rows = summary_df[
+            summary_df["category"].isin(["Hypo-attenuation", "Hyper-concentration", "Systematic HU Shift"])
+        ]
+        noise_rows = summary_df[
+            summary_df["category"].isin(["Low-Dose CT", "Ultra-Low-Dose CT", "High Gaussian Noise"])
+        ]
+        dual_rows = summary_df[
+            summary_df["category"].isin(["Dual Stress", "Combined (Dual Stress)"])
+        ]
 
         min_dice_all = summary_df["mean_dice"].min()
         mean_dice_all = summary_df["mean_dice"].mean()
@@ -264,7 +270,7 @@ def generate_markdown_report(df: pd.DataFrame, out_md: str):
         if not shift_rows.empty:
             shift_min = shift_rows["mean_dice"].min()
             md_lines.append(
-                f"2. **Systematic HU Shift Consistency**: Evaluated across ±20 HU shifts; minimum observed segmentation Dice: {shift_min:.3f}."
+                f"2. **Systematic HU Shift Consistency**: Evaluated across ±20/±50 HU shifts; minimum observed segmentation Dice: {shift_min:.3f}."
             )
 
         if not noise_rows.empty:
@@ -292,7 +298,7 @@ def main():
     parser.add_argument("--synthetic_dir", type=str,
                         default="/mnt/scratch/user/chrsong/mp-factory/results/project10/synthetic_volumes")
     parser.add_argument("--model_path", type=str,
-                        default="/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase3/fold_2/best_mednext_phase2.pt")
+                        default="/mnt/scratch/user/chrsong/mp-factory/results/mednext_phase2/fold_0/best_mednext_phase2.pt")
     parser.add_argument("--out_csv", type=str,
                         default="/mnt/scratch/user/chrsong/mp-factory/results/project10/evaluation_reports/contrast_perturbation_stress_test.csv")
     parser.add_argument("--out_md", type=str,
@@ -301,6 +307,8 @@ def main():
                         default="/mnt/scratch/user/chrsong/mp-factory/docs/figures/project10_contrast_perturbation_robustness.png")
     parser.add_argument("--num_cases", type=int, default=30,
                         help="Number of representative cases to evaluate")
+    parser.add_argument("--min_baseline_organs", type=int, default=0,
+                        help="Minimum number of detected baseline GI organs (>=50 voxels) required per evaluated case")
     parser.add_argument("--device", type=str, default="auto")
     args = parser.parse_args()
 
@@ -340,21 +348,43 @@ def main():
         log.error(f"No synthetic volumes found in {args.synthetic_dir}")
         sys.exit(1)
 
-    eval_files = synth_files[:args.num_cases]
-    log.info(f"Discovered {len(synth_files)} volumes. Selected {len(eval_files)} cases for perturbation sweep.")
+    selected_items = []
+    if args.min_baseline_organs > 0:
+        log.info(
+            f"Discovered {len(synth_files)} volumes. Selecting up to {args.num_cases} cases with "
+            f">= {args.min_baseline_organs} detected baseline GI organs..."
+        )
+        for cand_path in synth_files:
+            cand_nii = nib.load(cand_path)
+            cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+            pred_base = run_model_inference(cand_arr, model, dev)
+            detected = sum(1 for org_id in ORGAN_MAP if int((pred_base == org_id).sum()) >= 50)
+            if detected >= args.min_baseline_organs:
+                selected_items.append((cand_path, cand_arr, pred_base))
+                if len(selected_items) >= args.num_cases:
+                    break
+        if not selected_items:
+            log.warning(
+                f"No synthetic volumes met --min_baseline_organs={args.min_baseline_organs}; "
+                "falling back to first --num_cases volumes so failure is recorded transparently."
+            )
+            for cand_path in synth_files[:args.num_cases]:
+                cand_nii = nib.load(cand_path)
+                cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+                selected_items.append((cand_path, cand_arr, run_model_inference(cand_arr, model, dev)))
+    else:
+        log.info(f"Discovered {len(synth_files)} volumes. Selected {min(len(synth_files), args.num_cases)} cases for perturbation sweep.")
+        for cand_path in synth_files[:args.num_cases]:
+            cand_nii = nib.load(cand_path)
+            cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+            selected_items.append((cand_path, cand_arr, run_model_inference(cand_arr, model, dev)))
 
     rng = np.random.default_rng(seed=42)
     records = []
 
-    for idx, s_path in enumerate(eval_files, 1):
+    for idx, (s_path, base_arr, pred_base) in enumerate(selected_items, 1):
         pair_id = os.path.basename(s_path).replace("_synthetic_contrast.nii.gz", "")
-        log.info(f"[{idx}/{len(eval_files)}] Processing {pair_id}...")
-
-        s_nii = nib.load(s_path)
-        base_arr = np.asanyarray(s_nii.dataobj).astype(np.float32)
-
-        # Baseline segmentation
-        pred_base = run_model_inference(base_arr, model, dev)
+        log.info(f"[{idx}/{len(selected_items)}] Processing {pair_id}...")
 
         for cond in PERTURBATION_CONDITIONS:
             c_name = cond["name"]

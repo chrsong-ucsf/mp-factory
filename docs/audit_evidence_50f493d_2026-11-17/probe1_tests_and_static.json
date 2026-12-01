@@ -1,0 +1,1291 @@
+{
+  "python_static": {
+    "total_py_files": 136,
+    "first_party_py_files": 99,
+    "syntax_errors": [],
+    "undefined_name_hits": [
+      {
+        "path": "code/evaluation/benchmark_p9_independent_study.py",
+        "hits": [
+          {
+            "line": 358,
+            "col": 38,
+            "name": "compute_betti0_error"
+          }
+        ]
+      },
+      {
+        "path": "code/evaluation/evaluate_multi_model_ensemble.py",
+        "hits": [
+          {
+            "line": 503,
+            "col": 42,
+            "name": "model_affines"
+          }
+        ]
+      },
+      {
+        "path": "code/training/run_scaling_sweep.py",
+        "hits": [
+          {
+            "line": 933,
+            "col": 53,
+            "name": "val_transforms"
+          },
+          {
+            "line": 944,
+            "col": 67,
+            "name": "sw_batch_size"
+          },
+          {
+            "line": 987,
+            "col": 22,
+            "name": "pd"
+          },
+          {
+            "line": 990,
+            "col": 27,
+            "name": "pd"
+          }
+        ]
+      }
+    ]
+  },
+  "slurm_shell_audit": {
+    "total_shell_sbatch": 89,
+    "syntax_failures": [],
+    "broken_py_targets": [
+      {
+        "path": "code/slurm_scripts/run_active_learning.sbatch",
+        "missing_py_targets": [
+          "/utilities/run_active_learning.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_anchor_jhu_benchmark_h200.sbatch",
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py",
+          "/code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_eval_community.sbatch",
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_eval_step2_only.sbatch",
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch",
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2.sbatch",
+        "missing_py_targets": [
+          "hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_discovery.sh",
+        "missing_py_targets": [
+          "discover_multiphase_cohort.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_evaluate_synthesis.sbatch",
+        "missing_py_targets": [
+          "/code/project10/evaluation/evaluate_synthesis.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_sample_multiphase.sbatch",
+        "missing_py_targets": [
+          "/code/project10/evaluation/sample_multiphase_diffusion.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_tumor_kinetics.sbatch",
+        "missing_py_targets": [
+          "/code/project10/kinetics/generate_multiphase_tumors.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep.sbatch",
+        "missing_py_targets": [
+          "/training/run_scaling_sweep.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep_array.sbatch",
+        "missing_py_targets": [
+          "/training/run_scaling_sweep.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step4_boundary_split.sbatch",
+        "missing_py_targets": [
+          "/utilities/run_step4_boundary_split.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step5_external_val.sbatch",
+        "missing_py_targets": [
+          "/src/eval_cross_site.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/sbatch_train_mednext.sh",
+        "missing_py_targets": [
+          "/training/train_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/submit_scaling_sweep.sh",
+        "missing_py_targets": [
+          "/evaluation/hard_threshold_autolabel.py",
+          "/training/train_mednext_phase2.py",
+          "hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/utilities/submit_audit.sh",
+        "missing_py_targets": [
+          "code/evaluate_gi_masks.py"
+        ]
+      }
+    ],
+    "gpu_policy_issues": [
+      {
+        "path": "code/slurm_scripts/eval_option_a.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/eval_option_b.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_active_learning.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_anchor_jhu_benchmark_h200.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_topup.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_k5.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_sb_fix.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_restart.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_discovery.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage1_ae.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage1_ae_ablation.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage2_synth.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_mednext.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_swin_unetr.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep_array.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step4_boundary_split.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step5_external_val.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg_bdmap.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg_gi_array.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/sbatch_train_mednext.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/smoke_test.sbatch",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/train_full_anchor.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/train_full_anchor_4gpu.sh",
+        "issues": [
+          "uses_large_gpu_without_yang_lab_qos"
+        ]
+      }
+    ],
+    "cpu_policy_issues": [
+      {
+        "path": "code/slurm_scripts/run_autolabel_phase3.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_compare_models.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_eval_pool873.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_evaluation.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_generate_showcase.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_eval_step2_only.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_registration_array.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_registration_resume.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_verify_unified_dataset.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/submit_audit_phase1.sbatch",
+        "issues": [
+          "missing_qos"
+        ]
+      }
+    ],
+    "array_worker_mismatches": [],
+    "all_files": [
+      {
+        "path": "code/data_download/download.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": []
+      },
+      {
+        "path": "code/slurm_scripts/eval_option_a.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/eval_scaling_checkpoints.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/eval_option_b.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/eval_scaling_checkpoints.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/launch_qwen.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": []
+      },
+      {
+        "path": "code/slurm_scripts/run_active_learning.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/utilities/run_active_learning.py"
+        ],
+        "py_targets": [
+          "/utilities/run_active_learning.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_anchor_jhu_benchmark_h200.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py",
+          "/code/prediction/predict_mednext.py"
+        ],
+        "py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py",
+          "/code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_audit_completeness.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/audit_dataset_completeness.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_autolabel.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_autolabel_phase2.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/hard_threshold_autolabel.py",
+          "code/evaluation/unified_gastro_dataset.py",
+          "code/utilities/merge_ensemble_chunks.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_autolabel_phase3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_benchmark_lesion_utility.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/evaluation/benchmark_lesion_augmentation_utility.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_benchmark_lesion_utility_cpu.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/evaluation/benchmark_lesion_augmentation_utility.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_compare_models.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/utilities/compare_models.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_compile_tables.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/manuscript/compile_manuscript_tables.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_contrast_perturbation_stress_test.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/evaluation/stress_test_contrast_perturbation.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_community_array.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_eval.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_phase2_eval.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_phase3_eval.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_ensemble_topup.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_eval_pool873.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/utilities/compare_models.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_evaluation.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_multi_model_ensemble.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_generate_showcase.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/utilities/generate_showcase.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_eval_community.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ],
+        "py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_eval_step2_only.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ],
+        "py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_radiologist_eval_cpu.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ],
+        "py_targets": [
+          "/code/evaluation/evaluate_jhu_radiologist_gpu.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_k5.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "hard_threshold_autolabel.py"
+        ],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py",
+          "hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_resume.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_resume_cycle3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_resume_cycle4.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_resume_cycle5.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_resume_cycle6.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase2_sb_fix.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_phase3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_pool873.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_mednext_restart.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_merge_and_autolabel.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/hard_threshold_autolabel.py",
+          "code/utilities/merge_ensemble_chunks.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_clinical_turing_test.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/evaluation/run_clinical_turing_test.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_clinical_turing_test_array.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/evaluation/run_clinical_turing_test.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_discovery.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/datasets/discover_multiphase_cohort.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_discovery.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "discover_multiphase_cohort.py"
+        ],
+        "py_targets": [
+          "code/project10/datasets/discover_multiphase_cohort.py",
+          "discover_multiphase_cohort.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_evaluate_synthesis.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/project10/evaluation/evaluate_synthesis.py"
+        ],
+        "py_targets": [
+          "/code/project10/evaluation/evaluate_synthesis.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_registration_array.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/datasets/register_multiphase_pairs.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_registration_resume.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/datasets/register_multiphase_pairs.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_sample_multiphase.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/project10/evaluation/sample_multiphase_diffusion.py"
+        ],
+        "py_targets": [
+          "/code/project10/evaluation/sample_multiphase_diffusion.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage1_ae.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/training/train_stage1_autoencoder.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage1_ae_ablation.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/training/train_stage1_autoencoder.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_stage2_synth.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/project10/training/train_stage2_synthesis.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p10_tumor_kinetics.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/code/project10/kinetics/generate_multiphase_tumors.py"
+        ],
+        "py_targets": [
+          "/code/project10/kinetics/generate_multiphase_tumors.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_p9_independent_study.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/benchmark_p9_independent_study.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_mednext.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_mednext_phase2.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_mednext_phase3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_mednext_pool873.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_swin_unetr.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_swin_unetr.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_swin_unetr_phase2.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_swin_unetr.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_predict_swin_unetr_phase3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/prediction/predict_swin_unetr.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_pytest.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "tests/test_audit_remediation_regressions.py",
+          "tests/test_reaudit_implementation_f01_f13.py",
+          "tests/test_reaudit_remediation.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_recompute_betti.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/hard_threshold_autolabel.py",
+          "code/utilities/merge_ensemble_chunks.py",
+          "code/utilities/recompute_ensemble_betti_and_triage.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_law.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/compute_scaling_law.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/training/run_scaling_sweep.py"
+        ],
+        "py_targets": [
+          "/training/run_scaling_sweep.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_scaling_sweep_array.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/training/run_scaling_sweep.py"
+        ],
+        "py_targets": [
+          "/training/run_scaling_sweep.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step4_boundary_split.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/utilities/run_step4_boundary_split.py"
+        ],
+        "py_targets": [
+          "/utilities/run_step4_boundary_split.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_step5_external_val.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/src/eval_cross_site.py"
+        ],
+        "py_targets": [
+          "/src/eval_cross_site.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2_resume.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2_resume_cycle3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2_resume_cycle4.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2_resume_cycle5.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase2_resume_cycle6.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_swin_unetr_phase3.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_swin_unetr_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/slurm_scripts/run_totalseg.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg_bdmap.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/slurm_scripts/run_totalseg_bdmap.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_totalseg_gi_array.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/slurm_scripts/run_totalseg_gi_array.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_verify_production_results.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/verify_production_results.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/run_verify_unified_dataset.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/evaluation/unified_gastro_dataset.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/sbatch_train_mednext.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/training/train_mednext.py"
+        ],
+        "py_targets": [
+          "/training/train_mednext.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/smoke_test.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": []
+      },
+      {
+        "path": "code/slurm_scripts/submit_audit_phase1.sbatch",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/utilities/analyze_audit_results.py",
+          "code/utilities/audit_phase1_gi.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/submit_scaling_sweep.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "/evaluation/hard_threshold_autolabel.py",
+          "/training/train_mednext_phase2.py",
+          "hard_threshold_autolabel.py"
+        ],
+        "py_targets": [
+          "/evaluation/hard_threshold_autolabel.py",
+          "/training/train_mednext_phase2.py",
+          "hard_threshold_autolabel.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/train_full_anchor.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/slurm_scripts/train_full_anchor_4gpu.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": [
+          "code/training/train_mednext_phase2.py"
+        ]
+      },
+      {
+        "path": "code/utilities/submit_audit.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [
+          "code/evaluate_gi_masks.py"
+        ],
+        "py_targets": [
+          "code/evaluate_gi_masks.py"
+        ]
+      },
+      {
+        "path": "CancerVerse/_run_download.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": []
+      },
+      {
+        "path": "CancerVerse/download_cancerverse.sh",
+        "syntax_ok": true,
+        "missing_py_targets": [],
+        "py_targets": []
+      }
+    ]
+  },
+  "pytest_runs": {
+    "tests_dir_individual": [
+      {
+        "file": "tests/test_audit_remediation_regressions.py",
+        "returncode": 0,
+        "stdout_tail": "tests/test_audit_remediation_regressions.py::test_synthesis_merge_rejects_support_presence_transition PASSED [ 60%]\ntests/test_audit_remediation_regressions.py::test_ensemble_merge_rejects_provenance_conflict PASSED [ 61%]\ntests/test_audit_remediation_regressions.py::test_statistical_significance_single_patient_declines_ci PASSED [ 62%]\ntests/test_audit_remediation_regressions.py::test_phase1_trainer_cli_argument_and_manifest PASSED [ 63%]\ntests/test_audit_remediation_regressions.py::test_scaling_sweep_patient_id_extraction_and_run_dir PASSED [ 64%]\ntests/test_audit_remediation_regressions.py::test_p10_stage1_and_stage2_empty_val_loader_guards PASSED [ 65%]\ntests/test_audit_remediation_regressions.py::test_eval_scaling_checkpoints_sibling_holdout_exclusion PASSED [ 66%]\ntests/test_audit_remediation_regressions.py::test_scaling_merged_mask_cache_invalidation_and_fail_closed PASSED [ 67%]\ntests/test_audit_remediation_regressions.py::test_production_verification_gate4_rejects_all_ignore_supervision PASSED [ 68%]\ntests/test_audit_remediation_regressions.py::test_production_verification_gate5_p10_lineage_fails_closed PASSED [ 69%]\ntests/test_audit_remediation_regressions.py::test_merge_ensemble_chunks_rejects_missing_vs_present_provenance PASSED [ 70%]\ntests/test_audit_remediation_regressions.py::test_statistical_significance_duplicate_checking_includes_hd95 PASSED [ 72%]\ntests/test_audit_remediation_regressions.py::test_scaling_sweep_loop_variable_does_not_shadow_gc PASSED [ 73%]\ntests/test_audit_remediation_regressions.py::test_phase1_dataset_organ_mask_physical_resampling PASSED [ 74%]\ntests/test_audit_remediation_regressions.py::test_scaling_checkpoint_eval_rejects_empty_and_unrelated_manifests PASSED [ 75%]\ntests/test_audit_remediation_regressions.py::test_merged_organ_cache_invalidation_on_tampered_output PASSED [ 76%]\ntests/test_audit_remediation_regressions.py::test_scaling_sweep_records_actual_n PASSED [ 77%]\ntests/test_audit_remediation_regressions.py::test_ensemble_merge_rejects_missing_provenance_by_default PASSED [ 78%]\ntests/test_audit_remediation_regressions.py::test_stage2_ddp_validation_is_master_gating PASSED [ 79%]\ntests/test_audit_remediation_regressions.py::test_multiphase_diffusion_sampling_rejects_contradictory_phase_mappings PASSED [ 80%]\ntests/test_audit_remediation_regressions.py::test_default_trainer_manifest_handoff_and_hash_binding PASSED [ 81%]\ntests/test_audit_remediation_regressions.py::test_actual_training_size_propagation PASSED [ 82%]\ntests/test_audit_remediation_regressions.py::test_payload_verification_rejects_truncated_nifti PASSED [ 83%]\ntests/test_audit_remediation_regressions.py::test_metric_contract_and_unproven_run_rejected PASSED [ 84%]\ntests/test_audit_remediation_regressions.py::test_ensemble_schema_rejects_missing_or_blank_subject_id PASSED [ 86%]\ntests/test_audit_remediation_regressions.py::test_historic_reconciliation_exact_counts PASSED [ 87%]\ntests/test_audit_remediation_regressions.py::test_swin_phase1_startup_and_num_classes PASSED [ 88%]\ntests/test_audit_remediation_regressions.py::test_scaling_model_config_matches_actual_instantiation_and_evaluator PASSED [ 89%]\ntests/test_audit_remediation_regressions.py::test_production_verifier_rejects_empty_manifest_and_unproven_sidecars PASSED [ 90%]\ntests/test_audit_remediation_regressions.py::test_production_verifier_rejects_nan_in_compressed_registration_and_dvf PASSED [ 91%]\ntests/test_audit_remediation_regressions.py::test_production_verifier_reaudit_8a059e2_findings PASSED [ 92%]\ntests/test_audit_remediation_regressions.py::test_production_verifier_reaudit_c69d3fe_findings PASSED [ 93%]\ntests/test_audit_remediation_regressions.py::test_eval_scaling_checkpoints_model_dispatch_explicit_and_fail_closed PASSED [ 94%]\ntests/test_audit_remediation_regressions.py::test_audit_reaudit_arch_model_id_contradiction_rejected PASSED [ 95%]\ntests/test_audit_remediation_regressions.py::test_audit_reaudit_metric_row_identity_and_evaluator_contract PASSED [ 96%]\ntests/test_audit_remediation_regressions.py::test_audit_reaudit_worker_manifest_ownership_and_idle_worker PASSED [ 97%]\ntests/test_audit_remediation_regressions.py::test_audit_reaudit_named_run_actual_evaluation_merge_and_verifier PASSED [ 98%]\ntests/test_audit_remediation_regressions.py::test_audit_reaudit_factory_architecture_contradiction PASSED [100%]\n\n======================== 93 passed in 77.90s (0:01:17) =========================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "tests/test_marginal_loss.py",
+        "returncode": 1,
+        "stdout_tail": "../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncode/training/marginal_loss.py:66: in forward\n    raise ValueError(\nE   ValueError: MarginalDiceCELoss: 'present_classes' cannot substitute for verified annotation review. Explicit verified 'reviewed_classes' metadata is required.\n__________ test_marginal_loss_missing_class_no_false_negative_penalty __________\ntests/test_marginal_loss.py:46: in test_marginal_loss_missing_class_no_false_negative_penalty\n    loss_bg = loss_fn(logits_bg, targets, present_classes=[0, 1, 2, 4])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncode/training/marginal_loss.py:66: in forward\n    raise ValueError(\nE   ValueError: MarginalDiceCELoss: 'present_classes' cannot substitute for verified annotation review. Explicit verified 'reviewed_classes' metadata is required.\n_______________________ test_marginal_loss_ignore_index ________________________\ntests/test_marginal_loss.py:59: in test_marginal_loss_ignore_index\n    loss = loss_fn(logits, targets)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncode/training/marginal_loss.py:72: in forward\n    raise ValueError(\nE   ValueError: MarginalDiceCELoss requires an explicit verified 'reviewed_classes' tensor of shape (B, C) or (B, C-1). Missing review metadata must fail closed rather than defaulting to full supervision.\n=========================== short test summary info ============================\nFAILED tests/test_marginal_loss.py::test_marginal_loss_fully_supervised - Val...\nFAILED tests/test_marginal_loss.py::test_marginal_loss_missing_class_no_false_negative_penalty\nFAILED tests/test_marginal_loss.py::test_marginal_loss_ignore_index - ValueEr...\n========================= 3 failed, 1 passed in 1.78s ==========================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "tests/test_pipeline_e2e_dryrun.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 7 items\n\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_01_adjusted_rand_score_fast_correctness PASSED [ 14%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_02_compute_clustering_metrics PASSED [ 28%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_03_merge_chunks_and_export_splits PASSED [ 42%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_04_autolabel_subject_execution PASSED [ 57%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_05_phase2_checkpoints_exist_and_load PASSED [ 71%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_06_discover_phase2_dataset_filters_degenerate_scans PASSED [ 85%]\ntests/test_pipeline_e2e_dryrun.py::TestPipelineDryRun::test_07_training_transforms_and_dataloader_batch_step PASSED [100%]\n\n========================= 7 passed in 97.66s (0:01:37) =========================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "tests/test_probability_geometry_contract.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 2 items\n\ntests/test_probability_geometry_contract.py::test_probability_geometry_round_trip PASSED [ 50%]\ntests/test_probability_geometry_contract.py::test_corrupted_probability_rejection PASSED [100%]\n\n============================== 2 passed in 0.62s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "tests/test_reaudit_implementation_f01_f13.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 9 items\n\ntests/test_reaudit_implementation_f01_f13.py::test_t01_marginal_loss_heterogeneous_batch_and_fail_closed PASSED [ 11%]\ntests/test_reaudit_implementation_f01_f13.py::test_t02_swin_phase1_constructor_syntax PASSED [ 22%]\ntests/test_reaudit_implementation_f01_f13.py::test_t03_schema_compatibility_and_provenance_separation PASSED [ 33%]\ntests/test_reaudit_implementation_f01_f13.py::test_t04_lesion_benchmark_fail_closed_and_leakage PASSED [ 44%]\ntests/test_reaudit_implementation_f01_f13.py::test_t05_registration_loader_and_session_separation PASSED [ 55%]\ntests/test_reaudit_implementation_f01_f13.py::test_t06_surface_hd95_and_permutation PASSED [ 66%]\ntests/test_reaudit_implementation_f01_f13.py::test_t07_scaling_law_patient_axis_and_safeguard PASSED [ 77%]\ntests/test_reaudit_implementation_f01_f13.py::test_t08_spatial_support_normalization PASSED [ 88%]\ntests/test_reaudit_implementation_f01_f13.py::test_t09_quarantine_registry_integrity PASSED [100%]\n\n============================== 9 passed in 7.15s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "tests/test_reaudit_remediation.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 5 items\n\ntests/test_reaudit_remediation.py::test_lesion_utility_benchmark_data_unavailable PASSED [ 20%]\ntests/test_reaudit_remediation.py::test_schema_ambiguity_rejection PASSED [ 40%]\ntests/test_reaudit_remediation.py::test_heterogeneous_batch_marginal_loss PASSED [ 60%]\ntests/test_reaudit_remediation.py::test_scaling_law_patient_cluster_bootstrap PASSED [ 80%]\ntests/test_reaudit_remediation.py::test_p9_independent_study_gating PASSED [100%]\n\n============================== 5 passed in 3.68s ===============================",
+        "stderr_tail": ""
+      }
+    ],
+    "tests_dir_combined_returncode": 1,
+    "tests_dir_combined_summary": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncode/training/marginal_loss.py:66: in forward\n    raise ValueError(\nE   ValueError: MarginalDiceCELoss: 'present_classes' cannot substitute for verified annotation review. Explicit verified 'reviewed_classes' metadata is required.\n_______________________ test_marginal_loss_ignore_index ________________________\ntests/test_marginal_loss.py:59: in test_marginal_loss_ignore_index\n    loss = loss_fn(logits, targets)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../envs/mp-factory/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncode/training/marginal_loss.py:72: in forward\n    raise ValueError(\nE   ValueError: MarginalDiceCELoss requires an explicit verified 'reviewed_classes' tensor of shape (B, C) or (B, C-1). Missing review metadata must fail closed rather than defaulting to full supervision.\n=========================== short test summary info ============================\nFAILED tests/test_marginal_loss.py::test_marginal_loss_fully_supervised - Val...\nFAILED tests/test_marginal_loss.py::test_marginal_loss_missing_class_no_false_negative_penalty\nFAILED tests/test_marginal_loss.py::test_marginal_loss_ignore_index - ValueEr...\n================== 3 failed, 117 passed in 171.23s (0:02:51) ===================",
+    "code_test_files": [
+      {
+        "file": "code/evaluation/test_totalseg_label_maps.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 8 items\n\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_remaps_default_totalseg_and_ignores_non_gi_ids PASSED [ 12%]\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_preserves_native_gi_mask PASSED [ 25%]\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_does_not_infer_schema_from_low_full_body_values PASSED [ 37%]\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_recognizes_totalseg_name_case_insensitively PASSED [ 50%]\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_rejects_unknown_full_body_schema PASSED [ 62%]\ncode/evaluation/test_totalseg_label_maps.py::test_ensemble_requires_explicit_model_names PASSED [ 75%]\ncode/evaluation/test_totalseg_label_maps.py::test_jhu_remaps_default_totalseg_to_radiologist_labels PASSED [ 87%]\ncode/evaluation/test_totalseg_label_maps.py::test_jhu_preserves_existing_gi_model_remap PASSED [100%]\n\n============================== 8 passed in 3.28s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/project10/datasets/test_multiphase_paired_dataset.py",
+        "returncode": 0,
+        "stdout_tail": "\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_supported_mask_names_are_loaded[CASE_mask.nii.gz] PASSED [  3%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_supported_mask_names_are_loaded[CASE_gi_mask.nii.gz] PASSED [  7%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_supported_mask_names_are_loaded[CASE.nii.gz] PASSED [ 11%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_full_body_totalseg_ids_map_to_gi_labels PASSED [ 14%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_missing_or_unusable_mask_raises[None] PASSED [ 18%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_missing_or_unusable_mask_raises[mask1] PASSED [ 22%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_missing_or_unusable_mask_raises[mask2] PASSED [ 25%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_missing_ct_raises[False-True] PASSED [ 29%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_missing_ct_raises[True-False] PASSED [ 33%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_malformed_ok_row_raises PASSED [ 37%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_negative_full_body_label_is_rejected PASSED [ 40%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_full_body_mask_requires_version_provenance PASSED [ 44%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_v1_mask_uses_v1_organ_ids PASSED [ 48%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_low_full_body_ids_do_not_pass_as_gi_labels PASSED [ 51%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_corrupt_mask_does_not_return_zero_sample PASSED [ 55%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[registered.nii.gz-nan] PASSED [ 59%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[registered.nii.gz-inf] PASSED [ 62%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[registered.nii.gz--inf] PASSED [ 66%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[CancerVerse/CancerVerse/CASE/ct.nii.gz-nan] PASSED [ 70%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[CancerVerse/CancerVerse/CASE/ct.nii.gz-inf] PASSED [ 74%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_nonfinite_ct_is_rejected_before_intensity_scaling[CancerVerse/CancerVerse/CASE/ct.nii.gz--inf] PASSED [ 77%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_ncct_falls_back_to_cancerverse_dbox PASSED [ 81%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_physically_disjoint_mask_is_rejected PASSED [ 85%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_physically_disjoint_target_is_rejected PASSED [ 88%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_insufficient_patch_target_support_is_rejected PASSED [ 92%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_partially_unsupported_patch_is_rejected PASSED [ 96%]\ncode/project10/datasets/test_multiphase_paired_dataset.py::test_near_complete_unsupported_patch_rejected_for_encoder_integrity PASSED [100%]\n\n============================== 27 passed in 6.49s ==============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/project10/training/test_stage2_checkpoint.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 16 items\n\ncode/project10/training/test_stage2_checkpoint.py::test_stage1_checkpoint_must_exist PASSED [  6%]\ncode/project10/training/test_stage2_checkpoint.py::test_stage1_checkpoint_must_be_continuous PASSED [ 12%]\ncode/project10/training/test_stage2_checkpoint.py::test_stage1_checkpoint_loads_every_weight_and_freezes PASSED [ 18%]\ncode/project10/training/test_stage2_checkpoint.py::test_stage1_checkpoint_rejects_partial_weights PASSED [ 25%]\ncode/project10/training/test_stage2_checkpoint.py::test_resume_restores_scheduler_optimizer_and_best_loss PASSED [ 31%]\ncode/project10/training/test_stage2_checkpoint.py::test_legacy_resume_continues_epoch_and_lr_without_new_fields PASSED [ 37%]\ncode/project10/training/test_stage2_checkpoint.py::test_legacy_resume_preserves_best_checkpoint_metric PASSED [ 43%]\ncode/project10/training/test_stage2_checkpoint.py::test_resume_rejects_different_autoencoder_even_with_override PASSED [ 50%]\ncode/project10/training/test_stage2_checkpoint.py::test_legacy_resume_requires_explicit_override PASSED [ 56%]\ncode/project10/training/test_stage2_checkpoint.py::test_totalseg_task_is_passed_to_dataset PASSED [ 62%]\ncode/project10/training/test_stage2_checkpoint.py::test_new_checkpoint_records_resume_state_and_ae_identity PASSED [ 68%]\ncode/project10/training/test_stage2_checkpoint.py::test_resume_rejects_different_mask_conditioning_even_with_override[different0] PASSED [ 75%]\ncode/project10/training/test_stage2_checkpoint.py::test_resume_rejects_different_mask_conditioning_even_with_override[different1] PASSED [ 81%]\ncode/project10/training/test_stage2_checkpoint.py::test_resume_without_mask_identity_requires_explicit_override PASSED [ 87%]\ncode/project10/training/test_stage2_checkpoint.py::test_mask_identity_uses_resolved_directory PASSED [ 93%]\ncode/project10/training/test_stage2_checkpoint.py::test_main_rejects_missing_ae_before_empty_dataset PASSED [100%]\n\n============================== 16 passed in 3.13s ==============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/training/test_dice.py",
+        "returncode": 5,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 0 items\n\n============================ no tests ran in 1.53s =============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/training/test_metrics.py",
+        "returncode": 5,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 0 items\n\n============================ no tests ran in 5.52s =============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/legacy_fixes/test_mapping.py",
+        "returncode": 5,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 0 items\n\n============================ no tests ran in 0.31s =============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_active_learning.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 3 items\n\ncode/utilities/test_active_learning.py::test_uncertainty_estimator PASSED [ 33%]\ncode/utilities/test_active_learning.py::test_active_learning_pool PASSED [ 66%]\ncode/utilities/test_active_learning.py::test_active_learning_orchestrator PASSED [100%]\n\n============================== 3 passed in 1.86s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_asymmetric_loss.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 6 items\n\ncode/utilities/test_asymmetric_loss.py::test_probability_clamping_no_nan PASSED [ 16%]\ncode/utilities/test_asymmetric_loss.py::test_ignore_index_masks_voxels PASSED [ 33%]\ncode/utilities/test_asymmetric_loss.py::test_asymmetric_penalty_fn_gt_fp PASSED [ 50%]\ncode/utilities/test_asymmetric_loss.py::test_gradient_flows_to_backbone PASSED [ 66%]\ncode/utilities/test_asymmetric_loss.py::test_multiclass_3d_shape PASSED  [ 83%]\ncode/utilities/test_asymmetric_loss.py::test_ignore_index_minus_one_noop PASSED [100%]\n\n============================== 6 passed in 1.59s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_ensemble_evaluation.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 6 items\n\ncode/utilities/test_ensemble_evaluation.py::test_triage_case_rules PASSED [ 16%]\ncode/utilities/test_ensemble_evaluation.py::test_triage_boundary_conditions PASSED [ 33%]\ncode/utilities/test_ensemble_evaluation.py::test_export_dataset_splits PASSED [ 50%]\ncode/utilities/test_ensemble_evaluation.py::test_diversity_weights PASSED [ 66%]\ncode/utilities/test_ensemble_evaluation.py::test_spatial_uncertainty PASSED [ 83%]\ncode/utilities/test_ensemble_evaluation.py::test_full_pipeline_mock PASSED [100%]\n\n============================== 6 passed in 2.89s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_fix.py",
+        "returncode": 5,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 0 items\n\n============================ no tests ran in 5.41s =============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_hard_threshold_autolabel.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 6 items\n\ncode/utilities/test_hard_threshold_autolabel.py::test_resolve_human_label_none PASSED [ 16%]\ncode/utilities/test_hard_threshold_autolabel.py::test_resolve_human_label_combined PASSED [ 33%]\ncode/utilities/test_hard_threshold_autolabel.py::test_resolve_human_label_segmentations PASSED [ 50%]\ncode/utilities/test_hard_threshold_autolabel.py::test_ignore_index_consistency PASSED [ 66%]\ncode/utilities/test_hard_threshold_autolabel.py::test_organ_classes PASSED [ 83%]\ncode/utilities/test_hard_threshold_autolabel.py::test_autolabel_e2e_synthetic PASSED [100%]\n\n============================== 6 passed in 0.83s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_unified_gastro_dataset.py",
+        "returncode": 0,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 6 items\n\ncode/utilities/test_unified_gastro_dataset.py::test_build_manifest_clean PASSED [ 16%]\ncode/utilities/test_unified_gastro_dataset.py::test_build_manifest_with_weak PASSED [ 33%]\ncode/utilities/test_unified_gastro_dataset.py::test_manifest_no_use_weak PASSED [ 50%]\ncode/utilities/test_unified_gastro_dataset.py::test_manifest_ignore_index_match PASSED [ 66%]\ncode/utilities/test_unified_gastro_dataset.py::test_verify_report_nonexistent PASSED [ 83%]\ncode/utilities/test_unified_gastro_dataset.py::test_roundtrip_dataloader PASSED [100%]\n\n============================== 6 passed in 1.90s ===============================",
+        "stderr_tail": ""
+      },
+      {
+        "file": "code/utilities/test_val_loop_smoke.py",
+        "returncode": 5,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- /mnt/scratch/user/chrsong/envs/mp-factory/bin/python\ncachedir: /tmp/tmp0iymhwit\nrootdir: /mnt/scratch/user/chrsong/mp-factory\nconfigfile: pytest.ini\nplugins: anyio-4.14.2\ncollecting ... collected 0 items\n\n============================ no tests ran in 1.55s =============================",
+        "stderr_tail": ""
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+    "executable": "/mnt/scratch/user/chrsong/envs/mp-factory/bin/python",
+    "packages": {
+      "torch": "2.13.0",
+      "monai": null,
+      "nibabel": "5.4.2",
+      "pynrrd": "1.1.3",
+      "SimpleITK": "2.5.5",
+      "numpy": "2.3.5",
+      "pandas": "3.0.3",
+      "scipy": "1.17.1",
+      "scikit-image": "0.26.0",
+      "scikit-learn": null,
+      "TotalSegmentator": "2.16.0",
+      "nnunet_mednext": "installed_no_version",
+      "pytest": "9.2.0",
+      "matplotlib": "3.11.1",
+      "seaborn": "0.13.2",
+      "tqdm": "4.69.0",
+      "einops": "0.8.2"
+    }
+  }
+}

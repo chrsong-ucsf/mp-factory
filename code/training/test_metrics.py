@@ -29,7 +29,15 @@ def compute_dice_hd95(pred_one_hot, label_one_hot, num_classes):
 
     return dice_vals, hd95_vals
 
-pred = torch.zeros(1, 4, 10, 10, 10)
-label = torch.zeros(1, 4, 10, 10, 10)
-label[:, 0, 1:5, 1:5, 1:5] = 1 # class 0 present
-print(compute_dice_hd95(pred, label, 4))
+def test_compute_dice_hd95_smoke():
+    pred = torch.zeros(1, 4, 10, 10, 10)
+    label = torch.zeros(1, 4, 10, 10, 10)
+    label[:, 0, 1:5, 1:5, 1:5] = 1  # class 0 present
+    dices, hd95s = compute_dice_hd95(pred, label, 4)
+    assert len(dices) == 4 and len(hd95s) == 4
+    assert dices[0] == 0.0 and all(d == 1.0 for d in dices[1:])
+    return dices, hd95s
+
+
+if __name__ == "__main__":
+    print(test_compute_dice_hd95_smoke())

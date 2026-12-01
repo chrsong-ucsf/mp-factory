@@ -30,13 +30,6 @@ import torch.nn.functional as F
 # ---------------------------------------------------------------------------
 NUM_CLASSES  = 5
 IGNORE_INDEX = 255
-DEVICE       = torch.device("cpu")   # CPU only — safe on login node
-
-print("=" * 60)
-print("Phase 2 Validation Loop Smoke Test")
-print(f"  PyTorch : {torch.__version__}")
-print(f"  Device  : {DEVICE}")
-print("=" * 60)
 
 
 # ---------------------------------------------------------------------------
@@ -72,106 +65,69 @@ def manual_mean_dice(vo_post_list, vl_post_list):
     return sum(dices) / len(dices) if dices else 0.0
 
 
-# ---------------------------------------------------------------------------
-# Test 1: Matching spatial sizes (should always work, baseline)
-# ---------------------------------------------------------------------------
-print("\n[Test 1] Matching image / label spatial sizes …")
+def test_val_loop_smoke():
+    """Verify validation loop shape interpolation, IGNORE_INDEX masking, and AMP APIs."""
+    # -----------------------------------------------------------------------
+    # Test 1: Matching spatial sizes (should always work, baseline)
+    # -----------------------------------------------------------------------
+    vi = torch.randn(1, 1, 16, 16, 16)
+    vl = torch.randint(0, NUM_CLASSES, (1, 1, 16, 16, 16)).float()
+    vo = torch.randn(1, NUM_CLASSES, 16, 16, 16)
 
-# Tiny tensors — logic is identical at any spatial size
-vi = torch.randn(1, 1, 16, 16, 16)
-vl = torch.randint(0, NUM_CLASSES, (1, 1, 16, 16, 16)).float()
-vo = torch.randn(1, NUM_CLASSES, 16, 16, 16)
+    if vo.shape[-3:] != vl.shape[-3:]:
+        vo = F.interpolate(vo.float(), size=vl.shape[-3:], mode="trilinear", align_corners=False)
 
-if vo.shape[-3:] != vl.shape[-3:]:
-    vo = F.interpolate(vo.float(), size=vl.shape[-3:], mode="trilinear", align_corners=False)
+    vl_clean = torch.where(vl == IGNORE_INDEX, torch.zeros_like(vl), vl)
+    vo_post  = [post_pred_fn(vo[0])]
+    vl_post  = [post_label_fn(vl_clean[0])]
+    dice     = manual_mean_dice(vo_post, vl_post)
+    assert vo_post[0].shape == vl_post[0].shape, (
+        f"Shape mismatch after post: {vo_post[0].shape} vs {vl_post[0].shape}"
+    )
+    assert 0.0 <= dice <= 1.0
 
-vl_clean = torch.where(vl == IGNORE_INDEX, torch.zeros_like(vl), vl)
-vo_post  = [post_pred_fn(vo[0])]
-vl_post  = [post_label_fn(vl_clean[0])]
-dice     = manual_mean_dice(vo_post, vl_post)
+    # -----------------------------------------------------------------------
+    # Test 2: MISMATCHED spatial sizes
+    # -----------------------------------------------------------------------
+    vo2 = torch.randn(1, NUM_CLASSES, 24, 20, 24)
+    vl2 = torch.randint(0, NUM_CLASSES, (1, 1, 16, 14, 16)).float()
+    if vo2.shape[-3:] != vl2.shape[-3:]:
+        vo2 = F.interpolate(vo2.float(), size=vl2.shape[-3:], mode="trilinear", align_corners=False)
 
-assert vo_post[0].shape == vl_post[0].shape, \
-    f"Shape mismatch after post: {vo_post[0].shape} vs {vl_post[0].shape}"
-print(f"  PASS  vo_post={tuple(vo_post[0].shape)}, vl_post={tuple(vl_post[0].shape)}, dice={dice:.4f}")
+    vl2_clean = torch.where(vl2 == IGNORE_INDEX, torch.zeros_like(vl2), vl2)
+    vo2_post  = [post_pred_fn(vo2[0])]
+    vl2_post  = [post_label_fn(vl2_clean[0])]
+    dice2     = manual_mean_dice(vo2_post, vl2_post)
+    assert vo2_post[0].shape == vl2_post[0].shape, (
+        f"Shape mismatch after fix: {vo2_post[0].shape} vs {vl2_post[0].shape}"
+    )
+    assert 0.0 <= dice2 <= 1.0
 
+    # -----------------------------------------------------------------------
+    # Test 3: IGNORE_INDEX (255) pixels are properly zeroed before metric
+    # -----------------------------------------------------------------------
+    label_with_ignore = torch.randint(0, NUM_CLASSES, (1, 1, 32, 32, 32)).float()
+    label_with_ignore[0, 0, 10:15, 10:15, 10:15] = 255.0
+    vl3_clean = torch.where(
+        label_with_ignore == IGNORE_INDEX,
+        torch.zeros_like(label_with_ignore),
+        label_with_ignore,
+    )
+    assert (vl3_clean == 255).sum() == 0, "Found 255 values in cleaned label!"
+    assert (vl3_clean < NUM_CLASSES).all(), "Labels out of range after ignore remap!"
 
-# ---------------------------------------------------------------------------
-# Test 2: MISMATCHED spatial sizes (the exact bug that crashed all jobs)
-# ---------------------------------------------------------------------------
-print("\n[Test 2] MISMATCHED image / label spatial sizes (the real bug) …")
-
-# Simulate the mismatch: prediction matches image, label is smaller
-# (mimics the 227 vs 170 real-world mismatch at tiny scale)
-vo2 = torch.randn(1, NUM_CLASSES, 24, 20, 24)   # pred follows image size
-vl2 = torch.randint(0, NUM_CLASSES, (1, 1, 16, 14, 16)).float()  # label is smaller
-
-# THE FIX: interpolate prediction to label size
-if vo2.shape[-3:] != vl2.shape[-3:]:
-    print(f"  Size mismatch detected: pred={tuple(vo2.shape[-3:])} label={tuple(vl2.shape[-3:])}")
-    vo2 = F.interpolate(vo2.float(), size=vl2.shape[-3:], mode="trilinear", align_corners=False)
-    print(f"  Interpolated prediction to: {tuple(vo2.shape[-3:])}")
-
-vl2_clean = torch.where(vl2 == IGNORE_INDEX, torch.zeros_like(vl2), vl2)
-vo2_post  = [post_pred_fn(vo2[0])]
-vl2_post  = [post_label_fn(vl2_clean[0])]
-dice2     = manual_mean_dice(vo2_post, vl2_post)
-
-assert vo2_post[0].shape == vl2_post[0].shape, \
-    f"Shape mismatch after fix: {vo2_post[0].shape} vs {vl2_post[0].shape}"
-print(f"  PASS  vo_post={tuple(vo2_post[0].shape)}, vl_post={tuple(vl2_post[0].shape)}, dice={dice2:.4f}")
-
-
-# ---------------------------------------------------------------------------
-# Test 3: IGNORE_INDEX (255) pixels are properly zeroed before metric
-# ---------------------------------------------------------------------------
-print("\n[Test 3] IGNORE_INDEX=255 boundary pixels are remapped to background …")
-
-label_with_ignore = torch.randint(0, NUM_CLASSES, (1, 1, 32, 32, 32)).float()
-# Inject some 255 voxels
-label_with_ignore[0, 0, 10:15, 10:15, 10:15] = 255.0
-
-vl3_clean = torch.where(label_with_ignore == IGNORE_INDEX,
-                         torch.zeros_like(label_with_ignore),
-                         label_with_ignore)
-
-assert (vl3_clean == 255).sum() == 0, "Found 255 values in cleaned label!"
-assert (vl3_clean < NUM_CLASSES).all(), "Labels out of range after ignore remap!"
-print(f"  PASS  All 255-voxels remapped to 0, max label value = {int(vl3_clean.max())}")
-
-
-# ---------------------------------------------------------------------------
-# Test 4: GradScaler compatibility (only if CUDA available)
-# ---------------------------------------------------------------------------
-print("\n[Test 4] GradScaler initialization compatibility …")
-if torch.cuda.is_available():
-    try:
+    # -----------------------------------------------------------------------
+    # Test 4 & 5: CUDA AMP compatibility when CUDA is available
+    # -----------------------------------------------------------------------
+    if torch.cuda.is_available():
         scaler = torch.cuda.amp.GradScaler()
-        print(f"  PASS  torch.cuda.amp.GradScaler() initialized: {type(scaler).__name__}")
-    except Exception as e:
-        print(f"  FAIL  {e}")
-        sys.exit(1)
-else:
-    print("  SKIP  No CUDA device — will be verified on GPU node at runtime")
-
-
-# ---------------------------------------------------------------------------
-# Test 5: autocast compatibility
-# ---------------------------------------------------------------------------
-print("\n[Test 5] torch.cuda.amp.autocast compatibility …")
-if torch.cuda.is_available():
-    try:
+        assert scaler is not None
         with torch.cuda.amp.autocast():
             x = torch.randn(2, 2).cuda()
             y = x @ x
-        print(f"  PASS  torch.cuda.amp.autocast() works")
-    except Exception as e:
-        print(f"  FAIL  {e}")
-        sys.exit(1)
-else:
-    print("  SKIP  No CUDA device — will be verified on GPU node at runtime")
+        assert y.shape == (2, 2)
 
 
-# ---------------------------------------------------------------------------
-print("\n" + "=" * 60)
-print("ALL TESTS PASSED — safe to submit the scaling sweep.")
-print("=" * 60)
+if __name__ == "__main__":
+    test_val_loop_smoke()
+    print("ALL TESTS PASSED — safe to submit the scaling sweep.")

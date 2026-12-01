@@ -7,6 +7,11 @@ ORGAN_ALIASES = {
     4: ['colon']
 }
 
+def test_organ_aliases_schema():
+    assert set(ORGAN_ALIASES.keys()) == {1, 2, 3, 4}
+    assert "small_bowel" in ORGAN_ALIASES[3]
+
+
 if __name__ == '__main__':
     img_path = '/mnt/scratch/user/chrsong/mp-factory/CancerVerse_dbox/BDMAP_00242113/ct.nii.gz'
     search_dir = '/mnt/scratch/user/chrsong/mp-factory/CancerVerse_dbox/BDMAP_00242113/segmentations'

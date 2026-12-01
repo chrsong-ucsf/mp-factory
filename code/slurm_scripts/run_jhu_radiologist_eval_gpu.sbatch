@@ -67,5 +67,5 @@ python -u "${BASE_DIR}/code/evaluation/evaluate_jhu_radiologist_gpu.py" \
 
 echo "====================================================================="
 echo "  Evaluation completed successfully at $(date)"
-echo "  Summary saved to: ${RESULTS_DIR}/jhu_radiologist_phase3_comparison.csv"
+echo "  Summary saved to: ${RESULTS_DIR}/jhu_radiologist_master_comparison.csv"
 echo "====================================================================="

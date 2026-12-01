@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=eval_sweep_A
-#SBATCH --partition=gpu,large_gpu
-#SBATCH --qos=hpc_core
-#SBATCH --gres=gpu:nvidia_l40s:1
+#SBATCH --partition=gpu
+#SBATCH --qos=gpu
+#SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=24G
 #SBATCH --time=02:00:00
