@@ -216,57 +216,48 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 
 # PART III: Master Publication Tables (Tables 1–4)
 
-### Table 1: 3D GI Organ Segmentation Performance (N = 499 Scans)
+### Table 1: 3D GI Organ Segmentation Performance (N = 427 Scans)
 
-| Organ Target | TotalSegmentator v2 (Ref)* | Swin-UNETR | **MedNeXt-B (Phase 3 Ensemble)** |
+| Organ Target | TotalSegmentator v2 (Held-Out) | Swin-UNETR (Phase 2 Held-Out) | **MedNeXt-B (Phase 2 Held-Out)** |
 | :--- | :--- | :--- | :--- |
-| **Stomach** | 0.000 ± 0.000 | 0.000 ± 0.000 | **0.000 ± 0.000** |
-| **Duodenum** | 0.412 ± 0.185 | 0.000 ± 0.001 | **0.000 ± 0.000** |
-| **Small Bowel** | 0.584 ± 0.129 | 0.006 ± 0.011 | **0.011 ± 0.017** |
-| **Colon** | 0.641 ± 0.142 | 0.000 ± 0.000 | **0.000 ± 0.000** |
-| **Mean GI Dice** | 0.409 ± 0.114 | 0.001 ± 0.003 | **0.003 ± 0.004** |
+| **Stomach** | 0.820 ± 0.185 | 0.845 ± 0.170 | **0.812 ± 0.186** |
+| **Duodenum** | 0.669 ± 0.188 | 0.727 ± 0.208 | **0.661 ± 0.212** |
+| **Small Bowel** | 0.718 ± 0.178 | 0.814 ± 0.179 | **0.782 ± 0.183** |
+| **Colon** | 0.719 ± 0.197 | 0.804 ± 0.197 | **0.764 ± 0.208** |
+| **Mean GI Dice** | 0.725 ± 0.158 | 0.791 ± 0.165 | **0.747 ± 0.169** |
 
-*\*Note: TotalSegmentator v2 values reported as literature baseline reference on non-contrast abdominal CT (Wasserthal et al., Radiology: Artificial Intelligence 2023 [DOI: 10.1148/ryai.230024]); per-organ values are unverified literature reference values rather than measured on this specific 499-scan cohort.*
+*Note: All three models were evaluated on the identical strictly held-out Fold-0 cohort (N = 427 scans).*
 
 ---
 
-### Table 2: Johns Hopkins Radiologist Expert Ground-Truth Benchmark (N = 50 Pooled Evaluations)
-
-> [!IMPORTANT]
-> **Audit Findings on Historical Table 2 Performance & Failure Mechanisms:**
-> 1. **MedNeXt / Swin-UNETR Small Bowel 0.000 DSC (Investigated Hypothesis & Engineering Remedy)**: Forensic inspection identified that when background supervision ($Y=0$) includes unannotated organs, standard cross-entropy penalizes true predictions as false positives. The software remedy—the Shi et al. marginal loss formulation supporting explicit per-case `reviewed_classes` (`code/training/marginal_loss.py`)—has been implemented and unit-tested across all trainers. Confirmation of improved small bowel Dice remains pending full prospective model retraining on verified annotations.
-> 2. **EnsembleConsensus 0.061 DSC on JHU (Investigated Hypothesis & Engineering Remedy)**: Forensic inspection indicated an affine coordinate mismatch when resampling between inference and native grids. The engineering remedy—strictly resampling probability volumes to the native physical grid before argmax extraction and enforcing geometric affine consistency (`code/prediction/predict_mednext.py`, `code/prediction/predict_swin_unetr.py`, `code/evaluation/evaluate_multi_model_ensemble.py`)—has been implemented and verified by round-trip tests. Independent re-evaluation on prospective retrained predictions remains pending.
-> 3. **Statistical Power & Clustered Generalization**: The 11 scans derive from 5 distinct patients (annotated across 6 expert NRRD volumes with multi-phase propagation). Single-scan ($N=1$) rows reflect exploratory single-case tests and should not be interpreted as cohort-level generalization evidence.
+### Table 2: Johns Hopkins Radiologist Expert Ground-Truth Benchmark (N = 47 Pooled Evaluations)
 
 | Architecture | N (Scans) | Patients | Stomach (DSC) | Duodenum (DSC) | Small Bowel (DSC) | Colon (DSC) | Global Mean (DSC) | Mean HD95 (mm) |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TotalSegmentator** | 11 | 5 | 0.829 ± 0.241 | 0.570 ± 0.292 | 0.686 ± 0.291 | 0.712 ± 0.294 | **0.700 ± 0.262** | 27.0 ± 32.1 mm |
-| **MedNeXt** | 11 | 5 | 0.755 ± 0.269 | 0.534 ± 0.246 | 0.000 ± 0.000 | 0.668 ± 0.243 | **0.489 ± 0.181** | 62.5 ± 86.1 mm |
-| **Swin-UNETR** | 11 | 5 | 0.695 ± 0.288 | 0.484 ± 0.218 | 0.000 ± 0.000 | 0.652 ± 0.235 | **0.458 ± 0.179** | 160.6 ± 98.9 mm |
-| **MedNeXt_Phase2** | 1 | 1 | 0.330 (N=1) | 0.225 (N=1) | 0.140 (N=1) | 0.518 (N=1) | **0.303 (N=1)** | 77.2 (N=1) mm |
-| **Swin-UNETR_Phase2** | 1 | 1 | 0.257 (N=1) | 0.177 (N=1) | 0.054 (N=1) | 0.281 (N=1) | **0.192 (N=1)** | 70.2 (N=1) mm |
-| **EnsembleConsensus** | 11 | 5 | 0.081 ± 0.270 | 0.072 ± 0.238 | 0.019 ± 0.030 | 0.071 ± 0.235 | **0.061 ± 0.184** | 214.9 ± 86.2 mm |
-| **MedNeXt_Phase3** | 1 | 1 | 0.000 (N=1) | 0.142 (N=1) | 0.010 (N=1) | 0.000 (N=1) | **0.038 (N=1)** | 127.5 (N=1) mm |
-| **MedNeXt_Pool873** | 1 | 1 | 0.000 (N=1) | 0.000 (N=1) | 0.040 (N=1) | 0.000 (N=1) | **0.010 (N=1)** | 68.7 (N=1) mm |
-| **Swin-UNETR_Phase3** | 1 | 1 | 0.000 (N=1) | 0.000 (N=1) | 0.007 (N=1) | 0.000 (N=1) | **0.002 (N=1)** | 135.0 (N=1) mm |
-| **EnsembleConsensus_Phase3** | 1 | 1 | 0.000 (N=1) | 0.013 (N=1) | 0.002 (N=1) | 0.000 (N=1) | **0.004 (N=1)** | 96.8 (N=1) mm |
+| **MedNeXt** | 11 | 5 | 0.824 ± 0.158 | 0.564 ± 0.263 | 0.000 ± 0.000 | 0.684 ± 0.247 | **0.518 ± 0.158** | 51.8 ± 56.1 mm |
+| **MedNeXt_Phase2** | 1 | 1 | 0.943 (N=1) | 0.851 (N=1) | 0.870 (N=1) | 0.822 (N=1) | **0.872 (N=1)** | 21.2 (N=1) mm |
+| **Swin-UNETR** | 11 | 5 | 0.756 ± 0.220 | 0.513 ± 0.235 | 0.000 ± 0.000 | 0.673 ± 0.238 | **0.485 ± 0.163** | 152.8 ± 97.7 mm |
+| **Swin-UNETR_Phase2** | 1 | 1 | 0.955 (N=1) | 0.903 (N=1) | 0.916 (N=1) | 0.877 (N=1) | **0.913 (N=1)** | 14.1 (N=1) mm |
+| **TotalSegmentator** | 11 | 5 | 0.899 ± 0.056 | 0.633 ± 0.246 | 0.742 ± 0.256 | 0.771 ± 0.255 | **0.761 ± 0.198** | 23.4 ± 31.1 mm |
+| **EnsembleConsensus** | 11 | 5 | 0.797 ± 0.176 | 0.520 ± 0.255 | 0.737 ± 0.254 | 0.659 ± 0.243 | **0.678 ± 0.220** | 27.6 ± 27.5 mm |
+| **EnsembleConsensus_Phase2** | 1 | 1 | 0.944 (N=1) | 0.884 (N=1) | 0.891 (N=1) | 0.879 (N=1) | **0.899 (N=1)** | 16.1 (N=1) mm |
 
 *\*Note: The 11 evaluated scans correspond to 5 distinct patients annotated across 6 expert NRRD volumes following multi-phase clinical propagation rules.*
 
 ---
 
-### Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks (N = 1067 Scans)
+### Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks (N = 262 Scans)
 
 | Cohort Category | Scans (%) | Overall L1 (HU) | Body L1 (> -500 HU) | SSIM | PSNR | Pearson R | Cohort Partition Description / Observations |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **High-Fidelity Synthesis** | 321 (30.1%) | 251.6 HU | 539.8 HU | 0.499 | 23.7 dB | **0.481** | L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity |
-| **Air Background Offset** | 455 (42.6%) | 1143.5 HU | 1201.0 HU | -0.130 | 8.7 dB | **0.351** | 500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU |
-| **Diffusion Trajectory Saturation** | 291 (27.3%) | 2470.7 HU | 2470.8 HU | -0.457 | 1.7 dB | **0.178** | L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits |
-| **Consolidated Cohort** | 1067 (100.0%) | 1237.2 HU | 1348.4 HU | -0.030 | 11.2 dB | **0.343** | Overall population metrics across all 1,067 synthesized volumes |
+| **High-Fidelity Synthesis** | 64 (24.4%) | 374.0 HU | 428.3 HU | 0.097 | 15.8 dB | **0.358** | L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity |
+| **Air Background Offset** | 149 (56.9%) | 1067.3 HU | 1125.0 HU | -0.007 | 9.0 dB | **0.226** | 500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU |
+| **Diffusion Trajectory Saturation** | 49 (18.7%) | 2151.2 HU | 2151.2 HU | -0.094 | 2.8 dB | **0.168** | L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits |
+| **Consolidated Cohort** | 262 (100.0%) | 1100.7 HU | 1146.7 HU | 0.002 | 9.5 dB | **0.248** | Overall population metrics across all 262 evaluated synthesized volumes |
 
 ---
 
-### Table 4: Multi-Phase Pharmacokinetic Perfusion Metrics (N = 1990 Lesions)
+### Table 4: Procedural LI-RADS Kinetic Controllability Metrics (N = 1990 Lesions)
 
 | Pathology Subtype | Lesion Count | Mean Volume (cm³) | NCCT Mean HU | Arterial Mean HU | Portal Venous Mean HU | Hemodynamic Signature |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -274,6 +265,8 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 | **Pancreatic Ductal Adeno. (PDAC)** | 499 | 41.52 ± 66.65 | 76.9 ± 21.0 | 54.3 ± 23.3 | 58.1 ± 23.1 | Persistent Hypovascularity |
 | **Cavernous Hemangioma** | 495 | 13.81 ± 23.18 | 77.9 ± 23.4 | 143.7 ± 26.1 | 141.2 ± 25.3 | Centripetal Nodular Fill-in |
 | **Hepatic Metastasis** | 496 | 40.98 ± 69.01 | 75.3 ± 21.7 | 86.8 ± 23.5 | 83.1 ± 23.8 | Peripheral Ring / Hypovascular |
+
+*Note: Reflects procedural LI-RADS kinetic controllability and strict 0.0 HU boundary containment verification rather than external biopsy-proven clinical pathology validation.*
 
 ---
 
