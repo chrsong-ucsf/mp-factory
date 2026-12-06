@@ -27,18 +27,22 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --after_p9_pred)
+            [[ $# -ge 2 && -n "$2" ]] || { echo "Missing value for $1" >&2; exit 2; }
             AFTER_P9_PRED="$2"
             shift 2
             ;;
         --after_p10_reg)
+            [[ $# -ge 2 && -n "$2" ]] || { echo "Missing value for $1" >&2; exit 2; }
             AFTER_P10_REG="$2"
             shift 2
             ;;
         --jhu_hf_repo)
+            [[ $# -ge 2 && -n "$2" ]] || { echo "Missing value for $1" >&2; exit 2; }
             JHU_HF_REPO="$2"
             shift 2
             ;;
         --independent_gt_dir)
+            [[ $# -ge 2 && -n "$2" ]] || { echo "Missing value for $1" >&2; exit 2; }
             INDEPENDENT_GT_DIR="$2"
             shift 2
             ;;
@@ -61,9 +65,36 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+for job_ids in "${AFTER_P9_PRED}" "${AFTER_P10_REG}"; do
+    if [[ -n "$job_ids" && ! "$job_ids" =~ ^[0-9]+(,[0-9]+)*$ ]]; then
+        echo "Invalid dependency job IDs: $job_ids" >&2
+        exit 2
+    fi
+done
+
+scripts=(run_finalize_project.sbatch)
+if [ "${RUN_P9}" -eq 1 ]; then
+    scripts+=(run_compare_models_phase2.sbatch run_jhu_full_n11_pipeline.sbatch)
+fi
+if [ "${RUN_P10}" -eq 1 ]; then
+    scripts+=(run_p10_stage2_synth.sbatch run_p10_sample_multiphase.sbatch
+        run_p10_evaluate_synthesis.sbatch run_p10_evaluate_synthesis_merge.sbatch
+        run_p10_clinical_turing_test_array.sbatch run_p10_clinical_turing_merge.sbatch
+        run_contrast_perturbation_stress_test.sbatch run_verify_tumor_kinetics.sbatch)
+fi
+for script in "${scripts[@]}"; do
+    if [ ! -f "${SLURM_DIR}/${script}" ]; then
+        echo "Required batch script not found: ${SLURM_DIR}/${script}" >&2
+        exit 1
+    fi
+done
+
 # Auto-discover active upstream jobs via squeue if not explicitly overridden
 if command -v squeue >/dev/null 2>&1; then
-    QUEUE_LINES="$(squeue -u "${USER:-chrsong}" -h -o "%A %j" 2>/dev/null || true)"
+    if ! QUEUE_LINES="$(squeue -u "${USER:-chrsong}" -h -o "%A %j")"; then
+        echo "Could not query Slurm for upstream jobs; no jobs were submitted." >&2
+        exit 1
+    fi
     if [ -z "${AFTER_P9_PRED}" ] && [ -n "${QUEUE_LINES}" ]; then
         AFTER_P9_PRED="$(echo "${QUEUE_LINES}" | awk '$2 ~ /^(mednext_p2_pred|swin_p2_pred|ens_p2_merge|jhu_rad_eval|compile_tables)$/ {print $1}' | sort -u | paste -sd, -)"
     fi
@@ -75,6 +106,9 @@ if command -v squeue >/dev/null 2>&1; then
             AFTER_P10_REG="$(echo "${QUEUE_LINES}" | awk '$2 == "p10_reg" {print $1}' | sort -u | paste -sd, -)"
         fi
     fi
+elif [ "${MODE}" = "submit" ]; then
+    echo "squeue is unavailable; no jobs were submitted." >&2
+    exit 1
 fi
 
 DRY_COUNTER=900000
@@ -94,7 +128,18 @@ submit_job() {
     cmd+=("${script_path}")
 
     if [ "${MODE}" = "submit" ]; then
-        LAST_JOB_ID="$("${cmd[@]}")"
+        local response
+        if ! response="$("${cmd[@]}")"; then
+            echo "Submission failed for ${script_path}; previously submitted jobs remain queued." >&2
+            return 1
+        fi
+        # A federated Slurm installation may append ';cluster' to --parsable output.
+        LAST_JOB_ID="${response%%;*}"
+        if [[ ! "${LAST_JOB_ID}" =~ ^[0-9]+$ ]]; then
+            echo "Unexpected sbatch response for ${script_path}: ${response}" >&2
+            return 1
+        fi
+        echo "Submitted ${LAST_JOB_ID}: ${script_path}"
     else
         DRY_COUNTER=$((DRY_COUNTER + 1))
         LAST_JOB_ID="${DRY_COUNTER}"

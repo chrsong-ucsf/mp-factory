@@ -81,6 +81,15 @@ mp-factory/
 
 The end-to-end flow is: **download → segment → ensemble-cleanse → distill → validate.**
 
+Project 10 code lives in `code/project10/`, including datasets, spatial
+processing, autoencoder and diffusion training, synthesis evaluation, and tumor
+kinetics. Its dependency launcher is
+`code/slurm_scripts/submit_next_steps_pipeline.sh` and defaults to a dry run.
+Inspect its arguments, current jobs, manifests, checkpoint provenance, and
+downstream dependencies before submitting. Checkpoint paths can change during
+training, so use the same stable Stage 1 checkpoint for Stage 2 and sampling.
+Evaluate patient-level splits and report whether results include training cases.
+
 ### 1. Data Ingestion & Management
 - **`code/data_download/download.sbatch`** — SLURM job that downloads `BodyMaps/CancerVerse` via `hf download`.
 - **`CancerVerse/download_cancerverse.sh`** — shell utility for dataset retrieval.
@@ -189,7 +198,7 @@ sbatch code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch
 
 - **Git:** this directory is the git root (`origin: chrsong-ucsf/mp-factory`). Commit code/doc changes; never commit data, `results/`, `logs/`, or `*.nii.gz` (already gitignored).
 - **Paths:** scripts hardcode cluster paths under `/mnt/scratch/user/chrsong/mp-factory`; when editing locally, keep those defaults unless the task says otherwise.
-- **SLURM ↔ script coupling:** `slurm_scripts/*.sbatch` reference scripts by absolute path. After the subdirectory reorg, **12 of the 13** `.sbatch` jobs still point at the old flat `code/<script>.py` location (only `run_jhu_radiologist_eval_gpu.sbatch` was updated to the new `code/evaluation/...` path). Fix the `python -u ...` target to the correct subdirectory (e.g. `code/training/train_mednext.py`, `code/evaluation/evaluate_multi_model_ensemble.py`) before submitting any job.
+- **SLURM ↔ script coupling:** Check the referenced scripts, arguments, inputs, outputs, and dependencies before submitting a job. Several historical scripts may use outdated paths or assumptions.
 - **Organ label map is fixed** (`0..4` above); keep it consistent across training, prediction, and evaluation.
 - **SLURM Execution for All Workloads (GPU & CPU):**
   - **All jobs and heavy operations must run through Slurm, including CPU jobs and verification suites.** Running heavy audits, test suites, or verifications directly on the login node is prohibited and slow. Dedicated runners `code/slurm_scripts/run_pytest.sbatch` and `code/slurm_scripts/run_verify_production_results.sbatch` are provided.
@@ -202,9 +211,7 @@ sbatch code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch
       - `ggpu3-[17-29]` & `ggpu5-[01-03]`: NVIDIA **H200 / H200 NVL** (141GB) in `partition=large_gpu`
     - In Slurm `.sbatch` configurations, never pin jobs to specific nodes with `--nodelist` or restrict exclusively to `ggpu1`. Use general resource requests (`#SBATCH --partition=gpu` with `#SBATCH --qos=gpu` and `#SBATCH --gres=gpu:1`) to allow the scheduler to dispatch immediately across all available H100 NVL, L40S, and RTX 6000 Ada GPUs as slots open up. (Do NOT specify `large_gpu` unless using an authorized lab QOS like `yang_lab_qos`, as `large_gpu` rejects general `qos=gpu`).
 - **Knowledge graph:** `graphify-out/GRAPH_REPORT.md` is a generated map of modules/relationships; regenerate rather than hand-edit.
-- **Proactive Specialized Subagents (PERMISSION GRANTED):**
-  - **Proactively define and spin up specialized subagents** (`define_subagent` and `invoke_subagent`) whenever a repetitive, intensive, multi-step, or heavy background task is needed (e.g. codebase AST indexing, knowledge graph synchronization, dataset integrity auditing, log analysis, parallel sweeps, evaluation monitoring, or batch data preprocessing).
-  - Do not hesitate or wait for explicit manual requests before delegating heavy or repetitive tasks to specialized subagents. Equip each subagent with an appropriate domain-specific role, system prompt, and required tool permissions so they can operate autonomously in the background and report back upon completion.
+- **Specialized subagents:** Use the available agent tools to delegate independent work when the task warrants it and session instructions permit. The roles in `.agents/rules/subagents.md` are reusable task descriptions, not preconfigured processes. Give each agent a bounded scope, avoid conflicting edits, and review its results. Heavy computation still runs through Slurm.
 - **No Wasteful Polling Timers (Token & Turn Efficiency):**
   - **Do NOT schedule short one-shot timers or recurring cron triggers (e.g. via the `schedule` tool) to poll or wait on Slurm jobs, background processes, or log files.**
   - Setting short wake-up timers repeatedly triggers model turns and consumes tokens pointlessly. When a Slurm job or long-running process is dispatched, report the submission details, job ID, and expected log paths, or proceed immediately with other independent tasks. Never set intermediate timers to poll running jobs.
