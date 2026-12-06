@@ -177,9 +177,17 @@ def run_model_inference(ct_vol: np.ndarray, model: torch.nn.Module, device: torc
     return pred
 
 
-def merge_turing_chunks(chunk_pattern: str, out_csv: str) -> pd.DataFrame:
+def merge_turing_chunks(chunk_pattern: str, out_csv: str, expected_shards: int = 0) -> pd.DataFrame:
     """Merge sharded clinical Turing test CSVs into a single deterministic summary CSV."""
     shard_paths = sorted(glob.glob(chunk_pattern))
+    if expected_shards:
+        if chunk_pattern.count("*") != 1 or any(c in chunk_pattern for c in "?["):
+            raise ValueError("Expected shard validation requires a pattern with one '*' wildcard")
+        expected_paths = {chunk_pattern.replace("*", str(i)) for i in range(expected_shards)}
+        missing = sorted(expected_paths - set(shard_paths))
+        if missing:
+            raise FileNotFoundError(f"Missing clinical Turing shards: {missing}")
+        shard_paths = sorted(expected_paths)
     if not shard_paths:
         raise FileNotFoundError(f"No Turing chunk CSVs matched pattern: {chunk_pattern}")
 
@@ -226,6 +234,8 @@ def main():
                         help="Merge existing shard CSVs matched by --chunk_pattern and exit")
     parser.add_argument("--chunk_pattern", type=str, default="",
                         help="Glob pattern of shard CSVs to merge when --merge_only is set")
+    parser.add_argument("--expected_shards", type=int, default=0,
+                        help="Require shard files numbered 0 through N-1 when merging")
     args = parser.parse_args()
 
     if args.merge_only:
@@ -233,7 +243,9 @@ def main():
             os.path.dirname(os.path.abspath(args.out_csv)),
             "clinical_turing_test_chunk_*.csv",
         )
-        merged = merge_turing_chunks(pattern, args.out_csv)
+        if args.expected_shards < 0:
+            parser.error("--expected_shards must be nonnegative")
+        merged = merge_turing_chunks(pattern, args.out_csv, args.expected_shards)
         print("\n" + "=" * 60)
         print(" CLINICAL TURING TEST MERGED SUMMARY")
         print("=" * 60)
@@ -241,6 +253,8 @@ def main():
         print(f"Total Cases Passed: {merged['passed_turing_test'].sum()} / {len(merged)} ({merged['passed_turing_test'].mean() * 100:.1f}%)")
         return
 
+    if args.total_workers < 1 or not 0 <= args.array_id < args.total_workers:
+        parser.error("--array_id must be within the positive --total_workers range")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     log.info(f"Using compute device: {device}")
 
@@ -268,12 +282,20 @@ def main():
     # 2. Discover pairs
     all_synth_files = sorted(glob.glob(os.path.join(args.synthetic_dir, "*_synthetic_contrast.nii.gz")))
     log.info(f"Found {len(all_synth_files)} synthetic volumes in {args.synthetic_dir}")
+    if not all_synth_files:
+        raise RuntimeError(f"No synthetic volumes found in {args.synthetic_dir}")
 
     chunk_size = (len(all_synth_files) + args.total_workers - 1) // args.total_workers
     start_idx = args.array_id * chunk_size
     end_idx = min(start_idx + chunk_size, len(all_synth_files))
     synth_files = all_synth_files[start_idx:end_idx]
     log.info(f"[Worker {args.array_id}/{args.total_workers}] Assigned {len(synth_files)} volumes (indices {start_idx}..{end_idx-1})")
+    if not synth_files:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out_csv)), exist_ok=True)
+        with open(args.out_csv, "w"):
+            pass
+        log.info("Worker has no assigned volumes; wrote an empty shard.")
+        return
 
     records = []
     processed = 0
@@ -328,7 +350,7 @@ def main():
 
     if records:
         df = pd.DataFrame(records)
-        os.makedirs(os.path.dirname(args.out_csv), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(args.out_csv)), exist_ok=True)
         df.to_csv(args.out_csv, index=False)
         log.info(f"Clinical Turing Test complete! Saved to {args.out_csv}")
         print("\n" + "=" * 60)
@@ -337,7 +359,7 @@ def main():
         print(df[["turing_dice_stomach", "turing_dice_duodenum", "turing_dice_small_bowel", "turing_dice_colon", "mean_turing_dice"]].mean().to_string())
         print(f"Total Cases Passed: {df['passed_turing_test'].sum()} / {len(df)} ({df['passed_turing_test'].mean() * 100:.1f}%)")
     else:
-        log.error("No valid pairs evaluated.")
+        raise RuntimeError(f"No valid pairs evaluated among {len(synth_files)} assigned volumes.")
 
 
 if __name__ == "__main__":

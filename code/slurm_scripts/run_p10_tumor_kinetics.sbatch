@@ -10,6 +10,8 @@
 #SBATCH --time=04:00:00
 #SBATCH --array=0-3
 
+set -eo pipefail
+
 # -----------------------------------------------------------------------------
 # Module Loading & Environment Activation
 # -----------------------------------------------------------------------------
@@ -29,7 +31,7 @@ mkdir -p "${OUT_DIR}"
 
 echo "====================================================================="
 echo "  Project 10 Multi-Phase Tumor Kinetics Synthesis"
-echo "  Worker: ${SLURM_ARRAY_TASK_ID} / 6 parallel workers"
+echo "  Worker: ${SLURM_ARRAY_TASK_ID} / 4 parallel workers"
 echo "  Date:   $(date)"
 echo "  Output: ${OUT_DIR}"
 echo "====================================================================="

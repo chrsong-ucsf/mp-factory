@@ -32,6 +32,7 @@ echo "====================================================================="
 python -u "${BASE_DIR}/code/project10/evaluation/run_clinical_turing_test.py" \
     --merge_only \
     --chunk_pattern "${CHUNK_PATTERN}" \
+    --expected_shards 4 \
     --out_csv "${OUT_CSV}"
 
 echo "Clinical Turing Test merge finished at $(date)."

@@ -275,6 +275,18 @@ def test_stress_report_categories_and_turing_merge(tmp_path):
     assert list(merged_df["pair_id"]) == ["A", "B"]
 
 
+def test_turing_merge_requires_expected_shards_and_accepts_empty_worker(tmp_path):
+    from code.project10.evaluation.run_clinical_turing_test import merge_turing_chunks
+
+    pattern = str(tmp_path / "chunk_*.csv")
+    output = str(tmp_path / "merged.csv")
+    pd.DataFrame([{"pair_id": "A"}]).to_csv(tmp_path / "chunk_0.csv", index=False)
+    with pytest.raises(FileNotFoundError, match="chunk_1.csv"):
+        merge_turing_chunks(pattern, output, expected_shards=2)
+    (tmp_path / "chunk_1.csv").touch()
+    assert list(merge_turing_chunks(pattern, output, expected_shards=2)["pair_id"]) == ["A"]
+
+
 def test_verify_tumor_kinetic_controllability_e2e(tmp_path):
     from code.project10.evaluation.verify_tumor_kinetic_controllability import main as kin_main
 

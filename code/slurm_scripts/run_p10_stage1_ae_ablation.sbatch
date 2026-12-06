@@ -11,6 +11,8 @@
 #SBATCH --output=logs/p10_stage1_ablation_%j.out
 #SBATCH --error=logs/p10_stage1_ablation_%j.err
 
+set -eo pipefail
+
 # ---------------------------------------------------------------------------
 # Project 10 Phase 3 Stage 1: Continuous Latent Autoencoder Ablation (--no_vq)
 # ---------------------------------------------------------------------------

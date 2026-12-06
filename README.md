@@ -8,6 +8,9 @@ Instead of hand-correcting noisy labels across ~22,000 scans, MultiPhase-GI math
 
 > 🌟 **Featured Deliverable: [3D GI Organ Segmentation Showcase](docs/SHOWCASE.md)** — High-resolution 2D orthoviews, cranial-to-caudal progression montages, canonical 3D surface reconstructions, and Johns Hopkins radiologist ground-truth comparisons across 4 clinical cases.
 
+For Project 9A and Project 10 entry points, inputs, and outputs, see the
+[workflow index](docs/WORKFLOW_INDEX.md).
+
 ## 🚀 Key Features
 
 1. **Data Ingestion & HPC Downloading** — automated pulls of large-scale 3D CT datasets (`BodyMaps`/`CancerVerse`) via Hugging Face Hub.

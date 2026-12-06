@@ -1,8 +1,8 @@
 {
   "AGENTS.md": {
-    "mtime": 1793343171.5208051,
-    "seen": 1793409119.770969,
-    "ast_hash": "bc342e2672c5cc7b62c43e56d448bd47",
+    "mtime": 1796517513.648774,
+    "seen": 1796517682.3998146,
+    "ast_hash": "93392f79f0cd14b318f2402473f0924a",
     "semantic_hash": ""
   },
   "code/active_learning/__init__.py": {
@@ -18,9 +18,9 @@
     "semantic_hash": "c51a806e72d8ed647c95bc4c1577c4a6"
   },
   "README.md": {
-    "mtime": 1793343166.9357526,
-    "seen": 1793409119.7709734,
-    "ast_hash": "22ac39e317ce0def0ea9ef83f618d700",
+    "mtime": 1796517650.7197516,
+    "seen": 1796517682.3999069,
+    "ast_hash": "e0796f0d28daa3eddbac5f2c4061a6b7",
     "semantic_hash": ""
   },
   "code/__init__.py": {
@@ -30,10 +30,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "code/evaluation/compute_scaling_law.py": {
-    "mtime": 1789403088.5244129,
-    "seen": 1791941393.6729698,
-    "ast_hash": "6352dfa477327cc8e63bb8d75497691b",
-    "semantic_hash": "6352dfa477327cc8e63bb8d75497691b"
+    "mtime": 1794146225.4658537,
+    "seen": 1796517682.397469,
+    "ast_hash": "f733060a2437041721c5a005159f583e",
+    "semantic_hash": ""
   },
   "code/evaluation/diagnose_small_bowel.py": {
     "mtime": 1789402813.6615987,
@@ -42,10 +42,10 @@
     "semantic_hash": "40e3781fa0cbcf90365d7418ef17e2b6"
   },
   "code/evaluation/eval_scaling_checkpoints.py": {
-    "mtime": 1789398529.7468836,
-    "seen": 1791941393.6729717,
-    "ast_hash": "91ff1148e37b975e66f2617debaf65b0",
-    "semantic_hash": "91ff1148e37b975e66f2617debaf65b0"
+    "mtime": 1793919666.2156482,
+    "seen": 1796517682.397522,
+    "ast_hash": "95418ec196ae5514aeac282a72e90a06",
+    "semantic_hash": ""
   },
   "code/evaluation/evaluate_gi_masks.py": {
     "mtime": 1789149485.2543676,
@@ -54,9 +54,9 @@
     "semantic_hash": "1995baf25a6e5f2ff1cf4c6ada5fdd89"
   },
   "code/evaluation/evaluate_jhu_radiologist_gpu.py": {
-    "mtime": 1793478154.3100855,
-    "seen": 1793479330.9221117,
-    "ast_hash": "5191ef0250ed02e66b2a7dfd9c775eda",
+    "mtime": 1794949171.1613696,
+    "seen": 1796517682.39757,
+    "ast_hash": "accfeb05a23497fe519d2ddb5934633e",
     "semantic_hash": ""
   },
   "code/evaluation/evaluate_jhu_radiologist_set.py": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "code/evaluation/evaluate_multi_model_ensemble.py": {
-    "mtime": 1793344592.2618742,
-    "seen": 1793409119.7708542,
-    "ast_hash": "619a4406a4c67473ec8b1c0a1398cc52",
+    "mtime": 1794944515.471669,
+    "seen": 1796517682.3976166,
+    "ast_hash": "a5fb0a05c6f1fc7f60778669ee4b5d96",
     "semantic_hash": ""
   },
   "code/evaluation/generate_audit_from_predictions.py": {
@@ -78,10 +78,10 @@
     "semantic_hash": "3bb5c0ff72d9d8f6852c4e90e83819d0"
   },
   "code/evaluation/hard_threshold_autolabel.py": {
-    "mtime": 1791927688.5447853,
-    "seen": 1791941393.6729815,
-    "ast_hash": "1e45751a92a35caa66e87e5e9b7a28a1",
-    "semantic_hash": "1e45751a92a35caa66e87e5e9b7a28a1"
+    "mtime": 1794751670.7856545,
+    "seen": 1796517682.3976636,
+    "ast_hash": "cb463c81250824065c99fd765e20b429",
+    "semantic_hash": ""
   },
   "code/evaluation/plot_scaling_curves.py": {
     "mtime": 1789402654.4273753,
@@ -90,9 +90,9 @@
     "semantic_hash": "28ef1dbfe48301dbd0095e3a0069a74c"
   },
   "code/evaluation/unified_gastro_dataset.py": {
-    "mtime": 1793211416.6980238,
-    "seen": 1793409119.7708678,
-    "ast_hash": "ba62a2235af7b7dbf135b03ef49b3bca",
+    "mtime": 1794146569.9644892,
+    "seen": 1796517682.39776,
+    "ast_hash": "c7e5023bacdf4417e77401be116a3928",
     "semantic_hash": ""
   },
   "code/evaluation/verify_pipeline_run.py": {
@@ -114,15 +114,15 @@
     "semantic_hash": "60d42e4b63853ccd626049d9c049b6be"
   },
   "code/prediction/predict_mednext.py": {
-    "mtime": 1793399539.3132145,
-    "seen": 1793409119.7708771,
-    "ast_hash": "9d611f8dc1590a65a0f79c96e41de35d",
+    "mtime": 1794138717.910403,
+    "seen": 1796517682.397939,
+    "ast_hash": "aa1c8148962aa46f81ebd115e77d2f52",
     "semantic_hash": ""
   },
   "code/prediction/predict_swin_unetr.py": {
-    "mtime": 1793399543.3870509,
-    "seen": 1793409119.7708786,
-    "ast_hash": "c0d25249e1620a5822215959a3e4d71a",
+    "mtime": 1794138729.9428813,
+    "seen": 1796517682.3979404,
+    "ast_hash": "2835bb3bc8601bda65926a2793ccdd7c",
     "semantic_hash": ""
   },
   "code/prediction/run_totalsegmentator_batch.py": {
@@ -144,22 +144,22 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "code/project10/datasets/discover_multiphase_cohort.py": {
-    "mtime": 1789568376.5765588,
-    "seen": 1791941393.6729932,
-    "ast_hash": "d59242ba1c4488031f4a2a140f64761e",
-    "semantic_hash": "d59242ba1c4488031f4a2a140f64761e"
+    "mtime": 1794146418.688045,
+    "seen": 1796517682.3981235,
+    "ast_hash": "d32489896e4bb73faef047cd42723af4",
+    "semantic_hash": ""
   },
   "code/project10/datasets/multiphase_paired_dataset.py": {
-    "mtime": 1793371405.313982,
-    "seen": 1793409119.7708843,
-    "ast_hash": "355824ec9fe7a545efd153a4d616b345",
+    "mtime": 1794146402.0127013,
+    "seen": 1796517682.3981254,
+    "ast_hash": "9b7e8196abf229068dcbaa50e25a88a9",
     "semantic_hash": ""
   },
   "code/project10/datasets/register_multiphase_pairs.py": {
-    "mtime": 1789568436.7709906,
-    "seen": 1791941393.672995,
-    "ast_hash": "aa3ef2aaf85060150207a62c60dc1ad1",
-    "semantic_hash": "aa3ef2aaf85060150207a62c60dc1ad1"
+    "mtime": 1794139266.5326028,
+    "seen": 1796517682.3981268,
+    "ast_hash": "797f7d20f28362eb1182122d08f2de42",
+    "semantic_hash": ""
   },
   "code/project10/evaluation/__init__.py": {
     "mtime": 1789568446.2580585,
@@ -168,15 +168,15 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "code/project10/evaluation/evaluate_synthesis.py": {
-    "mtime": 1793399379.9183903,
-    "seen": 1793409119.7708898,
-    "ast_hash": "84a0fda1e0fb3b6ec5c470b9d78f4878",
+    "mtime": 1793919666.225311,
+    "seen": 1796517682.3981807,
+    "ast_hash": "5c3041081dbd45055045dbf42b6fe47f",
     "semantic_hash": ""
   },
   "code/project10/evaluation/sample_multiphase_diffusion.py": {
-    "mtime": 1793478774.1220338,
-    "seen": 1793479330.9221623,
-    "ast_hash": "64923806e15c6eb0de09d632b75ab5c6",
+    "mtime": 1794947981.0919187,
+    "seen": 1796517682.3983486,
+    "ast_hash": "bf469b35eb44a52e1a1ca170b8c2fbed",
     "semantic_hash": ""
   },
   "code/project10/kinetics/__init__.py": {
@@ -186,9 +186,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "code/project10/kinetics/generate_multiphase_tumors.py": {
-    "mtime": 1793478836.01308,
-    "seen": 1793479330.9221673,
-    "ast_hash": "3731d139ba4db79091880caaf729958e",
+    "mtime": 1793487040.2990184,
+    "seen": 1796517682.3984036,
+    "ast_hash": "6dcdc265203ba53ec6d1c1ab3de68f2b",
     "semantic_hash": ""
   },
   "code/project10/kinetics/multiphase_tumor_kinetics.py": {
@@ -216,10 +216,10 @@
     "semantic_hash": "63e2902c690c0c333720d177765fd95a"
   },
   "code/project10/models/synthesis_net.py": {
-    "mtime": 1789612631.7008479,
-    "seen": 1791941393.6730049,
-    "ast_hash": "1ec784a05fb3ac4ae5f64e593e7550e6",
-    "semantic_hash": "1ec784a05fb3ac4ae5f64e593e7550e6"
+    "mtime": 1793673480.710894,
+    "seen": 1796517682.398593,
+    "ast_hash": "ce80333a7c656493617e26cdc0ad4134",
+    "semantic_hash": ""
   },
   "code/project10/training/__init__.py": {
     "mtime": 1789568446.2554474,
@@ -228,34 +228,34 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "code/project10/training/train_stage1_autoencoder.py": {
-    "mtime": 1789663620.870914,
-    "seen": 1791941393.6730068,
-    "ast_hash": "c201495ddf5cd127d6215240e5cc0970",
-    "semantic_hash": "c201495ddf5cd127d6215240e5cc0970"
+    "mtime": 1793701761.1205735,
+    "seen": 1796517682.3986876,
+    "ast_hash": "674fd613762171303778a920212544b1",
+    "semantic_hash": ""
   },
   "code/project10/training/train_stage2_synthesis.py": {
-    "mtime": 1793478851.0712075,
-    "seen": 1793479330.9221797,
-    "ast_hash": "5093d3bb4e5e41d8962175235b37877c",
+    "mtime": 1794947823.7131999,
+    "seen": 1796517682.398689,
+    "ast_hash": "53dc2df8fcc025fc0ce3090e163e07f6",
     "semantic_hash": ""
   },
   "code/slurm_scripts/eval_option_a.sh": {
-    "mtime": 1791859473.3370836,
-    "seen": 1791941393.673009,
-    "ast_hash": "8c11ad209711a75eaa4097fbb25edb13",
-    "semantic_hash": "8c11ad209711a75eaa4097fbb25edb13"
+    "mtime": 1794944885.0161154,
+    "seen": 1796517682.3986924,
+    "ast_hash": "d8b920bc1ccc619292f981d4b3e99281",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/eval_option_b.sh": {
-    "mtime": 1791859473.3407211,
-    "seen": 1791941393.6730127,
-    "ast_hash": "e5f162d729c0a58e29bd25afa8dffa2a",
-    "semantic_hash": "e5f162d729c0a58e29bd25afa8dffa2a"
+    "mtime": 1794944889.6840465,
+    "seen": 1796517682.3986936,
+    "ast_hash": "79c9606cfec3ab9d1a231fbdee9fce53",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/run_p10_discovery.sh": {
-    "mtime": 1791859473.3459747,
-    "seen": 1791941393.6730134,
-    "ast_hash": "10a97a0be0e9fa476c1041705db6e2ea",
-    "semantic_hash": "10a97a0be0e9fa476c1041705db6e2ea"
+    "mtime": 1794944827.9399095,
+    "seen": 1796517682.3986952,
+    "ast_hash": "515aed5a6169e17809477f5cd81819db",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/run_totalseg.py": {
     "mtime": 1786033906.8305695,
@@ -276,28 +276,28 @@
     "semantic_hash": "27ef0730765b352c2bf1c51b6fa589a1"
   },
   "code/slurm_scripts/sbatch_train_mednext.sh": {
-    "mtime": 1791859473.3518374,
-    "seen": 1791941393.6730173,
-    "ast_hash": "1e113fb39573431cd5f60d3642bdfe5e",
-    "semantic_hash": "1e113fb39573431cd5f60d3642bdfe5e"
+    "mtime": 1794945086.6410916,
+    "seen": 1796517682.3988283,
+    "ast_hash": "f9aa1c2e3a18c7f3d5617dbfffe81ed9",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/submit_scaling_sweep.sh": {
-    "mtime": 1789151694.846378,
-    "seen": 1791941393.6730185,
-    "ast_hash": "26bce3ad4954a4491266880bc51bd0f8",
-    "semantic_hash": "26bce3ad4954a4491266880bc51bd0f8"
+    "mtime": 1794945187.8377028,
+    "seen": 1796517682.398832,
+    "ast_hash": "dc986d70d5ace883f9f20d550324110d",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/train_full_anchor.sh": {
-    "mtime": 1791859473.3583968,
-    "seen": 1791941393.6730194,
-    "ast_hash": "e4bc5dbcb6f214cbf4938da6f77fd15f",
-    "semantic_hash": "e4bc5dbcb6f214cbf4938da6f77fd15f"
+    "mtime": 1794944870.2458808,
+    "seen": 1796517682.398834,
+    "ast_hash": "eb4f5c5c6e2c20232804a1fa544b69c7",
+    "semantic_hash": ""
   },
   "code/slurm_scripts/train_full_anchor_4gpu.sh": {
-    "mtime": 1791859473.3639588,
-    "seen": 1791941393.6730201,
-    "ast_hash": "959e09a254d8d7e36b0ea299697c1bfb",
-    "semantic_hash": "959e09a254d8d7e36b0ea299697c1bfb"
+    "mtime": 1794944875.167616,
+    "seen": 1796517682.3988354,
+    "ast_hash": "f777ccc676b0ee1b063b370ce1914442",
+    "semantic_hash": ""
   },
   "code/training/asymmetric_loss.py": {
     "mtime": 1786755463.306381,
@@ -312,40 +312,40 @@
     "semantic_hash": "cab8a6ac7ae412c439b91481a004186c"
   },
   "code/training/run_scaling_sweep.py": {
-    "mtime": 1789353512.2200797,
-    "seen": 1791941393.6730232,
-    "ast_hash": "898a60b0d0398988a2b0347970442f39",
-    "semantic_hash": "898a60b0d0398988a2b0347970442f39"
+    "mtime": 1794944620.8612528,
+    "seen": 1796517682.3989294,
+    "ast_hash": "010646505c720fff355dd4b480988da7",
+    "semantic_hash": ""
   },
   "code/training/test_dice.py": {
-    "mtime": 1786746801.6203473,
-    "seen": 1791941393.6730242,
-    "ast_hash": "a9eade56f6b5845ad2c49254f2dd4265",
-    "semantic_hash": "a9eade56f6b5845ad2c49254f2dd4265"
+    "mtime": 1794944687.5750828,
+    "seen": 1796517682.3989315,
+    "ast_hash": "458be1fc664a994e48dee0f7561e7c84",
+    "semantic_hash": ""
   },
   "code/training/test_metrics.py": {
-    "mtime": 1786746801.6241806,
-    "seen": 1791941393.6730254,
-    "ast_hash": "9eab9424c056211843bd03d8bae3d85c",
-    "semantic_hash": "9eab9424c056211843bd03d8bae3d85c"
+    "mtime": 1794944692.6028848,
+    "seen": 1796517682.398933,
+    "ast_hash": "0322da9b66e8dacf336ce1ce9abb64c9",
+    "semantic_hash": ""
   },
   "code/training/train_mednext.py": {
-    "mtime": 1790094627.989046,
-    "seen": 1791941393.6730263,
-    "ast_hash": "13b0e4071f0d4796fd269b81e4af78f2",
-    "semantic_hash": "13b0e4071f0d4796fd269b81e4af78f2"
+    "mtime": 1794146106.1869664,
+    "seen": 1796517682.3989346,
+    "ast_hash": "79bba18384a9aa08e6342811ff4943df",
+    "semantic_hash": ""
   },
   "code/training/train_mednext_phase2.py": {
-    "mtime": 1793028964.2812276,
-    "seen": 1793409119.7709339,
-    "ast_hash": "838514f9bb7f6e2bbaa1c52e85dddf49",
+    "mtime": 1794751679.7441833,
+    "seen": 1796517682.398936,
+    "ast_hash": "d28fa204a33de62869ccefca5202f997",
     "semantic_hash": ""
   },
   "code/training/train_swin_unetr.py": {
-    "mtime": 1789771914.0097983,
-    "seen": 1791941393.6730285,
-    "ast_hash": "7502c38c62a317c14b2be91af2a40c36",
-    "semantic_hash": "7502c38c62a317c14b2be91af2a40c36"
+    "mtime": 1794146074.7808356,
+    "seen": 1796517682.3989377,
+    "ast_hash": "623316d5dd1010ef0bc8f8a7747ebf5c",
+    "semantic_hash": ""
   },
   "code/utilities/analyze_audit_results.py": {
     "mtime": 1786032806.1034174,
@@ -360,9 +360,9 @@
     "semantic_hash": "b030424dd457ca94c2b58c4cbe8baea0"
   },
   "code/utilities/compare_models.py": {
-    "mtime": 1793207967.814277,
-    "seen": 1793409119.7709386,
-    "ast_hash": "173de68d779d91f8623674bc41e01578",
+    "mtime": 1794947696.4719787,
+    "seen": 1796517682.399033,
+    "ast_hash": "fe05b359cbe267ba217894f19713171b",
     "semantic_hash": ""
   },
   "code/utilities/diagnose_labels.py": {
@@ -372,16 +372,16 @@
     "semantic_hash": "6eb1a5c9802e862edce67a3fd0a0a3ab"
   },
   "code/utilities/generate_showcase.py": {
-    "mtime": 1793478960.907993,
-    "seen": 1793479330.9222128,
-    "ast_hash": "dee7ba644f8ea8882481920335f185c0",
+    "mtime": 1793487049.785338,
+    "seen": 1796517682.3990808,
+    "ast_hash": "0c575fe715abd1f05e3be4a50da60182",
     "semantic_hash": ""
   },
   "code/utilities/merge_ensemble_chunks.py": {
-    "mtime": 1786040000.5868883,
-    "seen": 1791941393.6730344,
-    "ast_hash": "ec31f4cdfa7158ab30da62b4e592ce1e",
-    "semantic_hash": "ec31f4cdfa7158ab30da62b4e592ce1e"
+    "mtime": 1793732521.1099508,
+    "seen": 1796517682.3993263,
+    "ast_hash": "f5e3fa00714c64b71bb2090e1c399d2d",
+    "semantic_hash": ""
   },
   "code/utilities/monitor_sweep_val.py": {
     "mtime": 1789353512.2244337,
@@ -408,10 +408,10 @@
     "semantic_hash": "29f23f6ca687738aef65fdaa8e886859"
   },
   "code/utilities/submit_audit.sh": {
-    "mtime": 1786032806.1312475,
-    "seen": 1791941393.6730397,
-    "ast_hash": "2930033959683a7dde7e666752b5d301",
-    "semantic_hash": "2930033959683a7dde7e666752b5d301"
+    "mtime": 1794944818.4250107,
+    "seen": 1796517682.3995073,
+    "ast_hash": "eae541eb209db351c6cfa2c3a5c4bcbd",
+    "semantic_hash": ""
   },
   "code/utilities/test_active_learning.py": {
     "mtime": 1793345427.8703647,
@@ -444,27 +444,27 @@
     "semantic_hash": "7dfdff022f0a95878f3100e749ac6d15"
   },
   "code/utilities/test_val_loop_smoke.py": {
-    "mtime": 1789343794.1536524,
-    "seen": 1791941393.6730459,
-    "ast_hash": "0ed80daee99b9d7262532d8b88f02e48",
-    "semantic_hash": "0ed80daee99b9d7262532d8b88f02e48"
+    "mtime": 1794944737.0408518,
+    "seen": 1796517682.3997188,
+    "ast_hash": "a2cc0fb4a7f1a18ece9e42ea8c2f49fd",
+    "semantic_hash": ""
   },
   "setup.py": {
-    "mtime": 1793310340.943643,
-    "seen": 1793409119.770965,
-    "ast_hash": "4a732e254f627daca1b8c9f21f6f656a",
+    "mtime": 1794944802.824256,
+    "seen": 1796517682.3998,
+    "ast_hash": "38b9d3a81440cc8b4774bcbafd259abe",
     "semantic_hash": ""
   },
   "code/evaluation/project_wide_sanity_check.py": {
-    "mtime": 1793478990.5076852,
-    "seen": 1793479330.9221241,
-    "ast_hash": "e7b0c3ab23f3d29cb91dd987ff94603f",
+    "mtime": 1793608803.7874486,
+    "seen": 1796517682.3977091,
+    "ast_hash": "9bbf34a748c32eb45e38ad62d613b16b",
     "semantic_hash": ""
   },
   "code/evaluation/statistical_significance_test.py": {
-    "mtime": 1793347769.3436058,
-    "seen": 1793409119.7708652,
-    "ast_hash": "7b4de9341b3c16671e40b9f9f322d427",
+    "mtime": 1793702126.9695945,
+    "seen": 1796517682.397713,
+    "ast_hash": "be0b7977a6d638dbead264200191c9c1",
     "semantic_hash": ""
   },
   "code/evaluation/test_totalseg_label_maps.py": {
@@ -480,15 +480,15 @@
     "semantic_hash": ""
   },
   "code/manuscript/compile_manuscript_tables.py": {
-    "mtime": 1793478885.631049,
-    "seen": 1793479330.9221373,
-    "ast_hash": "9f163be91ecf534fe628808549684117",
+    "mtime": 1794949162.6034648,
+    "seen": 1796517682.3979335,
+    "ast_hash": "4d2c0a4014db7f829541db9dc96ef22a",
     "semantic_hash": ""
   },
   "code/project10/datasets/test_multiphase_paired_dataset.py": {
-    "mtime": 1793343888.9080749,
-    "seen": 1793409119.7708871,
-    "ast_hash": "c43d0263ed3468db4bd068b77e965497",
+    "mtime": 1793502784.4233751,
+    "seen": 1796517682.3981283,
+    "ast_hash": "2833fbd6bca6f1dfab4358a0023d15ca",
     "semantic_hash": ""
   },
   "code/project10/evaluation/generate_project10_showcase_figures.py": {
@@ -504,15 +504,15 @@
     "semantic_hash": ""
   },
   "code/project10/evaluation/run_clinical_turing_test.py": {
-    "mtime": 1793478281.5534375,
-    "seen": 1793479330.9221606,
-    "ast_hash": "62f37a8fd41c259742372fb6225cc6f4",
+    "mtime": 1796517638.1478498,
+    "seen": 1796517682.3983467,
+    "ast_hash": "d3be57b58544b4572f7656efeaf84e83",
     "semantic_hash": ""
   },
   "code/project10/evaluation/stress_test_contrast_perturbation.py": {
-    "mtime": 1793478294.7823439,
-    "seen": 1793479330.922164,
-    "ast_hash": "dac2f8a40d06ddfe87ed82fcb3431567",
+    "mtime": 1794947942.2274673,
+    "seen": 1796517682.3983505,
+    "ast_hash": "4eb06cbef8e889cbb326e4b7a3835278",
     "semantic_hash": ""
   },
   "code/project10/training/test_stage2_checkpoint.py": {
@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "code/training/train_swin_unetr_phase2.py": {
-    "mtime": 1793028973.2464252,
-    "seen": 1793409119.7709353,
-    "ast_hash": "194d1fdeac6ef52310f387a75f5a6a25",
+    "mtime": 1794139062.2195385,
+    "seen": 1796517682.3989396,
+    "ast_hash": "12c4a9428bc1fc0e26b2f345596d69f2",
     "semantic_hash": ""
   },
   "code/utilities/legacy_fixes/check_align.py": {
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "code/utilities/legacy_fixes/test_mapping.py": {
-    "mtime": 1793345315.0400357,
-    "seen": 1793409119.7709458,
-    "ast_hash": "36455fb59a23a9726952b345ef8d2dc1",
+    "mtime": 1794944701.241863,
+    "seen": 1796517682.399277,
+    "ast_hash": "66ef47246bf6bad726bc0140cbed1e4c",
     "semantic_hash": ""
   },
   "code/utilities/legacy_fixes/update_report.py": {
@@ -564,27 +564,27 @@
     "semantic_hash": ""
   },
   "code/utilities/test_fix.py": {
-    "mtime": 1793345333.2123342,
-    "seen": 1793409119.7709587,
-    "ast_hash": "732cc0088dbff334fea1d4fb9bcfd24d",
+    "mtime": 1794944696.907917,
+    "seen": 1796517682.399634,
+    "ast_hash": "0a70123b4a57ac568fb72b8cb7334616",
     "semantic_hash": ""
   },
   "tests/test_pipeline_e2e_dryrun.py": {
-    "mtime": 1793029001.2989886,
-    "seen": 1793409119.7709663,
-    "ast_hash": "531676beaa0ecb35ba731fff5a547f64",
+    "mtime": 1793707442.1945927,
+    "seen": 1796517682.3998065,
+    "ast_hash": "41255171bd1283e0ff1b10e90e392f45",
     "semantic_hash": ""
   },
   ".agents/rules/subagents.md": {
-    "mtime": 1792105243.8784654,
-    "seen": 1793409119.7709672,
-    "ast_hash": "d2ad3f56f5fbadf39386208ac5a61444",
+    "mtime": 1796517478.6762056,
+    "seen": 1796517682.3998127,
+    "ast_hash": "2c429facfe9e7271aebed42bfc03cb0d",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1793343171.5208051,
-    "seen": 1793409119.77097,
-    "ast_hash": "bc342e2672c5cc7b62c43e56d448bd47",
+    "mtime": 1796517513.648774,
+    "seen": 1796517682.3998168,
+    "ast_hash": "93392f79f0cd14b318f2402473f0924a",
     "semantic_hash": ""
   },
   "JHU_data_radiologist_corrected/notes.md": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "docs/SHOWCASE.md": {
-    "mtime": 1793478948.9114947,
-    "seen": 1793479330.9222565,
-    "ast_hash": "8ca92c6d5d4825a73d3f6a279185c749",
+    "mtime": 1796197317.440626,
+    "seen": 1796517682.399983,
+    "ast_hash": "d8257de2ac2eb04ecdc7cb6ea959c2bf",
     "semantic_hash": ""
   },
   "docs/SHOWCASE_FULL_AUDIT_2026-10-30.txt": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1786085925.378486,
-    "seen": 1793409119.77098,
-    "ast_hash": "b9d50cc8b3a0ffe4100a2c46f9a742be",
+    "mtime": 1794944807.6121507,
+    "seen": 1796517682.4004025,
+    "ast_hash": "07579a3b0f695123d9edffda0bfcb45d",
     "semantic_hash": ""
   },
   "JHU_data_radiologist_corrected/note1.png": {
@@ -684,8 +684,8 @@
     "semantic_hash": ""
   },
   "docs/figures/project10_tumor_kinetics_curves.png": {
-    "mtime": 1793329626.5591092,
-    "seen": 1793409119.7709868,
+    "mtime": 1796517283.3923755,
+    "seen": 1796517682.4006774,
     "ast_hash": "d26861877c50f8fffca7f6d5cda093ee",
     "semantic_hash": ""
   },
@@ -816,15 +816,1503 @@
     "semantic_hash": ""
   },
   "tests/test_audit_remediation_regressions.py": {
-    "mtime": 1793479149.7614148,
-    "seen": 1793479330.9222445,
-    "ast_hash": "cce538905d2024c0917ea04af4ce2de4",
+    "mtime": 1793919666.2310498,
+    "seen": 1796517682.3998022,
+    "ast_hash": "45e7e70502e4f53b41c6b5968843aee1",
     "semantic_hash": ""
   },
   "docs/SHOWCASE_FULL_AUDIT_2026-10-31.txt": {
     "mtime": 1793477874.908014,
     "seen": 1793479330.9222586,
     "ast_hash": "1de4a338330e833f2952e490146d01c7",
+    "semantic_hash": ""
+  },
+  "code/evaluation/audit_dataset_completeness.py": {
+    "mtime": 1794146355.7660203,
+    "seen": 1796517682.397463,
+    "ast_hash": "01f9a952a496d967c2f99ff40903bf7f",
+    "semantic_hash": ""
+  },
+  "code/evaluation/benchmark_p9_independent_study.py": {
+    "mtime": 1794944607.4937308,
+    "seen": 1796517682.3974664,
+    "ast_hash": "a0934156190802d16274613044d0e251",
+    "semantic_hash": ""
+  },
+  "code/evaluation/schema_mapping.py": {
+    "mtime": 1793692694.5138345,
+    "seen": 1796517682.3977108,
+    "ast_hash": "b2589130bf2d904d33d07348cd9c19a0",
+    "semantic_hash": ""
+  },
+  "code/evaluation/verify_production_results.py": {
+    "mtime": 1793950158.052556,
+    "seen": 1796517682.3978486,
+    "ast_hash": "b38fb2ad752ae1d7ad03a27205409a71",
+    "semantic_hash": ""
+  },
+  "code/manuscript/finalize_manuscript_and_docs.py": {
+    "mtime": 1796517080.9824507,
+    "seen": 1796517682.3979356,
+    "ast_hash": "cdaf333bf2c3b31d178146e064f8535f",
+    "semantic_hash": ""
+  },
+  "code/prediction/predict_jhu_cohort.py": {
+    "mtime": 1794947702.902431,
+    "seen": 1796517682.3979373,
+    "ast_hash": "1f1aadee684df1fb3ab23c217f3ae58b",
+    "semantic_hash": ""
+  },
+  "code/project10/evaluation/benchmark_lesion_augmentation_utility.py": {
+    "mtime": 1794146387.4694555,
+    "seen": 1796517682.3981786,
+    "ast_hash": "f4f67d7fe682cbe1a00305c5fffa42dd",
+    "semantic_hash": ""
+  },
+  "code/project10/evaluation/verify_tumor_kinetic_controllability.py": {
+    "mtime": 1794948261.2819412,
+    "seen": 1796517682.3983524,
+    "ast_hash": "65a2e34cd4edb8aba7c2c111406b3aba",
+    "semantic_hash": ""
+  },
+  "code/slurm_scripts/audit_p10_csv.sh": {
+    "mtime": 1796515409.3616753,
+    "seen": 1796517682.3986907,
+    "ast_hash": "ea4f53480126b212d7d0cf0b74af31f4",
+    "semantic_hash": ""
+  },
+  "code/slurm_scripts/submit_next_steps_pipeline.sh": {
+    "mtime": 1796517487.453505,
+    "seen": 1796517682.3988302,
+    "ast_hash": "9366224adec0976d0c35a0b4fc672740",
+    "semantic_hash": ""
+  },
+  "code/training/marginal_loss.py": {
+    "mtime": 1794145967.1202319,
+    "seen": 1796517682.3988824,
+    "ast_hash": "934b286fff4c213fce23eb576a7c15f6",
+    "semantic_hash": ""
+  },
+  "code/utilities/fix_phase1_and_consensus_affines.py": {
+    "mtime": 1794943094.4705348,
+    "seen": 1796517682.3990786,
+    "ast_hash": "55ee609510864a77cea7b3f29d8aef1f",
+    "semantic_hash": ""
+  },
+  "code/utilities/recompute_ensemble_betti_and_triage.py": {
+    "mtime": 1794652986.8075607,
+    "seen": 1796517682.399416,
+    "ast_hash": "a5f8553846e10454c8e6b5d44567e1c5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/verification_summary.json": {
+    "mtime": 1793701518.364399,
+    "seen": 1796517682.3997207,
+    "ast_hash": "99bb69562a049485a0f65d99e9df84a8",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/archive_links.json": {
+    "mtime": 1793905415.3731818,
+    "seen": 1796517682.3997226,
+    "ast_hash": "d1632fe5d4bb830bb7d07c30e1da6bfd",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/checks.json": {
+    "mtime": 1793905415.378869,
+    "seen": 1796517682.3997242,
+    "ast_hash": "f93cb08fe5fdaa9d26b3a2d8272be155",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/summary.json": {
+    "mtime": 1793905415.4595592,
+    "seen": 1796517682.3997257,
+    "ast_hash": "3eefa367cf6ecc4763e8f35f5eab69d4",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/verification_summary.json": {
+    "mtime": 1793669882.0928056,
+    "seen": 1796517682.3997269,
+    "ast_hash": "72204682737a39a2282d6b2daa2213c0",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_50f493d_2026-11-17/audit_meta.json": {
+    "mtime": 1794940284.7720397,
+    "seen": 1796517682.3997283,
+    "ast_hash": "2946be1612ff9ba137e2888c19b6a995",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_50f493d_2026-11-17/concurrent_mutation_snapshot.json": {
+    "mtime": 1794942965.045532,
+    "seen": 1796517682.3997302,
+    "ast_hash": "9fcc759b120516c1ac3e80b57289b773",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_50f493d_2026-11-17/probe1_tests_and_static.json": {
+    "mtime": 1794940857.264526,
+    "seen": 1796517682.3997314,
+    "ast_hash": "111b85f216d1167c09b80a1f313f2fb1",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_50f493d_2026-11-17/probe2_p9_forensics.json": {
+    "mtime": 1794942042.9186378,
+    "seen": 1796517682.3997328,
+    "ast_hash": "cab5dc7d09b70abf00adda9d6f389093",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/verification_summary.json": {
+    "mtime": 1793731669.6571474,
+    "seen": 1796517682.3997345,
+    "ast_hash": "6653054c8ee2f3fb5b4a7f3a615b02e6",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/summary.json": {
+    "mtime": 1793744684.9389906,
+    "seen": 1796517682.3997355,
+    "ast_hash": "b6b6a238f48285840cc9cd23497133ec",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/verification_summary.json": {
+    "mtime": 1793691433.4819472,
+    "seen": 1796517682.399737,
+    "ast_hash": "c899954f41e398473c52ba2144ab403f",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/verification_summary.json": {
+    "mtime": 1793704094.4122481,
+    "seen": 1796517682.399738,
+    "ast_hash": "cf590de15e30079cd617ed255bb57046",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/archive_links.json": {
+    "mtime": 1793919666.058036,
+    "seen": 1796517682.3997402,
+    "ast_hash": "fd8dac3f1aadc4a4908a950f04297b19",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/checks.json": {
+    "mtime": 1793919666.061372,
+    "seen": 1796517682.3997414,
+    "ast_hash": "4a82b3bb0d49d7b1580c4ff7b475d6ce",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/summary.json": {
+    "mtime": 1793919666.1038337,
+    "seen": 1796517682.3997433,
+    "ast_hash": "40227ff58da8e8de97f18309d264e40b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/archive_links.json": {
+    "mtime": 1793853683.3168917,
+    "seen": 1796517682.3997445,
+    "ast_hash": "4f22d7cc62c654eb31b4b840c687e187",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/summary.json": {
+    "mtime": 1793853683.3920584,
+    "seen": 1796517682.3997457,
+    "ast_hash": "219e1dcd8437c11234b4e9cd2fdd393b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/syntax.json": {
+    "mtime": 1793853683.3965795,
+    "seen": 1796517682.3997471,
+    "ast_hash": "02a13346c366e3372951dd8a82563aef",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/archive_links.json": {
+    "mtime": 1793901392.4220572,
+    "seen": 1796517682.3997486,
+    "ast_hash": "d1632fe5d4bb830bb7d07c30e1da6bfd",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/checks.json": {
+    "mtime": 1793901392.4267738,
+    "seen": 1796517682.399759,
+    "ast_hash": "b427960fba2718d8fbe5ca8618416599",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/summary.json": {
+    "mtime": 1793901392.4938333,
+    "seen": 1796517682.3997607,
+    "ast_hash": "cbb43b7e4d754f4efbcea2fb248fe97e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/verification_summary.json": {
+    "mtime": 1793696406.9287655,
+    "seen": 1796517682.3997622,
+    "ast_hash": "f3cf14a2bd011356cfbe74c67c730a54",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/archive_links.json": {
+    "mtime": 1793903626.9952142,
+    "seen": 1796517682.3997638,
+    "ast_hash": "d1632fe5d4bb830bb7d07c30e1da6bfd",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/checks.json": {
+    "mtime": 1793903627.0004568,
+    "seen": 1796517682.3997653,
+    "ast_hash": "db2a5f7b1107beb8f473d97473e50a7a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/summary.json": {
+    "mtime": 1793903627.0548854,
+    "seen": 1796517682.399767,
+    "ast_hash": "39562c08d1d1a27411a9f097a42d0b7a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/verification_summary.json": {
+    "mtime": 1793699149.0809839,
+    "seen": 1796517682.3997686,
+    "ast_hash": "c4785bd943bd947137906259ed3d2b09",
+    "semantic_hash": ""
+  },
+  "docs/manifest_exclusions.json": {
+    "mtime": 1793733731.6996386,
+    "seen": 1796517682.3997698,
+    "ast_hash": "4c9e80e734354093aadd47af0b6a02b5",
+    "semantic_hash": ""
+  },
+  "docs/quarantine_registry.json": {
+    "mtime": 1794945092.8834643,
+    "seen": 1796517682.3997722,
+    "ast_hash": "91475d2dce0d86716c438fa860447c0d",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/ancillary_static_checks.json": {
+    "mtime": 1794130551.3542125,
+    "seen": 1796517682.3997734,
+    "ast_hash": "cc292860e50a635bbc6a4d86c910be9a",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/cohort_metadata.json": {
+    "mtime": 1794130551.3586183,
+    "seen": 1796517682.3997748,
+    "ast_hash": "a2f207f7d5d228b359f07c9529108dd6",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/scope_and_sources.json": {
+    "mtime": 1794130551.3721416,
+    "seen": 1796517682.3997765,
+    "ast_hash": "3a35d48c8c4a7f1344f3a1f5e5586c3d",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/claims_probe.py": {
+    "mtime": 1796159836.2383485,
+    "seen": 1796517682.3997781,
+    "ast_hash": "4dfad4853dc1c422f89aad0e6fcc30a0",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/p9_probes.py": {
+    "mtime": 1796159836.2575188,
+    "seen": 1796517682.3997793,
+    "ast_hash": "54f25a3c9105fe95a82a7f0f006f4bbd",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/registry_and_cohort_check.json": {
+    "mtime": 1796159836.266994,
+    "seen": 1796517682.3997808,
+    "ast_hash": "de7cf6370111758f0642b64297a818ca",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/seed_auc_probe.py": {
+    "mtime": 1796159836.2720783,
+    "seen": 1796517682.3997824,
+    "ast_hash": "9ea599dffa50d1b1fe813630285d0119",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/seed_auc_probe_output.json": {
+    "mtime": 1796159836.276967,
+    "seen": 1796517682.3997836,
+    "ast_hash": "a94c1feea03302f6434365d93ad85788",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/static_checks.json": {
+    "mtime": 1796159836.2819986,
+    "seen": 1796517682.3997853,
+    "ast_hash": "1123871ddbca1efb17855389c71baa6a",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/test_call_inventory.json": {
+    "mtime": 1796159836.2865236,
+    "seen": 1796517682.3997865,
+    "ast_hash": "a87bebee91262520ea25e694bd44636f",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/claims_probe.py": {
+    "mtime": 1794141034.9278476,
+    "seen": 1796517682.3997881,
+    "ast_hash": "33f5430c827f144c35115c2a33570ae0",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/p9_probe.py": {
+    "mtime": 1794141034.9449983,
+    "seen": 1796517682.3997896,
+    "ast_hash": "814295778719ee3566280460f52ba544",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/static_checks.json": {
+    "mtime": 1794141034.9545517,
+    "seen": 1796517682.399791,
+    "ast_hash": "c874d53f6246a178a51e73dc291258cd",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/tracked_cohorts.json": {
+    "mtime": 1794141034.958695,
+    "seen": 1796517682.3997924,
+    "ast_hash": "93c4eb435f78a5fb845a0ad38ccb5159",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/reference_probe.json": {
+    "mtime": 1794134727.5267606,
+    "seen": 1796517682.3997939,
+    "ast_hash": "78f231184ee6ff8531b32bb5310363e2",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/remediation_matrix.json": {
+    "mtime": 1794134727.5311692,
+    "seen": 1796517682.3997955,
+    "ast_hash": "47e9329fbf43eab1e6bd715b748d7753",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/scope_and_summary.json": {
+    "mtime": 1794134727.5356946,
+    "seen": 1796517682.3997967,
+    "ast_hash": "0c8bb2229aa14f07df66d307476c6a73",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/static.json": {
+    "mtime": 1794134727.5401015,
+    "seen": 1796517682.3997982,
+    "ast_hash": "e77e9aa9a1117f8c9b78703116d1e5a2",
+    "semantic_hash": ""
+  },
+  "tests/test_marginal_loss.py": {
+    "mtime": 1794944792.9941003,
+    "seen": 1796517682.3998034,
+    "ast_hash": "28d1446cb5937be2a3c977e5707c9677",
+    "semantic_hash": ""
+  },
+  "tests/test_next_steps_pipeline.py": {
+    "mtime": 1796517647.9651651,
+    "seen": 1796517682.3998048,
+    "ast_hash": "9f607668c0cedf0e3d97b1729cc1d4a7",
+    "semantic_hash": ""
+  },
+  "tests/test_probability_geometry_contract.py": {
+    "mtime": 1794138761.4426026,
+    "seen": 1796517682.399808,
+    "ast_hash": "e1cd817b96eb437ced418a07ef751980",
+    "semantic_hash": ""
+  },
+  "tests/test_reaudit_implementation_f01_f13.py": {
+    "mtime": 1794146654.320122,
+    "seen": 1796517682.3998098,
+    "ast_hash": "39c30175187b1d503491f5e9fa3fd46b",
+    "semantic_hash": ""
+  },
+  "tests/test_reaudit_remediation.py": {
+    "mtime": 1794139724.115535,
+    "seen": 1796517682.399811,
+    "ast_hash": "678b4cd1527a2c5f80f853832fda73a8",
+    "semantic_hash": ""
+  },
+  "docs/FULL_SCIENTIFIC_TECHNICAL_AUDIT_50f493d_2026-11-17.md": {
+    "mtime": 1794943325.6502795,
+    "seen": 1796517682.3999538,
+    "ast_hash": "cc2706088c570735589e8cd94a7bed5e",
+    "semantic_hash": ""
+  },
+  "docs/POST_REMEDIATION_VERIFICATION_SUMMARY.md": {
+    "mtime": 1796197324.7660737,
+    "seen": 1796517682.3999555,
+    "ast_hash": "91fcb63921821293749d0fa854693b61",
+    "semantic_hash": ""
+  },
+  "docs/PRODUCTION_VERIFICATION_REPORT_2026-11-02.md": {
+    "mtime": 1793966775.592297,
+    "seen": 1796517682.3999567,
+    "ast_hash": "37349ed1eb0d97613336e71772f7d3e0",
+    "semantic_hash": ""
+  },
+  "docs/QUARANTINE_REGISTRY.md": {
+    "mtime": 1794945097.9709487,
+    "seen": 1796517682.3999586,
+    "ast_hash": "fd7f8398ea3574191c34b1b3b572e56d",
+    "semantic_hash": ""
+  },
+  "docs/RESEARCH_CLOSURE_REAUDIT_57de712_2026-11-08.txt": {
+    "mtime": 1796159836.2209673,
+    "seen": 1796517682.3999598,
+    "ast_hash": "65eee308148ada1e16f13573cc1d9b35",
+    "semantic_hash": ""
+  },
+  "docs/RESEARCH_DESIGN_AUDIT_d2931d4_2026-11-08.txt": {
+    "mtime": 1794130551.3426068,
+    "seen": 1796517682.3999617,
+    "ast_hash": "9baec66d8749efa7bceb3cd070393ae5",
+    "semantic_hash": ""
+  },
+  "docs/RESEARCH_IMPLEMENTATION_REAUDIT_b3ff512_2026-11-08.txt": {
+    "mtime": 1794141034.913119,
+    "seen": 1796517682.399963,
+    "ast_hash": "ca7ae11dc97e80456a91111f84c38d8e",
+    "semantic_hash": ""
+  },
+  "docs/RESEARCH_REAUDIT_8e638d5_2026-11-08.txt": {
+    "mtime": 1794134727.493566,
+    "seen": 1796517682.399964,
+    "ast_hash": "39b67df485bc226f74da43d1a55aa7bc",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_AUDIT_2026-11-02.txt": {
+    "mtime": 1793669882.0377917,
+    "seen": 1796517682.3999658,
+    "ast_hash": "63fdf2e7afe566dcc34b85fe69806101",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_0f59e03_2026-11-03.txt": {
+    "mtime": 1793701518.3156447,
+    "seen": 1796517682.399967,
+    "ast_hash": "8000457818a768ff5865ffc5a160c234",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_1fe2929_2026-11-05.txt": {
+    "mtime": 1793905415.3600378,
+    "seen": 1796517682.3999681,
+    "ast_hash": "c6129177d1e07071271fee00aa61724d",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_513cb60_2026-11-03.txt": {
+    "mtime": 1793731669.6087658,
+    "seen": 1796517682.3999698,
+    "ast_hash": "4a7144acc6756eb7a871e01f119ec76f",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_5464671_2026-11-03.txt": {
+    "mtime": 1793744684.8932643,
+    "seen": 1796517682.3999708,
+    "ast_hash": "f57e07e5470d807f42eb14fc95471aba",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_761b81f_2026-11-02.txt": {
+    "mtime": 1793691433.4352894,
+    "seen": 1796517682.3999722,
+    "ast_hash": "bf8eb5dc4b78b110207879981a807fb3",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_7dafd09_2026-11-03.txt": {
+    "mtime": 1793704094.3534749,
+    "seen": 1796517682.3999734,
+    "ast_hash": "49a02d4a8891471e4c3553eb0e1d21f9",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_8660ec1_2026-11-05.txt": {
+    "mtime": 1793919666.0491538,
+    "seen": 1796517682.3999746,
+    "ast_hash": "2dc1915db3f036268ae5d0eadfbb921c",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_8a059e2_2026-11-04.txt": {
+    "mtime": 1793853683.3008974,
+    "seen": 1796517682.399976,
+    "ast_hash": "c3c40926af8c7694ee904775696a60be",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_c69d3fe_2026-11-05.txt": {
+    "mtime": 1793901392.4104156,
+    "seen": 1796517682.3999772,
+    "ast_hash": "34c42634105cc6335459c761965aab3f",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_d1a6717_2026-11-03.txt": {
+    "mtime": 1793696406.8928635,
+    "seen": 1796517682.3999784,
+    "ast_hash": "4c169b49441f009ffc22f6597fd911a3",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_eed3fd3_2026-11-05.txt": {
+    "mtime": 1793903626.9841466,
+    "seen": 1796517682.3999796,
+    "ast_hash": "66cbd384d5d454930f9616d3a45c4186",
+    "semantic_hash": ""
+  },
+  "docs/RESULTS_METHODS_REAUDIT_f0cf11a_2026-11-03.txt": {
+    "mtime": 1793699149.054175,
+    "seen": 1796517682.3999808,
+    "ast_hash": "4c347743f13913724ccb93f7cd0e82d8",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_AFTER_GREEN_TESTS.txt": {
+    "mtime": 1793497850.8141413,
+    "seen": 1796517682.4000623,
+    "ast_hash": "3952e0290c40f526ec7beeac0902c8aa",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_FOLLOWUP.txt": {
+    "mtime": 1793488182.600929,
+    "seen": 1796517682.4000638,
+    "ast_hash": "68ec717f76c7d9af3cbaba93019c0bcf",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_INPUT_SNAPSHOT_IDENTITY.txt": {
+    "mtime": 1793503351.6665473,
+    "seen": 1796517682.4000652,
+    "ast_hash": "83c120f342b063d995655ee17d0d0db0",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_METRIC_VERSION_AND_WINDOWS.txt": {
+    "mtime": 1793502413.448503,
+    "seen": 1796517682.4000669,
+    "ast_hash": "0d3ea80f3c9d7cf65e324b9a0ae04c63",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_PATCH_COVERAGE.txt": {
+    "mtime": 1793498990.7366273,
+    "seen": 1796517682.4000678,
+    "ast_hash": "6e63277d7eee817dd3e95312a210ddc5",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_POST_REMEDIATION.txt": {
+    "mtime": 1793486247.3508477,
+    "seen": 1796517682.4000692,
+    "ast_hash": "f2fe14fa3114a2669e01cf9142c63a66",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-10-31_SUPPORT_AND_MERGE.txt": {
+    "mtime": 1793501637.8265154,
+    "seen": 1796517682.4000704,
+    "ast_hash": "57143b43183e54918b57f4a62ac40986",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-01_COMPLETION_AND_MERGE_PATHS.txt": {
+    "mtime": 1793521577.5058227,
+    "seen": 1796517682.4000716,
+    "ast_hash": "c951dee5fdd52a316c70240d51230196",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-01_COMPLETION_PROOF_AND_JOB_STATUS.txt": {
+    "mtime": 1793529243.5720515,
+    "seen": 1796517682.400073,
+    "ast_hash": "3115640c82a731413920d50fb42f73b0",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-01_REQUIRED_INPUT_STATUS.txt": {
+    "mtime": 1793606973.8582919,
+    "seen": 1796517682.4000745,
+    "ast_hash": "9d2a774ba2e09b8cc2005779737a1204",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-01_WORKER_REPARTITION.txt": {
+    "mtime": 1793531158.5995648,
+    "seen": 1796517682.4000757,
+    "ast_hash": "c8f2c733d553f271d076bfe007ff3b75",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-02_INPUT_STATUS_VERIFIED.txt": {
+    "mtime": 1793608431.1036344,
+    "seen": 1796517682.4000773,
+    "ast_hash": "812f58303194d2962a87a3b55cd65f1a",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-02_PRODUCTION_CLAIMS.txt": {
+    "mtime": 1793653256.4023516,
+    "seen": 1796517682.4000785,
+    "ast_hash": "adbf4196c1433fac1f9ed9107e4c001e",
+    "semantic_hash": ""
+  },
+  "docs/SHOWCASE_FULL_AUDIT_2026-11-02_REVALIDATION.txt": {
+    "mtime": 1793606973.8626764,
+    "seen": 1796517682.40008,
+    "ast_hash": "e5c34f25076ae0c62247cef55380ce5f",
+    "semantic_hash": ""
+  },
+  "docs/WORKFLOW_INDEX.md": {
+    "mtime": 1796517647.1975288,
+    "seen": 1796517682.4001563,
+    "ast_hash": "b6d04ad08d437762fff222e5394f0c88",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793701518.3218937,
+    "seen": 1796517682.4001577,
+    "ast_hash": "219b7752d511d48a7a745c6af10e9104",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/archive_replay.txt": {
+    "mtime": 1793701518.3261266,
+    "seen": 1796517682.4001591,
+    "ast_hash": "c650a3f7f78ad0a9680228d7ac5a53f5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/claims_probes.txt": {
+    "mtime": 1793701518.3305714,
+    "seen": 1796517682.4001608,
+    "ast_hash": "27db062c89e3120ebe2a71f99e98c968",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/merge_probes.txt": {
+    "mtime": 1793701518.3349483,
+    "seen": 1796517682.400162,
+    "ast_hash": "bf733b068c94b953f77b82f06cb1895a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/p10_probes.txt": {
+    "mtime": 1793701518.3401682,
+    "seen": 1796517682.4001634,
+    "ast_hash": "3ec3181ec40f4afd68bb543cf001220e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/p9_probes.txt": {
+    "mtime": 1793701518.3454032,
+    "seen": 1796517682.4001646,
+    "ast_hash": "6291bf9a43492f3a8855f6f851fbc51a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/pyflakes.txt": {
+    "mtime": 1793701518.3497746,
+    "seen": 1796517682.4001658,
+    "ast_hash": "031711f5201e37b652e096a7aba698ff",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/pytest.txt": {
+    "mtime": 1793701518.355412,
+    "seen": 1796517682.4001672,
+    "ast_hash": "ec1f5bb828bcc34ee316bb401a296092",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_0f59e03_2026-11-03/sanity.txt": {
+    "mtime": 1793701518.3598883,
+    "seen": 1796517682.4001684,
+    "ast_hash": "ae913f261416a7654f1c1f1675d50371",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/SHA256SUMS.txt": {
+    "mtime": 1793905415.3677545,
+    "seen": 1796517682.4001696,
+    "ast_hash": "0c1dd8fd77575ed1cba918db90ce4a90",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/ownership.txt": {
+    "mtime": 1793905415.3835347,
+    "seen": 1796517682.400171,
+    "ast_hash": "2abe32280268a2cef0ad435cb02cbcaf",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/ownership_probe.py.txt": {
+    "mtime": 1793905415.3879223,
+    "seen": 1796517682.4001727,
+    "ast_hash": "69ad98deecd0dcfa05e11487e80ef872",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/ownership_replay.txt": {
+    "mtime": 1793905415.3928702,
+    "seen": 1796517682.4001744,
+    "ast_hash": "f0a27b121934f5085bcb502ddc7cd021",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/p10.txt": {
+    "mtime": 1793905415.3979976,
+    "seen": 1796517682.4001753,
+    "ast_hash": "83f71552798e62c4ce12230bc862847d",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/p10_probe.py.txt": {
+    "mtime": 1793905415.4040835,
+    "seen": 1796517682.4001765,
+    "ast_hash": "1f2b7c23a38eb8f211273507cb45279e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/p10_replay.txt": {
+    "mtime": 1793905415.4097517,
+    "seen": 1796517682.400178,
+    "ast_hash": "1a22f98dec20149c9187137e3e2cc18d",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/p9.txt": {
+    "mtime": 1793905415.4148297,
+    "seen": 1796517682.4001794,
+    "ast_hash": "6553c10e2022f998bc52ac635f72e561",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/p9_harness.py.txt": {
+    "mtime": 1793905415.419513,
+    "seen": 1796517682.4001808,
+    "ast_hash": "189fe11a20497b3eae94957a58157a65",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/payload.txt": {
+    "mtime": 1793905415.4245076,
+    "seen": 1796517682.400182,
+    "ast_hash": "4f4a1821df70f60117b79237197a2014",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/payload_probe.py.txt": {
+    "mtime": 1793905415.4298239,
+    "seen": 1796517682.4001832,
+    "ast_hash": "78c3378c7b90d1651c267852beff87d6",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/payload_replay.txt": {
+    "mtime": 1793905415.4341066,
+    "seen": 1796517682.4001846,
+    "ast_hash": "8921203a05de395b08b4abd655d6f9ee",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/pyflakes.txt": {
+    "mtime": 1793905415.4393716,
+    "seen": 1796517682.4001858,
+    "ast_hash": "43ee4e2b12b3c4dcaf6439af0f8dcd2c",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/pytest.txt": {
+    "mtime": 1793905415.444654,
+    "seen": 1796517682.4001868,
+    "ast_hash": "0eda307b6241ca24b8178352cabb0356",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_1fe2929_2026-11-05/sanity.txt": {
+    "mtime": 1793905415.4497042,
+    "seen": 1796517682.4001882,
+    "ast_hash": "2c1e3f4117f200a077190ba7c3dd055b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/SHA256SUMS.txt": {
+    "mtime": 1793669882.044154,
+    "seen": 1796517682.4001894,
+    "ast_hash": "31c773f208daf57557ed20ed438b1fd8",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/archive_reaggregate.py.txt": {
+    "mtime": 1793669882.053493,
+    "seen": 1796517682.4001908,
+    "ast_hash": "e3a98849b65bd47eeacd973dd182454e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/archive_reaggregate.txt": {
+    "mtime": 1793669882.0577877,
+    "seen": 1796517682.400192,
+    "ast_hash": "e2bee0a3b210732fb7dbab1318964515",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/pyflakes.txt": {
+    "mtime": 1793669882.0734098,
+    "seen": 1796517682.4001932,
+    "ast_hash": "0e2d12c69c3fcd6d7f046cc70cd743f7",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/pytest.txt": {
+    "mtime": 1793669882.0779688,
+    "seen": 1796517682.4001946,
+    "ast_hash": "5ee8944d359d63374b72fc8ae3957c11",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/pytest_generated_production_report.txt": {
+    "mtime": 1793669882.0825598,
+    "seen": 1796517682.4001958,
+    "ast_hash": "32cd73c3e2259834bafb73a1df1559e3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/sanity.txt": {
+    "mtime": 1793669882.0875762,
+    "seen": 1796517682.400197,
+    "ast_hash": "e4f72c59270fd1b3bca92461275b5101",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_50f493d_2026-11-17/SHA256SUMS.txt": {
+    "mtime": 1794942982.1963568,
+    "seen": 1796517682.4001985,
+    "ast_hash": "fe6618413a6b24ed6d0ec8f453bd11a3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793731669.6147506,
+    "seen": 1796517682.4001997,
+    "ast_hash": "572a059c3b4c0e2851047ac922e459a2",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/archive_replay.txt": {
+    "mtime": 1793731669.6191509,
+    "seen": 1796517682.4002013,
+    "ast_hash": "c650a3f7f78ad0a9680228d7ac5a53f5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/claims_probes.txt": {
+    "mtime": 1793731669.6237767,
+    "seen": 1796517682.4002025,
+    "ast_hash": "09e7cd176f4c55e373d22ac9d17503c3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/merge_probes.txt": {
+    "mtime": 1793731669.6281703,
+    "seen": 1796517682.400204,
+    "ast_hash": "67b44a2af5a60c3664815cfa0fb9fa22",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/p10_probes.txt": {
+    "mtime": 1793731669.6329715,
+    "seen": 1796517682.4002054,
+    "ast_hash": "4ad1e23260de5cc66adeccb447d11216",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/p9_probes.txt": {
+    "mtime": 1793731669.6376424,
+    "seen": 1796517682.4002066,
+    "ast_hash": "b88216ecc1af29854fa4297fc49eae97",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/pyflakes.txt": {
+    "mtime": 1793731669.6430418,
+    "seen": 1796517682.4002078,
+    "ast_hash": "1310edbb1afa975798d13fc22fa0d408",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/pytest.txt": {
+    "mtime": 1793731669.6471336,
+    "seen": 1796517682.4002092,
+    "ast_hash": "c0cc3f54abff0f416bf083bfd24b2dca",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_513cb60_2026-11-03/sanity.txt": {
+    "mtime": 1793731669.6525722,
+    "seen": 1796517682.4002104,
+    "ast_hash": "1b62ec3f564a56249e831081d72dc55f",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793744684.8989158,
+    "seen": 1796517682.4002118,
+    "ast_hash": "71d99783cda7c4649773995bba43222e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/archive_replay.txt": {
+    "mtime": 1793744684.9028711,
+    "seen": 1796517682.400213,
+    "ast_hash": "077f16e14d4c7e41be9fd690cd1c1098",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/claims_probes.txt": {
+    "mtime": 1793744684.906503,
+    "seen": 1796517682.4002142,
+    "ast_hash": "f2b3c650a3e5a39401f566188ab245ee",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/merge_probes.txt": {
+    "mtime": 1793744684.909969,
+    "seen": 1796517682.4002156,
+    "ast_hash": "d7e0d7a025ac4a0a95b10f48067c1c7e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/p10_probes.txt": {
+    "mtime": 1793744684.914382,
+    "seen": 1796517682.4002166,
+    "ast_hash": "936bfafcc80c2705808673fa1a30f621",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/p9_probes.txt": {
+    "mtime": 1793744684.9179132,
+    "seen": 1796517682.400218,
+    "ast_hash": "2ad92fc1e2a12979fb267225cd4c287a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/pyflakes.txt": {
+    "mtime": 1793744684.9215457,
+    "seen": 1796517682.4002194,
+    "ast_hash": "e415420a19b36e1d5035d8544c73aba5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/pytest.txt": {
+    "mtime": 1793744684.9253645,
+    "seen": 1796517682.4002206,
+    "ast_hash": "3a4dfbf1577af2b05c823f791b4c5085",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_5464671_2026-11-03/sanity.txt": {
+    "mtime": 1793744684.9351323,
+    "seen": 1796517682.4002216,
+    "ast_hash": "cdcec1c18a8dbc991257930cc7c4b0d0",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/SHA256SUMS.txt": {
+    "mtime": 1793691433.4427125,
+    "seen": 1796517682.400223,
+    "ast_hash": "810f2261c8fe92ee8f4d180e7d7b3b2e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/additional_probes.txt": {
+    "mtime": 1793691433.4494338,
+    "seen": 1796517682.4002244,
+    "ast_hash": "665a336400417aa96ad61eb238cb0ea3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/archive_replay.txt": {
+    "mtime": 1793691433.4567432,
+    "seen": 1796517682.4002256,
+    "ast_hash": "e2bee0a3b210732fb7dbab1318964515",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/cli_probes.txt": {
+    "mtime": 1793691433.463773,
+    "seen": 1796517682.4002268,
+    "ast_hash": "3d1efe2eabf137c75ecdbd47d7b777df",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/pyflakes.txt": {
+    "mtime": 1793691433.4688668,
+    "seen": 1796517682.4002278,
+    "ast_hash": "66c796a75fd587660700aafc54af6112",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/pytest.txt": {
+    "mtime": 1793691433.473272,
+    "seen": 1796517682.4002295,
+    "ast_hash": "b1cc2e0547bfa882e0fe729ecde1aba9",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_761b81f_2026-11-02/sanity.txt": {
+    "mtime": 1793691433.47759,
+    "seen": 1796517682.4002306,
+    "ast_hash": "bf77d0308193f697b6acb21e7cbbd87d",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793704094.359979,
+    "seen": 1796517682.4002318,
+    "ast_hash": "196d505c9cba448e6da63591a7cd420c",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/archive_replay.txt": {
+    "mtime": 1793704094.3642406,
+    "seen": 1796517682.400233,
+    "ast_hash": "c650a3f7f78ad0a9680228d7ac5a53f5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/claims_probes.txt": {
+    "mtime": 1793704094.36992,
+    "seen": 1796517682.4002345,
+    "ast_hash": "ad974d32b58bab3fcb78c4b7bb855038",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/merge_probes.txt": {
+    "mtime": 1793704094.374221,
+    "seen": 1796517682.400236,
+    "ast_hash": "6212251f6b4144a785f4415056a8da12",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/p10_probes.txt": {
+    "mtime": 1793704094.378734,
+    "seen": 1796517682.4002376,
+    "ast_hash": "7d305331950479fe674a1dab48487d0e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/p9_probes.txt": {
+    "mtime": 1793704094.3831117,
+    "seen": 1796517682.4002388,
+    "ast_hash": "945e8f8156ee814efba1ceca9fa2fb89",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/pyflakes.txt": {
+    "mtime": 1793704094.3990066,
+    "seen": 1796517682.4002402,
+    "ast_hash": "b40a0b856a5c4c595e927f38d24122ce",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/pytest.txt": {
+    "mtime": 1793704094.4037533,
+    "seen": 1796517682.4002414,
+    "ast_hash": "67d106cf021b1100c7511a4e846baa41",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_7dafd09_2026-11-03/sanity.txt": {
+    "mtime": 1793704094.407719,
+    "seen": 1796517682.4002519,
+    "ast_hash": "788c34d5f43a4e29d1314080a66b58a3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/SHA256SUMS.txt": {
+    "mtime": 1793919666.0542843,
+    "seen": 1796517682.4002535,
+    "ast_hash": "3a133c07f40722d736e3688b0cdbc245",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/p10.txt": {
+    "mtime": 1793919666.0648372,
+    "seen": 1796517682.400255,
+    "ast_hash": "5980362e89c228e6e3fd421634a6fecc",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/p10_probe.py.txt": {
+    "mtime": 1793919666.0683749,
+    "seen": 1796517682.4002562,
+    "ast_hash": "9ebd75f453e282d9ce0b3bb8c41c39c0",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/p10_replay.txt": {
+    "mtime": 1793919666.0718305,
+    "seen": 1796517682.4002576,
+    "ast_hash": "178613fd30aef855b00588cc53b5e69c",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/pyflakes.txt": {
+    "mtime": 1793919666.0752177,
+    "seen": 1796517682.4002588,
+    "ast_hash": "43ee4e2b12b3c4dcaf6439af0f8dcd2c",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/pytest.txt": {
+    "mtime": 1793919666.0914288,
+    "seen": 1796517682.4002604,
+    "ast_hash": "70804ee7088c4bf3d2e65d4690a5c88e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8660ec1_2026-11-05/sanity.txt": {
+    "mtime": 1793919666.1000416,
+    "seen": 1796517682.4002616,
+    "ast_hash": "1e05f4b0ee3f2928b8e6eca0d3f2a66c",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/SHA256SUMS.txt": {
+    "mtime": 1793853683.30983,
+    "seen": 1796517682.4002628,
+    "ast_hash": "89bc145f482b46f039b0e60c9e94e0e9",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/crc.txt": {
+    "mtime": 1793853683.3217378,
+    "seen": 1796517682.4002643,
+    "ast_hash": "5a8792fc551cd180560ff5bb9cba8edf",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/crc_probe.py.txt": {
+    "mtime": 1793853683.3260496,
+    "seen": 1796517682.4002655,
+    "ast_hash": "22674f983c951a29c1b75f072233ee4b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/crc_replay.txt": {
+    "mtime": 1793853683.330061,
+    "seen": 1796517682.4002666,
+    "ast_hash": "550077f5d9919e656d3095daa23aa97b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p10.txt": {
+    "mtime": 1793853683.3357332,
+    "seen": 1796517682.400268,
+    "ast_hash": "b3dca99f11ad959423503dadf27a7e9d",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p10_probe.py.txt": {
+    "mtime": 1793853683.3426876,
+    "seen": 1796517682.4002695,
+    "ast_hash": "20107c60edae228072c2c487094afc48",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p10_replay.txt": {
+    "mtime": 1793853683.3507822,
+    "seen": 1796517682.400271,
+    "ast_hash": "4f114218f72154f59cf58af2f5cc52f7",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p9.txt": {
+    "mtime": 1793853683.356553,
+    "seen": 1796517682.4002721,
+    "ast_hash": "a55918912cc45b559cfd4c08d43598d3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p9_harness.py.txt": {
+    "mtime": 1793853683.36195,
+    "seen": 1796517682.4002733,
+    "ast_hash": "14231d6592a265aa63027fca8aac1385",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/p9_replay.txt": {
+    "mtime": 1793853683.3669493,
+    "seen": 1796517682.4002748,
+    "ast_hash": "b9726bbb425569cb117fd55e453d8629",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/pyflakes.txt": {
+    "mtime": 1793853683.3721058,
+    "seen": 1796517682.4002762,
+    "ast_hash": "265ccfd6f9be2ae10c47da4e82632d6b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/pytest.txt": {
+    "mtime": 1793853683.376772,
+    "seen": 1796517682.4002771,
+    "ast_hash": "500d59af0aaa9f54b1686ad26b480682",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_8a059e2_2026-11-04/sanity.txt": {
+    "mtime": 1793853683.3873403,
+    "seen": 1796517682.4002786,
+    "ast_hash": "92baf090dc46a85aa22cf8f8b5998a97",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/SHA256SUMS.txt": {
+    "mtime": 1793901392.4175553,
+    "seen": 1796517682.4002795,
+    "ast_hash": "a70b5a88efcda20c616cdaf0225ff8d0",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/crc.txt": {
+    "mtime": 1793901392.4310308,
+    "seen": 1796517682.4002807,
+    "ast_hash": "2a3a1b183aac82cb51ffe763d38913cb",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/crc_probe.py.txt": {
+    "mtime": 1793901392.4360623,
+    "seen": 1796517682.4002821,
+    "ast_hash": "8bc2763b7f0a0a8663b3733d5f7d0fae",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/crc_replay.txt": {
+    "mtime": 1793901392.4397843,
+    "seen": 1796517682.400283,
+    "ast_hash": "dc4fd4fbb356e555b729451166d4038e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/p10.txt": {
+    "mtime": 1793901392.4443347,
+    "seen": 1796517682.4002845,
+    "ast_hash": "282aa550c2376b9b2367b5409c138ec3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/p10_probe.py.txt": {
+    "mtime": 1793901392.4485762,
+    "seen": 1796517682.4002857,
+    "ast_hash": "2074c8889bc8fc2021ebbcbdc21e2b47",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/p10_replay.txt": {
+    "mtime": 1793901392.4541838,
+    "seen": 1796517682.400287,
+    "ast_hash": "711284cce4bf1de5dd5f674c872ffd9b",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/p9.txt": {
+    "mtime": 1793901392.4590094,
+    "seen": 1796517682.4002883,
+    "ast_hash": "d60446ad5d7bf55c3e7155346ca827c3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/p9_harness.py.txt": {
+    "mtime": 1793901392.4637556,
+    "seen": 1796517682.4002895,
+    "ast_hash": "933eba562888ed1283f83ecf8f0468a9",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/payload.txt": {
+    "mtime": 1793901392.4681072,
+    "seen": 1796517682.4002907,
+    "ast_hash": "58a67091e400b9424cc7eff070c643c1",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/payload_probe.py.txt": {
+    "mtime": 1793901392.4720583,
+    "seen": 1796517682.400292,
+    "ast_hash": "1388d489d19114b978359cbd85059980",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/payload_replay.txt": {
+    "mtime": 1793901392.4757762,
+    "seen": 1796517682.400293,
+    "ast_hash": "ed06fbfe6bab761a5a09dc5011de48cc",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/pyflakes.txt": {
+    "mtime": 1793901392.4812572,
+    "seen": 1796517682.4002943,
+    "ast_hash": "d88c200554ec9449d5d3e7f41e668449",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/pytest.txt": {
+    "mtime": 1793901392.4851727,
+    "seen": 1796517682.4002957,
+    "ast_hash": "8225e89b210d5ab89f3021cb2e633b04",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_c69d3fe_2026-11-05/sanity.txt": {
+    "mtime": 1793901392.4893925,
+    "seen": 1796517682.4002972,
+    "ast_hash": "dc21ae7f0f7ddbfa4f120e5ab08bdf92",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793696406.899144,
+    "seen": 1796517682.4002986,
+    "ast_hash": "356f3da2bb73c40358e8c1dc6e296349",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/archive_replay.txt": {
+    "mtime": 1793696406.9038167,
+    "seen": 1796517682.4002998,
+    "ast_hash": "e2bee0a3b210732fb7dbab1318964515",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/integrity_probes.txt": {
+    "mtime": 1793696406.907997,
+    "seen": 1796517682.4003055,
+    "ast_hash": "59ec80b8a04fa7c077338aa313370a9e",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/pyflakes.txt": {
+    "mtime": 1793696406.911909,
+    "seen": 1796517682.4003067,
+    "ast_hash": "f7e45a4e0445f1a727094d5ac78b0804",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/pytest.txt": {
+    "mtime": 1793696406.920424,
+    "seen": 1796517682.4003081,
+    "ast_hash": "a06aa98057636f00809ec6fa14b61805",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_d1a6717_2026-11-03/sanity.txt": {
+    "mtime": 1793696406.9246209,
+    "seen": 1796517682.4003096,
+    "ast_hash": "4c3a9e3f1afe9f7cf6f2b2a180ed0136",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/SHA256SUMS.txt": {
+    "mtime": 1793903626.9909616,
+    "seen": 1796517682.4003108,
+    "ast_hash": "3ac49beb8513ae3b9754c94906907622",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/p10.txt": {
+    "mtime": 1793903627.0047667,
+    "seen": 1796517682.4003124,
+    "ast_hash": "0610c1ab7d5a7e7716656f3b7df4a0c1",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/p10_probe.py.txt": {
+    "mtime": 1793903627.0090911,
+    "seen": 1796517682.4003139,
+    "ast_hash": "51b2ce61a45adfdefd3c75b4dca404ef",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/p10_replay.txt": {
+    "mtime": 1793903627.014071,
+    "seen": 1796517682.400315,
+    "ast_hash": "c1c6510cab3734d7c29c0b455265f307",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/p9.txt": {
+    "mtime": 1793903627.0188453,
+    "seen": 1796517682.400317,
+    "ast_hash": "c917bed94901d00c9aaa6ceb56fa527d",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/p9_harness.py.txt": {
+    "mtime": 1793903627.023387,
+    "seen": 1796517682.4003181,
+    "ast_hash": "698a336460dfa65f940ca35e6a4e7402",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/payload.txt": {
+    "mtime": 1793903627.027688,
+    "seen": 1796517682.4003196,
+    "ast_hash": "d53a46fbcfd96a48a6f025fe1c8c52ce",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/payload_probe.py.txt": {
+    "mtime": 1793903627.0335155,
+    "seen": 1796517682.400321,
+    "ast_hash": "cbe6ac624e8233e5806fe7818f009bc3",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/payload_replay.txt": {
+    "mtime": 1793903627.0369656,
+    "seen": 1796517682.4003227,
+    "ast_hash": "907e03dcd6ea1aed6e7d6b72a56c99f6",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/pyflakes.txt": {
+    "mtime": 1793903627.0417147,
+    "seen": 1796517682.4003243,
+    "ast_hash": "358b1ef0025ccc3b42b93330c893a403",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/pytest.txt": {
+    "mtime": 1793903627.0463252,
+    "seen": 1796517682.4003263,
+    "ast_hash": "cb0179b6392aa7ab94a30041e1fb1f0a",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_eed3fd3_2026-11-05/sanity.txt": {
+    "mtime": 1793903627.0505512,
+    "seen": 1796517682.4003274,
+    "ast_hash": "449faea9577f55fa7d0f583b3cf7ddc1",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/SHA256SUMS.txt": {
+    "mtime": 1793699149.0604134,
+    "seen": 1796517682.4003286,
+    "ast_hash": "f975975c74785b64551a23d4a37f4687",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/archive_replay.txt": {
+    "mtime": 1793699149.0637856,
+    "seen": 1796517682.4003303,
+    "ast_hash": "c650a3f7f78ad0a9680228d7ac5a53f5",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/probes.txt": {
+    "mtime": 1793699149.0670152,
+    "seen": 1796517682.4003315,
+    "ast_hash": "14706b9715625abfc34aa6a9179f7ddd",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/pyflakes.txt": {
+    "mtime": 1793699149.0706046,
+    "seen": 1796517682.4003327,
+    "ast_hash": "23fb63f49a2609dd2ec2110a164171b8",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/pytest.txt": {
+    "mtime": 1793699149.0740633,
+    "seen": 1796517682.4003341,
+    "ast_hash": "d023a14202b48a934b65e08d2b127a13",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_f0cf11a_2026-11-03/sanity.txt": {
+    "mtime": 1793699149.0777817,
+    "seen": 1796517682.400335,
+    "ast_hash": "6cb174417deeb9192e73ab249eed73c1",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/SHA256SUMS.txt": {
+    "mtime": 1794130551.3496833,
+    "seen": 1796517682.4003363,
+    "ast_hash": "5c16546cf7890d3a3a1f51b906619c20",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/project10_review.txt": {
+    "mtime": 1794130551.363004,
+    "seen": 1796517682.400338,
+    "ast_hash": "c013e5a3928976045a33a0354228dcff",
+    "semantic_hash": ""
+  },
+  "docs/research_audit_evidence_d2931d4_2026-11-08/project9_review.txt": {
+    "mtime": 1794130551.368007,
+    "seen": 1796517682.4003391,
+    "ast_hash": "271cb49f8603e57a66e13a84b83c12d9",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/SHA256SUMS.txt": {
+    "mtime": 1796159836.2285957,
+    "seen": 1796517682.4003406,
+    "ast_hash": "d9f19f85a50843ccf7421c39e3400c91",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/claims.txt": {
+    "mtime": 1796159836.233551,
+    "seen": 1796517682.4003417,
+    "ast_hash": "f9397b8cee6195ca7761652c61ef4190",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/claims_probe_output.txt": {
+    "mtime": 1796159836.243209,
+    "seen": 1796517682.400343,
+    "ast_hash": "485d2a8be6f137cdb967f918e8a97993",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/p10.txt": {
+    "mtime": 1796159836.2478864,
+    "seen": 1796517682.4003446,
+    "ast_hash": "147eaf73108a5988651d2ad51c4a8d9c",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/p9.txt": {
+    "mtime": 1796159836.2524924,
+    "seen": 1796517682.4003458,
+    "ast_hash": "7456c192eb64a8a92a3600a35b4c3931",
+    "semantic_hash": ""
+  },
+  "docs/research_closure_evidence_57de712_2026-11-08/p9_probes.txt": {
+    "mtime": 1796159836.2627292,
+    "seen": 1796517682.4003472,
+    "ast_hash": "4f230544aac2c491305373618c01dc2d",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/SHA256SUMS.txt": {
+    "mtime": 1794141034.9196072,
+    "seen": 1796517682.4003487,
+    "ast_hash": "e037fa0d9e76c9c86a2d8d37c28560a9",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/claims.txt": {
+    "mtime": 1794141034.9238183,
+    "seen": 1796517682.4003499,
+    "ast_hash": "7ae5316351af087257db217d93009b76",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/claims_probe_output.txt": {
+    "mtime": 1794141034.9318247,
+    "seen": 1796517682.4003513,
+    "ast_hash": "9cf33e5e64b12b0a5be6206f7f86a647",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/p10.txt": {
+    "mtime": 1794141034.9360623,
+    "seen": 1796517682.4003525,
+    "ast_hash": "4bab40c081d74b873fb3baf572b534bb",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/p9.txt": {
+    "mtime": 1794141034.9407077,
+    "seen": 1796517682.400354,
+    "ast_hash": "025c8016b99010caa9084632139a6024",
+    "semantic_hash": ""
+  },
+  "docs/research_implementation_evidence_b3ff512_2026-11-08/p9_probe_output.txt": {
+    "mtime": 1794141034.9497738,
+    "seen": 1796517682.4003553,
+    "ast_hash": "320a912128745896535d69bfb9aae4b1",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/SHA256SUMS.txt": {
+    "mtime": 1794134727.5004327,
+    "seen": 1796517682.4003563,
+    "ast_hash": "19f8655104c7bca734a522f6c5a8dba5",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/claims.txt": {
+    "mtime": 1794134727.5049899,
+    "seen": 1796517682.4003577,
+    "ast_hash": "b665e82382c6e7c97c20664b7b5ed759",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/claims_probe.py.txt": {
+    "mtime": 1794134727.5090632,
+    "seen": 1796517682.400359,
+    "ast_hash": "c29471f85a2104b896bca3708bac5362",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/p10.txt": {
+    "mtime": 1794134727.513419,
+    "seen": 1796517682.40036,
+    "ast_hash": "3c6411eaef43adde7a96892f96cd80e6",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/p9.txt": {
+    "mtime": 1794134727.517962,
+    "seen": 1796517682.4003618,
+    "ast_hash": "936b31d07c0952ce8f574fec573e304a",
+    "semantic_hash": ""
+  },
+  "docs/research_reaudit_evidence_8e638d5_2026-11-08/probability_geometry.txt": {
+    "mtime": 1794134727.5222,
+    "seen": 1796517682.4003634,
+    "ast_hash": "2d7e443e36399ce561d96c961460f760",
+    "semantic_hash": ""
+  },
+  "docs/audit_evidence_2026-11-02/figure_contact_sheet.png": {
+    "mtime": 1793669882.0677924,
+    "seen": 1796517682.4005506,
+    "ast_hash": "919a0c50afddcd08dffe0285e53dcbf2",
     "semantic_hash": ""
   }
 }

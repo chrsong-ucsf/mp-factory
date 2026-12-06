@@ -11,6 +11,8 @@
 #SBATCH --output=/mnt/scratch/user/chrsong/mp-factory/logs/p10_reg_%A_%a.out
 #SBATCH --error=/mnt/scratch/user/chrsong/mp-factory/logs/p10_reg_%A_%a.err
 
+set -eo pipefail
+
 # ---------------------------------------------------------------------------
 # Project 10 Phase 1 Step 1.2: 3D Deformable Multi-Phase CT Co-Registration
 # ---------------------------------------------------------------------------

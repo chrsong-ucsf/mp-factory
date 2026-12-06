@@ -1,42 +1,42 @@
-# Graph Report - mp-factory  (2026-10-31)
+# Graph Report - mp-factory  (2026-12-05)
 
 ## Corpus Check
-- 103 files · ~1,788,196 words
+- 174 files · ~2,075,598 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 77 file(s) not represented in the graph (top: .sbatch 67, .nrrd 6, (none) 2)
+- Unclassified: 99 file(s) not represented in the graph (top: .sbatch 85, .nrrd 6, .csv 5)
 
 ## Summary
-- 988 nodes · 2123 edges · 73 communities (48 shown, 25 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 82 edges (avg confidence: 0.88)
+- 1551 nodes · 3342 edges · 113 communities (71 shown, 42 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 161 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8025a4fa`
+- Built from commit: `06f10b94`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- multiphase_tumor_kinetics.py
+- MultiPhaseTumorAugment
 - evaluate_multi_model_ensemble.py
-- json
+- discover_multiphase_cohort.py
 - generate_showcase.py
 - run_scaling_sweep.py
 - evaluate_gi_masks.py
-- pathlib
+- test_active_learning.py
 - torch
 - register_multiphase_pairs.py
-- os
-- train_stage2_synthesis.py
-- test_unified_gastro_dataset.py
+- test_hard_threshold_autolabel.py
+- autoencoder_3d.py
+- tempfile
 - PART III: Master Publication Tables (Tables 1–4)
 - unified_gastro_dataset.py
 - evaluate_synthesis.py
 - MultiPhaseVolumeDataset
-- sample_multiphase_diffusion.py
-- torch_nn_functional
-- FixLiarLabelAffined
-- GIDataset
-- test_stage2_checkpoint.py
+- DDIMSampler
+- Full Scientific & Technical Consistency Audit: MultiPhase-GI (`mp-factory`)
+- test_audit_remediation_regressions.py
+- train_swin_unetr.py
+- eval_scaling_checkpoints.py
 - audit_phase1_gi.py
 - AnatomyConditionalSynthesisNet
 - stress_test_contrast_perturbation.py
@@ -46,15 +46,15 @@
 - train_swin_unetr_phase2.py
 - _ResBlock3D
 - TestPipelineDryRun
-- main
-- numpy
 - train_mednext_phase2.py
-- test_multiphase_paired_dataset.py
-- run_model_inference
-- test_val_loop_smoke.py
-- main
-- MultiphasePairedDataset
+- nibabel
+- sys
+- pytest
 - run_clinical_turing_test.py
+- torch_nn
+- train_stage2_synthesis.py
+- verify_production_results.py
+- json
 - sbatch_train_mednext.sh
 - train_full_anchor_4gpu.sh
 - run_p10_discovery.sh
@@ -64,42 +64,84 @@
 - submit_scaling_sweep.sh
 - train_full_anchor.sh
 - evaluate_jhu_radiologist_gpu.py
-- sys
+- run_step4_boundary_split.py
 - glob
-- predict_swin_unetr.py
-- test_totalseg_label_maps.py
+- MarginalDiceCELoss
+- numpy
 - DiffusionSchedule
 - test_ensemble_evaluation.py
-- MedNeXt
-- Permission & Directive: Proactive Specialized Subagents
+- os
+- Subagent task catalog
 - compute_scaling_law.py
-- csv
+- compare_models.py
 - BDMAP Radiologist Mask Reuse Notes
-- mp-factory
+- run_totalsegmentator_batch.py
+- schema_mapping.py
+- generate_multiphase_tumors.py
+- multiphase_tumor_kinetics.py
+- benchmark_p9_independent_study.py
+- benchmark_lesion_augmentation_utility.py
+- Production Verification & Forensic Audit Report
+- fix_phase1_and_consensus_affines.py
+- finalize_manuscript_and_docs.py
+- merge_chunks
+- 🛠️ Key Scripts & Execution Pipelines
+- time
+- Quarantined Artifact Inventory
+- argparse
+- load_anatomy_mask
+- assemble_or_get_mask
+- AGENTS.md — Workspace Architecture & Project Guide
+- 1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit
+- hard_threshold_autolabel.py
+- sample_multiphase_diffusion.py
+- main
+- test_production_evaluate_synthesis_idle_workers_emit_empty_shards_and_merge
+- pathlib
+- project_wide_sanity_check.py
+- preprocess_single_volume
+- adjusted_rand_score_fast
+- MultiPhaseTumorGenerated
+- generate_audit_from_predictions.py
+- Project 9A and Project 10 workflow index
+- MultiPhase-GI Post-Remediation Verification Summary
+- compute_diversity_weights
+- build_arg_parser
+- submit_next_steps_pipeline.sh
+- test_synthesis_merge_revalidates_support_mask_hash
+- test_deterministic_patient_hashing_immune_to_attrition
+- test_cross_stage_patient_fold_assignment_zero_leakage
+- test_audit_reaudit_metric_row_identity_and_evaluator_contract
+- test_audit_reaudit_worker_manifest_ownership_and_idle_worker
+- audit_p10_csv.sh
+- test_evaluate_subject_zero_foreground_quarantined_to_noise_reject
+- test_production_evaluate_multi_model_ensemble_npz_probability_resampling_and_fail_closed
+- test_production_evaluate_synthesis_summary_aggregation_and_merge_smoke
+- test_production_evaluate_synthesis_ssim_unsupported_pixels_ignored
 
 ## God Nodes (most connected - your core abstractions)
-1. `AsymmetricPDCELoss` - 18 edges
-2. `_dataset()` - 16 edges
-3. `mp-factory README` - 16 edges
-4. `evaluate_subject()` - 15 edges
-5. `main()` - 13 edges
-6. `process_subject()` - 13 edges
-7. `render_radiologist_comparison()` - 12 edges
-8. `ActiveLearningPool` - 11 edges
-9. `main()` - 11 edges
-10. `UncertaintyEstimator` - 10 edges
+1. `evaluate_subject()` - 28 edges
+2. `merge_worker_csvs()` - 22 edges
+3. `MarginalDiceCELoss` - 21 edges
+4. `verify_project10_synthesis_and_kinetics()` - 20 edges
+5. `_dataset()` - 18 edges
+6. `AsymmetricPDCELoss` - 18 edges
+7. `normalize_to_gi_classes()` - 17 edges
+8. `mp-factory README` - 16 edges
+9. `MultiphasePairedDataset` - 14 edges
+10. `fit_scaling_models()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `7. `QR-2026-007`: Pre-Audit Dataset Annotation Completeness Summary` --references--> `audit_case()`  [INFERRED]
+  docs/QUARANTINE_REGISTRY.md → code/evaluation/audit_dataset_completeness.py
+- `8. Prioritized, Non-Destructive Remediation Roadmap` --references--> `compute_betti0_numpy()`  [INFERRED]
+  docs/FULL_SCIENTIFIC_TECHNICAL_AUDIT_50f493d_2026-11-17.md → code/evaluation/benchmark_p9_independent_study.py
 - `3. Recommended Action Plan & Implementation Steps` --references--> `AsymmetricPDCELoss`  [INFERRED]
   JHU_data_radiologist_corrected/radiologist_clinical_feedback.md → code/training/asymmetric_loss.py
-- `3. Multi-Model Ensemble & Automated Data Cleansing` --references--> `triage_case()`  [INFERRED]
-  CLAUDE.md → code/evaluation/evaluate_multi_model_ensemble.py
-- `3. Multi-Model Ensemble & Automated Data Cleansing` --references--> `export_dataset_splits()`  [INFERRED]
-  CLAUDE.md → code/evaluation/evaluate_multi_model_ensemble.py
-- `6. Monitoring & Active Learning` --references--> `UncertaintyEstimator`  [INFERRED]
-  CLAUDE.md → code/active_learning/loop.py
-- `6. Monitoring & Active Learning` --references--> `ActiveLearningPool`  [INFERRED]
-  CLAUDE.md → code/active_learning/loop.py
+- ``[P9-P1-3]` Runtime `NameError` Bugs & Unimplemented Independent Benchmarking` --references--> `compute_betti0_numpy()`  [INFERRED]
+  docs/FULL_SCIENTIFIC_TECHNICAL_AUDIT_50f493d_2026-11-17.md → code/evaluation/benchmark_p9_independent_study.py
+- `5. Historical Re-Audit Closure Matrix (`F01–F13` from `b3ff512`)` --references--> `fit_scaling_models()`  [INFERRED]
+  docs/FULL_SCIENTIFIC_TECHNICAL_AUDIT_50f493d_2026-11-17.md → code/evaluation/compute_scaling_law.py
 
 ## Import Cycles
 - None detected.
@@ -107,147 +149,143 @@
 ## Hyperedges (group relationships)
 - **Automated 3D Segmentation Workflows** — code_prediction_run_totalsegmentator_batch, code_slurm_scripts_run_totalseg, code_slurm_scripts_run_totalseg_bdmap, code_slurm_scripts_run_totalseg_gi_array, agents_totalsegmentator [EXTRACTED 1.00]
 
-## Communities (73 total, 25 thin omitted)
+## Communities (113 total, 42 thin omitted)
 
-### Community 0 - "multiphase_tumor_kinetics.py"
-Cohesion: 0.06
-Nodes (12): extract_host_parenchyma_mask(), find_organ_mask(), load_nifti_volume(), main(), _add_texture_noise(), apply_kinetics(), _get_ring_mask(), _make_ellipsoid_mask() (+4 more)
+### Community 0 - "MultiPhaseTumorAugment"
+Cohesion: 0.18
+Nodes (3): _make_ellipsoid_mask(), _make_tumor_geometry(), MultiPhaseTumorAugment
 
 ### Community 1 - "evaluate_multi_model_ensemble.py"
 Cohesion: 0.11
-Nodes (13): adjusted_rand_score_fast(), compute_betti_0(), compute_classification_metrics(), compute_clustering_metrics(), compute_composite_score(), compute_ece(), compute_hd95_fast(), compute_surface_metrics() (+5 more)
+Nodes (14): compute_betti_0(), compute_classification_metrics(), compute_composite_score(), compute_ece(), compute_hd95_fast(), compute_input_fingerprint(), compute_surface_metrics(), compute_volumetric_metrics() (+6 more)
 
-### Community 2 - "json"
-Cohesion: 0.17
-Nodes (5): compute_subject(), main(), build_manifest(), normalise_date(), parse_args()
+### Community 2 - "discover_multiphase_cohort.py"
+Cohesion: 0.22
+Nodes (3): build_manifest(), normalise_date(), parse_args()
 
 ### Community 3 - "generate_showcase.py"
 Cohesion: 0.07
 Nodes (14): plot_curves(), apply_ct_window(), generate_comparison_figure(), generate_tumor_showcase_figure(), main(), apply_window(), generate_interactive_3d_html(), main() (+6 more)
 
 ### Community 4 - "run_scaling_sweep.py"
-Cohesion: 0.12
-Nodes (12): build_transforms(), compute_dice_hd95(), _compute_hd95_numpy(), create_dummy_cohort(), evaluate_radiologist_true_dice(), _extract_3d_boundaries(), find_cases(), load_gold_standard_nrrd_cases() (+4 more)
+Cohesion: 0.06
+Nodes (20): build_model(), build_transforms(), compute_dice_hd95(), _compute_hd95_numpy(), create_dummy_cohort(), determine_mask_schema(), evaluate_radiologist_true_dice(), _extract_3d_boundaries() (+12 more)
 
 ### Community 5 - "evaluate_gi_masks.py"
-Cohesion: 0.09
-Nodes (22): download.sbatch, run_evaluation.sbatch, run_totalseg.sbatch, run_totalseg_bdmap.sbatch, run_totalseg_gi_array.sbatch, smoke_test.sbatch, main.py (SyntheticTumors trainer), mp-factory README (+14 more)
+Cohesion: 0.06
+Nodes (31): download.sbatch, run_evaluation.sbatch, run_totalseg.sbatch, run_totalseg_bdmap.sbatch, run_totalseg_gi_array.sbatch, smoke_test.sbatch, main.py (SyntheticTumors trainer), mp-factory README (+23 more)
 
-### Community 6 - "pathlib"
-Cohesion: 0.05
-Nodes (22): 1. Data Ingestion & Management, 2. Automated 3D Segmentation, 4. Model Training (Phase 1 & Phase 2 Distillation), 5. Comparison & Expert Validation, 6. Monitoring & Active Learning, 7. Synthetic Tumor Submodule (`code/SyntheticTumors/`), AGENTS.md — Workspace Architecture & Project Guide, 📂 Codebase Directory Layout (+14 more)
+### Community 6 - "test_active_learning.py"
+Cohesion: 0.08
+Nodes (7): 6. Monitoring & Active Learning, ActiveLearningOrchestrator, ActiveLearningPool, UncertaintyEstimator, test_active_learning_orchestrator(), test_active_learning_pool(), test_uncertainty_estimator()
 
 ### Community 7 - "torch"
-Cohesion: 0.22
-Nodes (9): AsymmetricPDCELoss, compute_dice_hd95(), test_asymmetric_penalty_fn_gt_fp(), test_gradient_flows_to_backbone(), __init__(), test_ignore_index_masks_voxels(), test_ignore_index_minus_one_noop(), test_multiclass_3d_shape() (+1 more)
+Cohesion: 0.15
+Nodes (12): AsymmetricPDCELoss, compute_dice_hd95(), test_compute_dice_smoke(), compute_dice_hd95(), test_compute_dice_hd95_smoke(), test_asymmetric_penalty_fn_gt_fp(), test_gradient_flows_to_backbone(), __init__() (+4 more)
 
 ### Community 8 - "register_multiphase_pairs.py"
-Cohesion: 0.12
-Nodes (10): get_progress(), main(), affine_registration(), bspline_registration(), load_sitk_image(), main(), parse_args(), register_pair() (+2 more)
-
-### Community 9 - "os"
 Cohesion: 0.14
-Nodes (10): autolabel_subject(), main(), resolve_human_label(), _require_nibabel(), test_autolabel_e2e_synthetic(), test_ignore_index_consistency(), test_organ_classes(), test_resolve_human_label_combined() (+2 more)
+Nodes (9): affine_registration(), bspline_registration(), load_sitk_image(), main(), parse_args(), register_pair(), resample_support_to_fixed(), resample_to_fixed() (+1 more)
 
-### Community 10 - "train_stage2_synthesis.py"
-Cohesion: 0.17
-Nodes (4): reconstruction_loss(), main(), parse_args(), setup_ddp()
+### Community 9 - "test_hard_threshold_autolabel.py"
+Cohesion: 0.18
+Nodes (8): resolve_human_label(), _require_nibabel(), test_autolabel_e2e_synthetic(), test_ignore_index_consistency(), test_organ_classes(), test_resolve_human_label_combined(), test_resolve_human_label_none(), test_resolve_human_label_segmentations()
 
-### Community 11 - "test_unified_gastro_dataset.py"
-Cohesion: 0.24
-Nodes (7): _sample_audit(), test_build_manifest_clean(), test_build_manifest_with_weak(), test_manifest_ignore_index_match(), test_manifest_no_use_weak(), test_roundtrip_dataloader(), test_verify_report_nonexistent()
+### Community 10 - "autoencoder_3d.py"
+Cohesion: 0.15
+Nodes (7): AutoEncoder3DConfig, build_autoencoder(), denormalise_hu(), reconstruction_loss(), main(), parse_args(), setup_ddp()
+
+### Community 11 - "tempfile"
+Cohesion: 0.31
+Nodes (6): _sample_audit(), test_build_manifest_clean(), test_build_manifest_with_weak(), test_manifest_ignore_index_match(), test_manifest_no_use_weak(), test_roundtrip_dataloader()
 
 ### Community 12 - "PART III: Master Publication Tables (Tables 1–4)"
-Cohesion: 0.06
-Nodes (30): 1. Executive Summary & Clinical Scope, 1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit, 2. 4D Procedural Multi-Phase Tumor Perfusion Kinetics ($N = 1,990$ Lesions), 2. Anatomical Standards & Physical Windowing, 3. Downstream Model Segmentation Tolerance to Attenuation Shifts & Scanner Noise, 3-Plane Orthoview & JHU Radiologist Concordance, 4. Interactive 3D WebGL Viewers & Asset Downloads, 5. Conclusions & Verification Playbook (+22 more)
-
-### Community 13 - "unified_gastro_dataset.py"
-Cohesion: 0.14
-Nodes (5): 3. Multi-Model Ensemble & Automated Data Cleansing, build_manifest(), main(), UnifiedGI3Dataset, verify_dataset_integrity()
+Cohesion: 0.09
+Nodes (22): 1. Executive Summary & Clinical Scope, 2. Anatomical Standards & Physical Windowing, 3-Plane Orthoview & JHU Radiologist Concordance, 4. Interactive 3D WebGL Viewers & Asset Downloads, 5. Conclusions & Verification Playbook, 6. Reproducibility, Cohort Provenance & Data Availability Limitations, A. Standalone Interactive 3D HTML Viewers, B. Standard 3D Surface Meshes (Wavefront `.obj`) (+14 more)
 
 ### Community 14 - "evaluate_synthesis.py"
-Cohesion: 0.09
-Nodes (12): compute_metrics_3d(), find_matching_real_file(), load_nifti(), main(), merge_worker_csvs(), resample_real_to_target(), test_compile_manuscript_tables_patient_counting(), test_jhu_artifact_filtering() (+4 more)
+Cohesion: 0.06
+Nodes (19): build_evaluation_cohort_manifest(), compute_cohort_manifest_run_id(), compute_file_sha256(), compute_metrics_3d(), find_matching_real_file(), load_nifti(), main(), merge_worker_csvs() (+11 more)
 
 ### Community 15 - "MultiPhaseVolumeDataset"
-Cohesion: 0.18
-Nodes (4): normalise_hu(), _center_crop_pad(), MultiPhaseVolumeDataset, _resample_to_isotropic()
+Cohesion: 0.15
+Nodes (5): normalise_hu(), _center_crop_pad(), MultiPhaseVolumeDataset, _resample_to_isotropic(), test_stage1_dataset_patient_grouping_and_fail_closed()
 
-### Community 16 - "sample_multiphase_diffusion.py"
-Cohesion: 0.08
-Nodes (8): get_common_spatial_transform(), preprocess_single_volume(), checkpoint_sha256(), DDIMSampler, load_anatomy_mask(), main(), preprocess_ct(), denormalise_hu()
+### Community 17 - "Full Scientific & Technical Consistency Audit: MultiPhase-GI (`mp-factory`)"
+Cohesion: 0.05
+Nodes (27): GRN, LayerNorm, MedNeXt, MedNeXtBlock, 1. Executive Verdict & 4-Axis System Health Matrix, 2. Causal Failure-Propagation Diagrams, 3. Project 9 Scientific & Technical Findings (`P0–P3`), 4-Axis System Health Matrix (Dual-State View) (+19 more)
 
-### Community 17 - "torch_nn_functional"
-Cohesion: 0.18
-Nodes (3): GRN, LayerNorm, MedNeXtBlock
+### Community 18 - "test_audit_remediation_regressions.py"
+Cohesion: 0.03
+Nodes (32): test_audit_reaudit_arch_model_id_contradiction_rejected(), test_audit_reaudit_factory_architecture_contradiction(), test_audit_reaudit_named_run_actual_evaluation_merge_and_verifier(), test_eval_scaling_checkpoints_absent_organ_nan(), test_eval_scaling_checkpoints_model_dispatch_explicit_and_fail_closed(), test_historic_reconciliation_exact_counts(), test_merge_ensemble_chunks_rejects_conflicting_duplicate_subjects(), test_multiphase_diffusion_sampling_rejects_contradictory_phase_mappings() (+24 more)
 
-### Community 19 - "GIDataset"
-Cohesion: 0.13
+### Community 19 - "train_swin_unetr.py"
+Cohesion: 0.12
 Nodes (5): discover_dataset(), get_transforms(), GIDataset, main(), RemapGILabelTargets
 
-### Community 20 - "test_stage2_checkpoint.py"
-Cohesion: 0.12
-Nodes (15): test_legacy_resume_continues_epoch_and_lr_without_new_fields(), test_legacy_resume_preserves_best_checkpoint_metric(), test_legacy_resume_requires_explicit_override(), test_main_rejects_missing_ae_before_empty_dataset(), test_new_checkpoint_records_resume_state_and_ae_identity(), test_resume_rejects_different_autoencoder_even_with_override(), test_resume_rejects_different_mask_conditioning_even_with_override(), test_resume_restores_scheduler_optimizer_and_best_loss() (+7 more)
+### Community 20 - "eval_scaling_checkpoints.py"
+Cohesion: 0.07
+Nodes (25): build_eval_model_for_manifest(), evaluate_checkpoint(), extract_patient_id(), find_validation_cases(), main(), ManifestDict, validate_checkpoint_manifest(), test_legacy_resume_continues_epoch_and_lr_without_new_fields() (+17 more)
 
 ### Community 21 - "audit_phase1_gi.py"
-Cohesion: 0.11
-Nodes (12): audit_section(), check_nifti_sample(), main(), compute_betti_0(), compute_clustering_metrics(), compute_hd95_fast(), discover_pairs(), evaluate_case_pair() (+4 more)
+Cohesion: 0.27
+Nodes (6): compute_betti_0(), compute_clustering_metrics(), compute_hd95_fast(), discover_pairs(), evaluate_case_pair(), main()
 
 ### Community 23 - "stress_test_contrast_perturbation.py"
-Cohesion: 0.18
-Nodes (6): apply_perturbation(), compute_binary_dice(), generate_markdown_report(), main(), plot_robustness_curves(), run_model_inference()
-
-### Community 24 - "Tensor"
 Cohesion: 0.15
-Nodes (4): AutoEncoder3DConfig, build_autoencoder(), LightweightAutoEncoder3D, MONAI_VQVAE3D
+Nodes (7): apply_perturbation(), compute_binary_dice(), generate_markdown_report(), main(), plot_robustness_curves(), run_model_inference(), test_production_stress_test_contrast_perturbation_summary_df_no_name_error()
 
 ### Community 25 - "train_mednext.py"
-Cohesion: 0.19
-Nodes (5): discover_dataset(), get_intensity_transform(), get_transforms(), GIDataset, main()
+Cohesion: 0.14
+Nodes (6): discover_dataset(), get_intensity_transform(), get_transforms(), GIDataset, main(), test_phase1_dataset_organ_mask_physical_resampling()
 
 ### Community 26 - "pandas"
-Cohesion: 0.17
-Nodes (11): main(), diagnose_failure_cause(), main(), build_table_1(), build_table_2(), build_table_3(), build_table_4(), fmt_md_mean_std() (+3 more)
+Cohesion: 0.13
+Nodes (14): main(), diagnose_failure_cause(), main(), build_table_1(), build_table_2(), build_table_3(), build_table_4(), fmt_md_mean_std() (+6 more)
 
 ### Community 27 - "train_swin_unetr_phase2.py"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (6): DiceCEWithIgnoreLoss, discover_phase2_dataset(), FixLiarLabelAffined, get_transforms(), main(), RemapGILabelTargets
 
 ### Community 28 - "_ResBlock3D"
 Cohesion: 0.20
 Nodes (3): _DownBlock3D, _ResBlock3D, _UpBlock3D
 
-### Community 30 - "main"
-Cohesion: 0.11
+### Community 30 - "train_mednext_phase2.py"
+Cohesion: 0.10
 Nodes (6): DiceCEWithIgnoreLoss, discover_phase2_dataset(), FixLiarLabelAffined, get_transforms(), main(), RemapGILabelTargets
 
-### Community 31 - "numpy"
-Cohesion: 0.15
-Nodes (11): compute_diversity_weights(), compute_spatial_uncertainty(), bootstrap_ci(), cohens_d(), evaluate_pairs(), main(), inspect_label(), fix_consensus() (+3 more)
+### Community 31 - "nibabel"
+Cohesion: 0.12
+Nodes (7): diagnose(), verify_predictions(), fix_consensus(), fix_gi_mask(), test_corrupted_probability_rejection(), test_probability_geometry_round_trip(), test_t05_registration_loader_and_session_separation()
 
-### Community 32 - "train_mednext_phase2.py"
+### Community 32 - "sys"
+Cohesion: 0.10
+Nodes (9): discover_ct_files(), get_preprocessing(), main(), discover_ct_files(), get_preprocessing(), main(), inspect_label(), FixLiarLabelAffined (+1 more)
+
+### Community 33 - "pytest"
+Cohesion: 0.12
+Nodes (20): MultiphasePairedDataset, _dataset(), test_corrupt_mask_does_not_return_zero_sample(), test_full_body_mask_requires_version_provenance(), test_full_body_totalseg_ids_map_to_gi_labels(), test_insufficient_patch_target_support_is_rejected(), test_low_full_body_ids_do_not_pass_as_gi_labels(), test_malformed_ok_row_raises() (+12 more)
+
+### Community 34 - "run_clinical_turing_test.py"
+Cohesion: 0.06
+Nodes (17): build_arg_parser(), _build_preprocessing(), discover_jhu_cts(), fetch_missing_jhu_from_hf(), find_totalseg_mask(), _load_clean_state_dict(), main(), _run_model_on_cts() (+9 more)
+
+### Community 35 - "torch_nn"
+Cohesion: 0.19
+Nodes (4): manual_mean_dice(), post_label_fn(), post_pred_fn(), test_val_loop_smoke()
+
+### Community 36 - "train_stage2_synthesis.py"
 Cohesion: 0.13
-Nodes (3): evaluate_checkpoint(), find_validation_cases(), main()
-
-### Community 33 - "test_multiphase_paired_dataset.py"
-Cohesion: 0.30
-Nodes (14): _dataset(), test_corrupt_mask_does_not_return_zero_sample(), test_full_body_mask_requires_version_provenance(), test_full_body_totalseg_ids_map_to_gi_labels(), test_low_full_body_ids_do_not_pass_as_gi_labels(), test_malformed_ok_row_raises(), test_missing_ct_raises(), test_missing_or_unusable_mask_raises() (+6 more)
-
-### Community 34 - "run_model_inference"
-Cohesion: 0.24
-Nodes (4): compute_binary_dice(), main(), resample_real_to_target(), run_model_inference()
-
-### Community 35 - "test_val_loop_smoke.py"
-Cohesion: 0.25
-Nodes (3): manual_mean_dice(), post_label_fn(), post_pred_fn()
-
-### Community 36 - "main"
-Cohesion: 0.14
 Nodes (8): checkpoint_sha256(), load_stage1_autoencoder(), main(), mask_conditioning_identity(), parse_args(), restore_stage2_checkpoint(), setup_ddp(), stage2_checkpoint_payload()
 
-### Community 38 - "run_clinical_turing_test.py"
-Cohesion: 0.32
-Nodes (3): discover_ct_files(), get_preprocessing(), main()
+### Community 37 - "verify_production_results.py"
+Cohesion: 0.06
+Nodes (22): compile_and_verify_manuscript_tables(), compute_cohort_manifest_run_id(), generate_production_report(), main(), sha256_file(), _trim_memory(), verify_datasets(), verify_ensemble_and_manifests() (+14 more)
+
+### Community 38 - "json"
+Cohesion: 0.10
+Nodes (9): audit_case(), main(), test_t03_schema_compatibility_and_provenance_separation(), test_t04_lesion_benchmark_fail_closed_and_leakage(), test_t08_spatial_support_normalization(), test_t09_quarantine_registry_integrity(), test_lesion_utility_benchmark_data_unavailable(), test_p9_independent_study_gating() (+1 more)
 
 ### Community 39 - "sbatch_train_mednext.sh"
 Cohesion: 0.33
@@ -263,63 +301,159 @@ Nodes (10): 1. Multi-Phase Mask Propagation Matrix, 2. Detailed Per-Scan Clinica
 
 ### Community 56 - "evaluate_jhu_radiologist_gpu.py"
 Cohesion: 0.15
-Nodes (7): compute_betti_0(), compute_gpu_tensor_metrics(), compute_hd95_fast(), find_ct_file(), find_jhu_dir(), run_gpu_evaluation(), evaluate_jhu_set()
+Nodes (7): compute_betti_0(), compute_gpu_tensor_metrics(), compute_hd95_fast(), find_jhu_dir(), run_gpu_evaluation(), evaluate_jhu_set(), test_production_jhu_gpu_evaluation_physical_resampling_and_artifacts()
 
-### Community 57 - "sys"
-Cohesion: 0.21
-Nodes (5): main(), main(), main(), process_subject(), _worker_process()
+### Community 57 - "run_step4_boundary_split.py"
+Cohesion: 0.38
+Nodes (3): main(), process_subject(), _worker_process()
 
 ### Community 58 - "glob"
-Cohesion: 0.27
-Nodes (6): TotalSegmentator, diagnose(), main(), verify_predictions(), main(), main()
+Cohesion: 0.36
+Nodes (3): find_ct_file(), main(), main()
 
-### Community 59 - "predict_swin_unetr.py"
-Cohesion: 0.38
-Nodes (3): discover_ct_files(), get_preprocessing(), main()
+### Community 59 - "MarginalDiceCELoss"
+Cohesion: 0.13
+Nodes (9): MarginalDiceCELoss, 7. Infrastructure, SLURM, Test Suite & Packaging Audit, test_benchmark_p9_independent_study_betti0_and_affine(), test_marginal_loss_fully_supervised(), test_marginal_loss_heterogeneous_batch(), test_marginal_loss_ignore_index(), test_marginal_loss_missing_class_no_false_negative_penalty(), test_t01_marginal_loss_heterogeneous_batch_and_fail_closed() (+1 more)
 
-### Community 60 - "test_totalseg_label_maps.py"
-Cohesion: 0.18
-Nodes (9): remap_prediction_labels(), normalize_prediction_mask(), test_ensemble_does_not_infer_schema_from_low_full_body_values(), test_ensemble_preserves_native_gi_mask(), test_ensemble_recognizes_totalseg_name_case_insensitively(), test_ensemble_rejects_unknown_full_body_schema(), test_ensemble_remaps_default_totalseg_and_ignores_non_gi_ids(), test_jhu_preserves_existing_gi_model_remap() (+1 more)
+### Community 60 - "numpy"
+Cohesion: 0.19
+Nodes (11): remap_prediction_labels(), compute_spatial_uncertainty(), normalize_prediction_mask(), test_ensemble_does_not_infer_schema_from_low_full_body_values(), test_ensemble_preserves_native_gi_mask(), test_ensemble_recognizes_totalseg_name_case_insensitively(), test_ensemble_rejects_unknown_full_body_schema(), test_ensemble_remaps_default_totalseg_and_ignores_non_gi_ids() (+3 more)
 
 ### Community 62 - "test_ensemble_evaluation.py"
 Cohesion: 0.31
 Nodes (6): triage_case(), _require_nibabel(), test_export_dataset_splits(), test_full_pipeline_mock(), test_triage_boundary_conditions(), test_triage_case_rules()
 
-### Community 63 - "MedNeXt"
+### Community 63 - "os"
+Cohesion: 0.16
+Nodes (8): build_manifest(), main(), audit_manifest_and_volumes(), build_arg_parser(), check_subtype_compliance(), main(), run_dynamic_containment_suite(), write_markdown_report()
+
+### Community 64 - "Subagent task catalog"
+Cohesion: 0.50
+Nodes (3): Cluster and pipeline, Project 10, Subagent task catalog
+
+### Community 65 - "compute_scaling_law.py"
+Cohesion: 0.15
+Nodes (8): compute_metrics(), exp_model(), fit_scaling_models(), log_model(), power_law(), `[P9-P1-3]` Runtime `NameError` Bugs & Unimplemented Independent Benchmarking, test_t07_scaling_law_patient_axis_and_safeguard(), test_scaling_law_patient_cluster_bootstrap()
+
+### Community 66 - "compare_models.py"
+Cohesion: 0.15
+Nodes (8): dice_score(), find_totalseg_mask(), is_validation_subject(), load_aligned_prediction(), load_ground_truth(), main(), test_production_compare_models_displaced_ground_truth_resampling(), test_compare_models_val_fold_and_totalseg_remap()
+
+### Community 69 - "run_totalsegmentator_batch.py"
+Cohesion: 0.24
+Nodes (6): BodyMaps, CancerVerse, mp-factory, SyntheticTumors, TotalSegmentator, main()
+
+### Community 70 - "schema_mapping.py"
+Cohesion: 0.18
+Nodes (7): check_physical_overlap(), compute_world_bounding_box(), detect_schema(), normalize_to_gi_classes(), resample_label_to_reference(), test_physical_coordinate_alignment_displaced_grid_probe(), test_schema_mapping_canonical_totalseg_v1_and_v2()
+
+### Community 71 - "generate_multiphase_tumors.py"
+Cohesion: 0.21
+Nodes (6): extract_host_parenchyma_mask(), find_and_extract_host_parenchyma(), find_organ_mask(), load_nifti_volume(), main(), test_production_tumor_host_discovery_organ_search()
+
+### Community 72 - "multiphase_tumor_kinetics.py"
+Cohesion: 0.15
+Nodes (4): _add_texture_noise(), apply_kinetics(), _get_ring_mask(), PhaseEnhancement
+
+### Community 73 - "benchmark_p9_independent_study.py"
+Cohesion: 0.20
+Nodes (7): compute_betti0_numpy(), compute_dice_numpy(), compute_hd95_numpy(), generate_qualitative_review_template(), paired_cluster_bootstrap(), run_benchmark(), test_t06_surface_hd95_and_permutation()
+
+### Community 74 - "benchmark_lesion_augmentation_utility.py"
+Cohesion: 0.18
+Nodes (5): check_data_availability(), compute_cluster_bootstrap_auc(), compute_paired_permutation_test(), parse_args(), run_benchmark()
+
+### Community 75 - "Production Verification & Forensic Audit Report"
+Cohesion: 0.13
+Nodes (14): 1. Cryptographic Checkpoint Fingerprints (SHA-256), 2. Raw Datasets & Expert Ground Truth Accounting, 3. Phase 3 Batch Segmentations (1,632 Scans), 4. Multi-Model Ensemble Consensus & Data Cleansing (Foreground Gating), 5. Project 10 Multiphase Generative Synthesis & Lesion Kinetics, 6. Official Manuscript Publication Tables (Compiled Deliverables), 7. Audit Conclusion & Boundaries, Executive Summary & Verification Gates (+6 more)
+
+### Community 76 - "fix_phase1_and_consensus_affines.py"
+Cohesion: 0.26
+Nodes (6): compute_monai_ras_affine_and_shape(), main(), repair_subject(), repair_volume_header(), save_nifti_atomic(), to_3d()
+
+### Community 77 - "finalize_manuscript_and_docs.py"
+Cohesion: 0.27
+Nodes (6): build_arg_parser(), collect_artifact_records(), main(), sha256_file(), sync_showcase_tables(), write_summary_markdown()
+
+### Community 78 - "merge_chunks"
+Cohesion: 0.17
+Nodes (6): main(), merge_chunks(), test_ensemble_merge_rejects_missing_provenance_by_default(), test_ensemble_merge_rejects_provenance_conflict(), test_ensemble_schema_rejects_missing_or_blank_subject_id(), test_merge_ensemble_chunks_rejects_missing_vs_present_provenance()
+
+### Community 79 - "🛠️ Key Scripts & Execution Pipelines"
+Cohesion: 0.18
+Nodes (9): 1. Data Ingestion & Management, 2. Automated 3D Segmentation, 3. Multi-Model Ensemble & Automated Data Cleansing, 4. Model Training (Phase 1 & Phase 2 Distillation), 5. Comparison & Expert Validation, 7. Synthetic Tumor Submodule (`code/SyntheticTumors/`), 🛠️ Key Scripts & Execution Pipelines, verify_dataset_integrity() (+1 more)
+
+### Community 80 - "time"
+Cohesion: 0.27
+Nodes (5): get_progress(), main(), display_status(), main(), parse_job_log()
+
+### Community 81 - "Quarantined Artifact Inventory"
+Cohesion: 0.18
+Nodes (10): 1. `QR-2026-001`: Historical Ensemble Phase 3 Audit Summary, 2. `QR-2026-002`: Unverified Multiphase Scanning Pairs Archive, 3. `QR-2026-003`: Historical Lesion Utility Benchmark Output, 4. `QR-2026-004`: Misaligned Nov 15 MedNeXt Phase 2 Checkpoints, 5. `QR-2026-005`: Pre-Fix Clinical Turing Test Summary CSV, 6. `QR-2026-006`: Pre-Fix Contrast Perturbation Stress Test CSV, 7. `QR-2026-007`: Pre-Audit Dataset Annotation Completeness Summary, Purpose (+2 more)
+
+### Community 82 - "argparse"
 Cohesion: 0.29
-Nodes (3): MedNeXt, MedNeXtB(), build_model()
+Nodes (4): main(), process_chunk(), process_subject(), main()
 
-### Community 64 - "Permission & Directive: Proactive Specialized Subagents"
+### Community 83 - "load_anatomy_mask"
+Cohesion: 0.20
+Nodes (5): load_anatomy_mask(), test_production_load_anatomy_mask_physical_alignment_and_strict_gating(), test_production_sample_multiphase_diffusion_empty_mask_dirs_rejected_when_required(), test_production_strict_inference_candidate_fallback(), test_production_totalseg_schema_precedence()
+
+### Community 84 - "assemble_or_get_mask"
+Cohesion: 0.20
+Nodes (5): assemble_or_get_mask(), compute_file_sha256(), test_merged_organ_cache_invalidation_on_tampered_output(), test_scaling_merged_mask_cache_invalidation_and_fail_closed(), test_scaling_sweep_organ_merger_and_producer_schema()
+
+### Community 86 - "AGENTS.md — Workspace Architecture & Project Guide"
+Cohesion: 0.22
+Nodes (8): AGENTS.md — Workspace Architecture & Project Guide, 📂 Codebase Directory Layout, ⚙️ Configuration & Environment Setup, 📝 Conventions for Agents, Data & Output Locations (cluster), Environment Activation (HPC), 📌 Repository Overview, 🔁 Typical End-to-End Run
+
+### Community 87 - "1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit"
+Cohesion: 0.22
+Nodes (9): 1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit, 2. 4D Procedural Multi-Phase Tumor Perfusion Kinetics ($N = 1,990$ Lesions), 3. Downstream Model Segmentation Tolerance to Attenuation Shifts & Scanner Noise, Methodological Note on Metric Interpretation & Empty-Mask Gating, PART II: Project 10 — Multi-Phase Contrast CT Synthesis & 4D Tumor Kinetics, Population-Scale Perfusion Dynamics ($N = 1,990$ Lesions), Quantitative Perturbation Tolerance Benchmarks ($N = 50$ Cases, 400 Evaluations with Empty-Mask Gating), Visual Case Study: Hepatocellular Carcinoma (HCC) 4D Hemodynamics (+1 more)
+
+### Community 90 - "main"
+Cohesion: 0.25
+Nodes (4): checkpoint_sha256(), filter_registered_files(), main(), test_p10_stage2_latent_scale_and_sampler_filtering()
+
+### Community 91 - "test_production_evaluate_synthesis_idle_workers_emit_empty_shards_and_merge"
+Cohesion: 0.14
+Nodes (4): test_production_evaluate_synthesis_idle_workers_emit_empty_shards_and_merge(), test_production_evaluate_synthesis_merge_rejects_csv_only_transfer_without_completion_proof(), test_production_evaluate_synthesis_merge_requires_run_id_consistency(), test_production_evaluate_synthesis_repartition_named_run_preserves_case_uniqueness()
+
+### Community 93 - "project_wide_sanity_check.py"
+Cohesion: 0.38
+Nodes (3): audit_section(), check_nifti_sample(), main()
+
+### Community 94 - "preprocess_single_volume"
+Cohesion: 0.29
+Nodes (3): preprocess_single_volume(), preprocess_ct(), test_production_common_spatial_unification()
+
+### Community 98 - "Project 9A and Project 10 workflow index"
+Cohesion: 0.40
+Nodes (4): Project 10 — multi-phase synthesis and tumors, Project 9A and Project 10 workflow index, Project 9A — GI segmentation, Slurm and verification
+
+### Community 99 - "MultiPhase-GI Post-Remediation Verification Summary"
 Cohesion: 0.50
-Nodes (3): Permission & Directive: Proactive Specialized Subagents, Registered Specialized Subagents:, Subagent Delegation & Proactivity Rule
-
-### Community 66 - "csv"
-Cohesion: 0.36
-Nodes (3): dice_score(), load_ground_truth(), main()
-
-### Community 69 - "mp-factory"
-Cohesion: 0.50
-Nodes (4): BodyMaps, CancerVerse, mp-factory, SyntheticTumors
+Nodes (3): Checkpoints Inventory, Evaluation Artifacts Inventory, MultiPhase-GI Post-Remediation Verification Summary
 
 ## Knowledge Gaps
 - **16 isolated node(s):** `PYTHONUNBUFFERED`, `PYTHONPATH`, `CUDA_DEVICE_ORDER`, `PYTORCH_CUDA_ALLOC_CONF`, `OMP_NUM_THREADS` (+11 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 438 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 718 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AsymmetricPDCELoss` connect `torch` to `train_mednext_phase2.py`, `run_scaling_sweep.py`, `.forward`, `2. Detailed Per-Scan Clinical Annotations`, `train_mednext.py`, `train_swin_unetr_phase2.py`, `main`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit` connect `1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit` to `Tensor`, `train_stage2_synthesis.py`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **What connects `PYTHONUNBUFFERED`, `PYTHONPATH`, `CUDA_DEVICE_ORDER` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `multiphase_tumor_kinetics.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06108597285067873 - nodes in this community are weakly interconnected._
-- **Why does `🛠️ Key Scripts & Execution Pipelines` connect `pathlib` to `unified_gastro_dataset.py`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `evaluate_multi_model_ensemble.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10582010582010581 - nodes in this community are weakly interconnected._
-- **Why does `3. Multi-Model Ensemble & Automated Data Cleansing` connect `unified_gastro_dataset.py` to `evaluate_multi_model_ensemble.py`, `test_ensemble_evaluation.py`, `pathlib`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _Cohesion score 0.1103448275862069 - nodes in this community are weakly interconnected._
+- **Why does `PART II: Project 10 — Multi-Phase Contrast CT Synthesis & 4D Tumor Kinetics` connect `1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit` to `PART III: Master Publication Tables (Tables 1–4)`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `generate_showcase.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06753006475485661 - nodes in this community are weakly interconnected._
+- **Why does `load_stage1_autoencoder()` connect `train_stage2_synthesis.py` to `autoencoder_3d.py`, `DiffusionSchedule`, `1. Generative Multi-Phase Contrast CT & Anatomical Invariance Audit`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Should `run_scaling_sweep.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.06183574879227053 - nodes in this community are weakly interconnected._
