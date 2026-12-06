@@ -7,6 +7,12 @@ image processing and deep learning factory built around the **CancerVerse** and
 **BodyMaps/AbdomenAtlas** CT datasets. On the cluster it lives at
 `/mnt/scratch/user/chrsong/mp-factory`.
 
+**Current project scope:** Prioritize Project 9 Arm A (GI organ segmentation)
+and Project 10 (multi-phase CT synthesis and procedural tumor insertion).
+Treat other arms, experiments, and historical workflows as supporting context
+unless the user requests them or they are needed by a 9A or 10 dependency.
+Confirm current job and artifact state before acting on historical descriptions.
+
 The project unites **Project 9 (GI Organ Segmentation)** and **Project 10 (Multi-Phase Contrast CT Synthesis)**
 via a *fully-automated data-cleansing, weakly-supervised distillation, and 4D contrast diffusion* pipeline.
 
