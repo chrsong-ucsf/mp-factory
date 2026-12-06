@@ -10,6 +10,8 @@
 #SBATCH --time=08:00:00
 #SBATCH --array=0-7
 
+set -eo pipefail
+
 module load CBI
 module load miniforge3/26.3.2-3
 eval "$(mamba shell hook --shell bash)"

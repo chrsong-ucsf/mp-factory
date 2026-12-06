@@ -56,6 +56,11 @@ def collect_artifact_records(base_dir: Path) -> Dict[str, Any]:
         "results/project10/checkpoints/stage2_synthesis_v2/best_synthesis_net.pt",
         "results/project10/checkpoints/stage2_synthesis/best_synthesis_net.pt",
     ]
+    if ae_checkpoint := os.environ.get("AE_CKPT"):
+        ae_path = base_dir / ae_checkpoint
+        recorded_path = os.path.relpath(ae_path, base_dir)
+        if recorded_path not in checkpoint_paths:
+            checkpoint_paths.append(recorded_path)
 
     evaluation_paths = [
         "results/ensemble_audit_summary.csv",

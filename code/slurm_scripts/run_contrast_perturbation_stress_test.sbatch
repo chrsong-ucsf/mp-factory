@@ -9,6 +9,8 @@
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
 
+set -eo pipefail
+
 module load CBI
 module load miniforge3/26.3.2-3
 eval "$(mamba shell hook --shell bash)"
