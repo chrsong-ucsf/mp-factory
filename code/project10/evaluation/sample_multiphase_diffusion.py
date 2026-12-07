@@ -317,6 +317,19 @@ def load_anatomy_mask(
                                 mapped[vol == organ_id] = organ_id
 
                     if np.sum(mapped > 0) == 0:
+                        if ref_ct_itk is not None:
+                            schema_labels = {
+                                "total": (6, 18, 19, 20),
+                                "total_v1": (6, 55, 56, 57),
+                                "gi": (1, 2, 3, 4),
+                            }
+                            labels = schema_labels.get(totalseg_task, ())
+                            if labels and np.isin(native_arr, labels).any():
+                                log.info("GI foreground lies outside the central crop for %s; using the training-consistent background crop.", subject_id)
+                                mask_t = torch.from_numpy(mapped).unsqueeze(0).long()
+                                one_hot = F.one_hot(mask_t, num_classes=5).permute(0, 4, 1, 2, 3).float().to(device)
+                                interp_mask = F.interpolate(one_hot, size=latent_shape, mode="nearest")
+                                return (interp_mask, mpath) if return_path else interp_mask
                         rejection_reasons.append(
                             (mpath, f"zero foreground voxels for GI schema '{totalseg_task}'")
                         )
