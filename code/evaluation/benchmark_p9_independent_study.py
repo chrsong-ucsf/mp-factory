@@ -344,7 +344,7 @@ def run_benchmark(
             try:
                 p_nii = nib.load(pred_file)
                 p_arr = np.asanyarray(p_nii.dataobj)
-                if p_arr.shape != gt_arr.shape:
+                if p_arr.shape != gt_arr.shape or not np.allclose(p_nii.affine, gt_affine, rtol=0, atol=1e-4):
                     import nibabel.processing as nip
                     ref_nii = nib.Nifti1Image(gt_arr.astype(np.uint8), gt_affine)
                     p_res = nip.resample_from_to(p_nii, ref_nii, order=0)

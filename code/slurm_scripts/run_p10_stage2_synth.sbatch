@@ -8,8 +8,9 @@
 #SBATCH --mem=64G
 #SBATCH --time=48:00:00
 #SBATCH --job-name=p10_stage2_synth
-#SBATCH --output=logs/p10_stage2_synth_%j.out
-#SBATCH --error=logs/p10_stage2_synth_%j.err
+#SBATCH --chdir=/mnt/scratch/user/chrsong/mp-factory
+#SBATCH --output=/mnt/scratch/user/chrsong/mp-factory/logs/p10_stage2_synth_%j.out
+#SBATCH --error=/mnt/scratch/user/chrsong/mp-factory/logs/p10_stage2_synth_%j.err
 
 # ---------------------------------------------------------------------------
 # Project 10 Phase 3 Stage 2: Anatomy-Conditional Contrast Synthesis Training
@@ -29,6 +30,7 @@
 #   - results/project10/checkpoints/stage2_synthesis_v2/stage2_training_log.csv
 # ---------------------------------------------------------------------------
 
+set -eo pipefail
 OUT_DIR="${STAGE2_OUT_DIR:-results/project10/checkpoints/stage2_synthesis_v2}"
 cd /mnt/scratch/user/chrsong/mp-factory
 mkdir -p logs "$OUT_DIR"

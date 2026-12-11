@@ -1,6 +1,6 @@
 # MultiPhase-GI Post-Remediation Verification Summary
 
-- **Generated At:** `2026-12-02T07:42:04Z`
+- **Generated At:** `2026-12-07T17:25:59Z`
 - **Base Directory:** `/mnt/scratch/user/chrsong/mp-factory`
 - **Manuscript Tables Compiled:** `True`
 - **SHOWCASE Tables Synchronized:** `True`
@@ -25,9 +25,10 @@
 | `results/swin_unetr_phase2/fold_1/best_swin_unetr_phase2.pt` | YES | 244.5 | `d01856f2c281792c...` |
 | `results/swin_unetr_phase2/fold_2/best_swin_unetr_phase2.pt` | YES | 244.5 | `914afb38c6fa3eab...` |
 | `results/swin_unetr_phase2/fold_3/best_swin_unetr_phase2.pt` | YES | 244.5 | `35afcdd6ce3a8f31...` |
-| `results/project10/checkpoints/stage1_ae_ablation/best_stage1_ae.pt` | YES | 129.6 | `243eecb917f4d463...` |
-| `results/project10/checkpoints/stage2_synthesis_v2/best_synthesis_net.pt` | NO | 0.0 | N/A |
+| `results/project10/checkpoints/stage1_ae_ablation/best_stage1_ae.pt` | YES | 129.6 | `23b891c2d84672d9...` |
+| `results/project10/checkpoints/stage2_synthesis_v2/best_synthesis_net.pt` | YES | 1253.7 | `7e2851e27aaad377...` |
 | `results/project10/checkpoints/stage2_synthesis/best_synthesis_net.pt` | YES | 1253.7 | `1cf4af5bf792c311...` |
+| `results/project10/checkpoints/stage1_ae_ablation/p10_stage2_stage1_3427536_epoch005.pt` | YES | 129.6 | `07cf1f5d7f38ff1b...` |
 
 ## Evaluation Artifacts Inventory
 
@@ -39,9 +40,9 @@
 | `results/jhu_cohort_ct_availability.json` | YES | - | `7a406402fd20e537...` |
 | `results/jhu_radiologist_master_comparison.csv` | YES | 47 | `3f555e35ff9da1df...` |
 | `results/evaluation_reports/statistical_significance_report.csv` | YES | 9 | `6459eb2dd1044b5e...` |
-| `results/project10/manifests/registration_log.csv` | YES | 206 | `f2fc84e8e4d690f2...` |
-| `results/project10/evaluation_reports/synthesis_metrics.csv` | YES | 262 | `c34447f66ea06b73...` |
-| `results/project10/evaluation_reports/clinical_turing_test_summary.csv` | YES | 400 | `bb73fcee677d1381...` |
-| `results/project10/evaluation_reports/contrast_perturbation_stress_test.csv` | YES | 400 | `39ea0459fa78b836...` |
+| `results/project10/manifests/registration_log.csv` | YES | 138 | `31abcf24fef56ce7...` |
+| `results/project10/evaluation_reports/synthesis_metrics.csv` | YES | 138 | `15adef9bc135d659...` |
+| `results/project10/evaluation_reports/clinical_turing_test_summary.csv` | YES | 138 | `cee0f16c882ce07f...` |
+| `results/project10/evaluation_reports/contrast_perturbation_stress_test.csv` | YES | 400 | `633deb867773061d...` |
 | `results/project10/synthetic_tumors/tumor_manifest_master.csv` | YES | 1990 | `29fc79fd24d41b8b...` |
-| `results/project10/evaluation_reports/tumor_kinetic_controllability_summary.json` | NO | - | N/A |
+| `results/project10/evaluation_reports/tumor_kinetic_controllability_summary.json` | YES | - | `3e95da44375ec6d8...` |

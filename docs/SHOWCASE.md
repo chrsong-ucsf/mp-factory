@@ -246,14 +246,14 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 
 ---
 
-### Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks (N = 262 Scans)
+### Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks (N = 138 Scans)
 
 | Cohort Category | Scans (%) | Overall L1 (HU) | Body L1 (> -500 HU) | SSIM | PSNR | Pearson R | Cohort Partition Description / Observations |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **High-Fidelity Synthesis** | 64 (24.4%) | 374.0 HU | 428.3 HU | 0.097 | 15.8 dB | **0.358** | L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity |
-| **Air Background Offset** | 149 (56.9%) | 1067.3 HU | 1125.0 HU | -0.007 | 9.0 dB | **0.226** | 500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU |
-| **Diffusion Trajectory Saturation** | 49 (18.7%) | 2151.2 HU | 2151.2 HU | -0.094 | 2.8 dB | **0.168** | L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits |
-| **Consolidated Cohort** | 262 (100.0%) | 1100.7 HU | 1146.7 HU | 0.002 | 9.5 dB | **0.248** | Overall population metrics across all 262 evaluated synthesized volumes |
+| **High-Fidelity Synthesis** | 138 (100.0%) | 233.4 HU | 234.1 HU | 0.160 | 19.5 dB | **0.249** | L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity |
+| **Air Background Offset** | 0 (0.0%) | nan HU | nan HU | nan | 0.0 dB | **nan** | 500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU |
+| **Diffusion Trajectory Saturation** | 0 (0.0%) | nan HU | nan HU | nan | 0.0 dB | **nan** | L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits |
+| **Consolidated Cohort** | 138 (100.0%) | 233.4 HU | 234.1 HU | 0.160 | 19.5 dB | **0.249** | Overall population metrics across all 138 evaluated synthesized volumes |
 
 ---
 
