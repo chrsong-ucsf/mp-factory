@@ -1,5 +1,7 @@
 # Project 9A and Project 10 workflow index
 
+See the [CHPC closeout runbook](CHPC_CLOSEOUT.md) for the nine-job Slurm workflow, required artifacts, restart instructions and final research report. Preview it with `python3 code/slurm_scripts/closeout.py`.
+
 This index points to the scripts and default artifacts used by the 9A and 10
 workflows. Inspect the scripts, input manifests, checkpoints, existing outputs,
 and Slurm queue before submitting jobs. Paths under `results/` and `logs/` are

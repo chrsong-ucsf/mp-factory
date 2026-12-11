@@ -77,7 +77,7 @@ def test_compare_models_val_fold_and_totalseg_remap(tmp_path):
     assert df.loc[0, "totalseg_mean_dice"] == pytest.approx(1.0)
 
 
-def test_compile_manuscript_table1_heldout_and_table4_qualification(tmp_path, monkeypatch):
+def test_compile_manuscript_table1_measured_and_table4_qualification(tmp_path, monkeypatch):
     from code.manuscript import compile_manuscript_tables as cmt
 
     comp_csv = tmp_path / "model_comparison_phase2.csv"
@@ -123,10 +123,11 @@ def test_compile_manuscript_table1_heldout_and_table4_qualification(tmp_path, mo
     ]).to_csv(comp_csv, index=False)
 
     t1_tex, t1_md = cmt.build_table_1(csv_file=str(comp_csv))
-    assert "TotalSegmentator v2 (Held-Out)" in t1_tex
-    assert "TotalSegmentator v2 (Held-Out)" in t1_md
+    assert "TotalSegmentator v2 (CSV)" in t1_tex
+    assert "TotalSegmentator v2 (CSV)" in t1_md
+    assert "Held-Out" not in t1_md + t1_tex
     assert "(Lit.)" not in t1_md
-    assert "MedNeXt-B (Phase 2 Held-Out)" in t1_md
+    assert "MedNeXt-B (Phase 2)" in t1_md
 
     tumor_csv = tmp_path / "tumor_manifest_master.csv"
     pd.DataFrame([
@@ -366,7 +367,7 @@ def test_finalize_manuscript_and_master_launcher_dry_run(tmp_path):
     assert (tmp_path / "docs" / "POST_REMEDIATION_VERIFICATION_SUMMARY.md").is_file()
     updated_showcase = (tmp_path / "docs" / "SHOWCASE.md").read_text(encoding="utf-8")
     assert "OLD" not in updated_showcase
-    assert "MedNeXt-B (Phase 2 Held-Out)" in updated_showcase
+    assert "MedNeXt-B (Phase 2)" in updated_showcase
 
     launcher = REPO_ROOT / "code" / "slurm_scripts" / "submit_next_steps_pipeline.sh"
     proc = subprocess.run(

@@ -1,4 +1,6 @@
-# MultiPhase-GI: Comprehensive Visual Showcase & Clinical Verification
+# MultiPhase-GI historical visual showcase
+
+> These historical tables precede the [CHPC closeout workflow](CHPC_CLOSEOUT.md). Patient separation, cohort counts and model comparisons require reconciliation. Use the run-specific report for current findings.
 
 **Author:** Chris Song  
 **Research Initiative:** MultiPhase-GI Foundation Factory — Project 9 (3D GI Organ Segmentation) & Project 10 (Multi-Phase Contrast CT Synthesis & 4D Tumor Kinetics)  
@@ -218,7 +220,7 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 
 ### Table 1: 3D GI Organ Segmentation Performance (N = 427 Scans)
 
-| Organ Target | TotalSegmentator v2 (Held-Out) | Swin-UNETR (Phase 2 Held-Out) | **MedNeXt-B (Phase 2 Held-Out)** |
+| Organ Target | TotalSegmentator v2 (CSV) | Swin-UNETR (Phase 2) | **MedNeXt-B (Phase 2)** |
 | :--- | :--- | :--- | :--- |
 | **Stomach** | 0.820 ± 0.185 | 0.845 ± 0.170 | **0.812 ± 0.186** |
 | **Duodenum** | 0.669 ± 0.188 | 0.727 ± 0.208 | **0.661 ± 0.212** |
@@ -226,7 +228,7 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 | **Colon** | 0.719 ± 0.197 | 0.804 ± 0.197 | **0.764 ± 0.208** |
 | **Mean GI Dice** | 0.725 ± 0.158 | 0.791 ± 0.165 | **0.747 ± 0.169** |
 
-*Note: All three models were evaluated on the identical strictly held-out Fold-0 cohort (N = 427 scans).*
+*Note: All three models have recorded values in the comparison CSV (N = 427 scans).*
 
 ---
 
@@ -250,7 +252,7 @@ To evaluate whether downstream segmentation models maintain stable anatomical bo
 
 | Cohort Category | Scans (%) | Overall L1 (HU) | Body L1 (> -500 HU) | SSIM | PSNR | Pearson R | Cohort Partition Description / Observations |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **High-Fidelity Synthesis** | 138 (100.0%) | 233.4 HU | 234.1 HU | 0.160 | 19.5 dB | **0.249** | L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity |
+| **L1 below 500 HU** | 138 (100.0%) | 233.4 HU | 234.1 HU | 0.160 | 19.5 dB | **0.249** | Descriptive error bin only |
 | **Air Background Offset** | 0 (0.0%) | nan HU | nan HU | nan | 0.0 dB | **nan** | 500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU |
 | **Diffusion Trajectory Saturation** | 0 (0.0%) | nan HU | nan HU | nan | 0.0 dB | **nan** | L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits |
 | **Consolidated Cohort** | 138 (100.0%) | 233.4 HU | 234.1 HU | 0.160 | 19.5 dB | **0.249** | Overall population metrics across all 138 evaluated synthesized volumes |
@@ -308,7 +310,6 @@ Reoriented to canonical RAS+ space on exact CT voxel coordinate grids:
 
 > [!CAUTION]
 > **Audit Finding on Publication-Scale Claims & Provenance:**
-> 1. **Data Availability Limitations:** The raw image NIfTI volumes and comprehensive evaluation manifests for the extended 50-case JHU cohort, 1,067 generative synthetic volumes, and 1,990 procedural tumor lesions reside on external cluster storage tiers (`/mnt/scratch/user/chrsong/CancerVerse_data` and scratch storage) and are deliberately gitignored. Consequently, while local automated regression tests verify the end-to-end algorithmic contracts, strict inference pipelines, coordinate transformations, and table generation logic, full cohort-scale empirical metrics cannot be independently reproduced solely from the local git checkout without mounting the cluster storage tier.
-> 2. **Literature Reference Provenance:** Baseline comparison figures for TotalSegmentator (Wasserthal et al., DOI: `10.1148/ryai.230024`) reflect external literature reference values rather than locally executed benchmark runs on this exact multi-phase cohort. They provide comparative context but should not be interpreted as an internally audited control run on identical patient acquisitions.
-> 3. **Model Fidelity & Historical Evidence:** Local volume arithmetic, isolated visual panels, and table generation scripts verify software integrity. However, production clinical claims require full cohort rerun verification against the centralized data registry once scratch storage tiers are connected.
-
+> 1. The raw volumes, predictions and source CSVs require cluster storage. The synthesis table lists 138 scans. The historical JHU table pools 47 model evaluations on 11 scans from five patients. Each Phase 2 row represents a single scan.
+> 2. The Table 1 generator uses TotalSegmentator CSV values when the required columns are present and labels literature fallbacks separately. Patient separation requires checking checkpoint-bound training manifests.
+> 3. Use the closeout report and its matched cohorts for research comparisons. These experiments do not establish clinical validity.

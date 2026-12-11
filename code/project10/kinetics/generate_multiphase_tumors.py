@@ -350,7 +350,7 @@ def main():
                     "Tumor_Type": t_type,
                     "Organ": organ_name,
                     "Tumor_Voxels": tumor_voxels,
-                    "Tumor_Volume_cc": float(tumor_voxels * (1.5**3) / 1000.0),
+                    "Tumor_Volume_cc": float(tumor_voxels * abs(np.linalg.det(affine[:3, :3])) / 1000.0),
                     "Mask_File": mask_filename,
                 }
                 for phase in args.phases:

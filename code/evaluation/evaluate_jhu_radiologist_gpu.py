@@ -346,7 +346,7 @@ def run_gpu_evaluation(jhu_dir, pred_dirs, model_names, out_csv):
                 ref_itk = sitk.ReadImage(nrrd_path)
                 if 'space directions' in nrrd_header:
                     s_dirs = np.array(nrrd_header['space directions'])
-                    voxel_spacing = tuple(float(s) for s in np.abs(np.diag(s_dirs)))
+                    voxel_spacing = tuple(float(s) for s in np.linalg.norm(s_dirs, axis=1))
                 else:
                     voxel_spacing = tuple(float(s) for s in ref_itk.GetSpacing())
 

@@ -1,5 +1,7 @@
 # MultiPhase-GI (`mp-factory`)
 
+See the [CHPC closeout runbook](docs/CHPC_CLOSEOUT.md) for the nine-job Slurm workflow, required artifacts, restart instructions and final research report. Preview it with `python3 code/slurm_scripts/closeout.py`.
+
 **MultiPhase-GI** (Multi-Phase Contrast & Gastrointestinal Foundation Factory) is an HPC-scale medical image processing and deep learning factory built around the **CancerVerse** and **BodyMaps/AbdomenAtlas** CT datasets. It unifies **Project 9 (GI Organ Segmentation)** and **Project 10 (Multi-Phase Contrast CT Synthesis & Latent Diffusion)** through a fully-automated, "under-annotation-tolerant" foundation architecture.
 
 Instead of hand-correcting noisy labels across ~22,000 scans, MultiPhase-GI mathematically filters topological outliers and distills clean pseudo-labels into a compact 3D student model, while simultaneously learning multi-phase contrast dynamics and procedural tumor kinetics.

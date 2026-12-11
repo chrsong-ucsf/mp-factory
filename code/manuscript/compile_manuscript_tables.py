@@ -84,8 +84,8 @@ def build_table_1(csv_file=None):
         model_name_label = "MedNeXt-Pool873 (Distilled Student)"
         swin_label = "Swin-UNETR"
     elif "model_comparison_phase2" in os.path.basename(str(csv_file)) or "totalseg_mean_dice" in df.columns:
-        model_name_label = "MedNeXt-B (Phase 2 Held-Out)"
-        swin_label = "Swin-UNETR (Phase 2 Held-Out)"
+        model_name_label = "MedNeXt-B (Phase 2)"
+        swin_label = "Swin-UNETR (Phase 2)"
     else:
         model_name_label = "MedNeXt-B (Phase 3 Ensemble)"
         swin_label = "Swin-UNETR"
@@ -137,14 +137,14 @@ def build_table_1(csv_file=None):
         md_rows.append(f"| **{name}** | {totalseg_val_md} | {swin_val_md} | **{med_val_md}** |")
 
     if has_measured_totalseg:
-        ts_header_tex = "TotalSegmentator v2 (Held-Out)"
-        ts_header_md = "TotalSegmentator v2 (Held-Out)"
+        ts_header_tex = "TotalSegmentator v2 (CSV)"
+        ts_header_md = "TotalSegmentator v2 (CSV)"
         footnote_tex = (
-            "\\multicolumn{4}{l}{\\footnotesize All models evaluated identically on the held-out Fold-0 validation split ($N = "
+            "\\multicolumn{4}{l}{\\footnotesize All models have values in the comparison CSV ($N = "
             + str(len(df))
             + "$).} \\\\\n"
         )
-        footnote_md = f"*Note: All three models were evaluated on the identical strictly held-out Fold-0 cohort (N = {len(df)} scans).*\n"
+        footnote_md = f"*Note: All three models have recorded values in the comparison CSV (N = {len(df)} scans).*\n"
     else:
         ts_header_tex = "TotalSegmentator v2 (Ref)$^*$"
         ts_header_md = "TotalSegmentator v2 (Ref)*"
@@ -269,13 +269,16 @@ def build_table_2(csv_file: Optional[str] = None):
     md_code = f"### Table 2: Johns Hopkins Radiologist Expert Ground-Truth Benchmark (N = {len(df)} Pooled Evaluations)\n\n"
     md_code += "| Architecture | N (Scans) | Patients | Stomach (DSC) | Duodenum (DSC) | Small Bowel (DSC) | Colon (DSC) | Global Mean (DSC) | Mean HD95 (mm) |\n| :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- |\n"
     md_code += "\n".join(rows_md) + "\n\n"
-    md_code += "*\\*Note: The 11 evaluated scans correspond to 5 distinct patients annotated across 6 expert NRRD volumes following multi-phase clinical propagation rules.*\n"
+    if "subject_id" in df.columns:
+        n_subjects = df["subject_id"].nunique()
+        n_patients = df.apply(resolve_jhu_patient_id, axis=1).nunique()
+        md_code += f"*The {n_subjects} evaluated scans correspond to {n_patients} distinct patients. Model coverage can differ.*\n"
 
     return latex_code, md_code
 
 
 def build_table_3():
-    """Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks (N = 1,067 Scans)."""
+    """Table 3: Project 10 Multiphase Generative CT Synthesis Benchmarks."""
     if not os.path.exists(CSV_SYNTH_METRICS):
         print(f"[Warning] No synthesis metrics CSV found at {CSV_SYNTH_METRICS}")
         return None, None
@@ -284,7 +287,7 @@ def build_table_3():
     n_total = len(df)
 
     cohorts = [
-        ("High-Fidelity Synthesis", df["L1_Error"] < 500.0, "L1 < 500 HU cohort; higher structural correlation and windowed contrast fidelity"),
+        ("L1 below 500 HU", df["L1_Error"] < 500.0, "Descriptive error bin only"),
         ("Air Background Offset", (df["L1_Error"] >= 500.0) & (df["L1_Error"] <= 2000.0), "500-2000 HU cohort; background air outside patient body decoded to ~0 HU instead of -1000 HU"),
         ("Diffusion Trajectory Saturation", df["L1_Error"] > 2000.0, "L1 > 2000 HU cohort; reverse diffusion trajectory saturation at intensity clipping limits"),
         ("Consolidated Cohort", pd.Series([True] * len(df)), f"Overall population metrics across all {n_total} evaluated synthesized volumes"),

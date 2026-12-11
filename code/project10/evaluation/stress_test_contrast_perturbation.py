@@ -149,7 +149,6 @@ def plot_robustness_curves(df: pd.DataFrame, out_png: str):
 
     bp = axes[0].boxplot(
         dice_data,
-        tick_labels=conditions,
         patch_artist=True,
         showmeans=True,
         meanline=True,
@@ -162,14 +161,14 @@ def plot_robustness_curves(df: pd.DataFrame, out_png: str):
         patch.set_edgecolor(col)
         patch.set_linewidth(1.5)
 
-    axes[0].axhline(y=0.90, color="green", linestyle=":", linewidth=1.5, label="High Fidelity Threshold (DSC = 0.90)")
-    axes[0].axhline(y=0.75, color="red", linestyle=":", linewidth=1.5, label="Minimum Acceptance Limit (DSC = 0.75)")
+    axes[0].axhline(y=0.90, color="green", linestyle=":", linewidth=1.5, label="Reference Dice = 0.90")
+    axes[0].axhline(y=0.75, color="red", linestyle=":", linewidth=1.5, label="Reference Dice = 0.75")
     axes[0].set_title("Anatomical Mask Retention vs Acquisition Perturbation", fontsize=13, fontweight="bold")
     axes[0].set_ylabel("Dice Similarity Coefficient (Retention vs Baseline)", fontsize=11, fontweight="semibold")
     axes[0].set_xticklabels(conditions, rotation=35, ha="right", fontsize=9)
     axes[0].grid(True, linestyle="--", alpha=0.35)
     axes[0].legend(loc="lower left", fontsize=9)
-    axes[0].set_ylim(0.45, 1.02)
+    axes[0].set_ylim(0, 1.02)
 
     # 2. Per-Organ Degradation Profiles
     organ_names = ["stomach", "duodenum", "small_bowel", "colon"]
@@ -186,11 +185,11 @@ def plot_robustness_curves(df: pd.DataFrame, out_png: str):
     axes[1].set_ylabel("Mean Dice Retention (DSC)", fontsize=11, fontweight="semibold")
     axes[1].grid(True, linestyle="--", alpha=0.35)
     axes[1].legend(loc="lower left", fontsize=10)
-    axes[1].set_ylim(0.45, 1.02)
+    axes[1].set_ylim(0, 1.02)
 
     fig.suptitle(
         f"Project 10: Generative Contrast CT Out-of-Distribution Stress Test (N = {df['pair_id'].nunique()} Cases)\n"
-        "Evaluation of Anatomical Invariance Under Simulated Scanner Noise & Systematic HU Attenuation Shifts",
+        "Segmenter consistency under simulated noise and HU shifts",
         fontsize=14,
         fontweight="bold",
         y=1.02,
@@ -309,6 +308,7 @@ def main():
                         help="Number of representative cases to evaluate")
     parser.add_argument("--min_baseline_organs", type=int, default=0,
                         help="Minimum number of detected baseline GI organs (>=50 voxels) required per evaluated case")
+    parser.add_argument("--segmenter-grid", action="store_true", help="Apply RAS and MedNeXt spacing before perturbation")
     parser.add_argument("--device", type=str, default="auto")
     args = parser.parse_args()
 
@@ -348,6 +348,19 @@ def main():
         log.error(f"No synthetic volumes found in {args.synthetic_dir}")
         sys.exit(1)
 
+    def load_volume(path):
+        image = nib.load(path)
+        arr = image.get_fdata(dtype=np.float32)
+        if arr.ndim != 3 or not np.isfinite(arr).all():
+            raise ValueError(f"Invalid input volume {path}")
+        if args.segmenter_grid:
+            from monai.data import MetaTensor
+            from monai.transforms import Orientation, Spacing
+            data = MetaTensor(torch.from_numpy(arr[None]), affine=image.affine)
+            data = Orientation(axcodes="RAS", labels=None)(data)
+            arr = Spacing(pixdim=(1.5, 1.5, 2.0), padding_mode="border")(data).numpy()[0]
+        return arr
+
     selected_items = []
     if args.min_baseline_organs > 0:
         log.info(
@@ -355,8 +368,7 @@ def main():
             f">= {args.min_baseline_organs} detected baseline GI organs..."
         )
         for cand_path in synth_files:
-            cand_nii = nib.load(cand_path)
-            cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+            cand_arr = load_volume(cand_path)
             pred_base = run_model_inference(cand_arr, model, dev)
             detected = sum(1 for org_id in ORGAN_MAP if int((pred_base == org_id).sum()) >= 50)
             if detected >= args.min_baseline_organs:
@@ -369,14 +381,12 @@ def main():
                 "falling back to first --num_cases volumes so failure is recorded transparently."
             )
             for cand_path in synth_files[:args.num_cases]:
-                cand_nii = nib.load(cand_path)
-                cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+                cand_arr = load_volume(cand_path)
                 selected_items.append((cand_path, cand_arr, run_model_inference(cand_arr, model, dev)))
     else:
         log.info(f"Discovered {len(synth_files)} volumes. Selected {min(len(synth_files), args.num_cases)} cases for perturbation sweep.")
         for cand_path in synth_files[:args.num_cases]:
-            cand_nii = nib.load(cand_path)
-            cand_arr = np.asanyarray(cand_nii.dataobj).astype(np.float32)
+            cand_arr = load_volume(cand_path)
             selected_items.append((cand_path, cand_arr, run_model_inference(cand_arr, model, dev)))
 
     rng = np.random.default_rng(seed=42)
