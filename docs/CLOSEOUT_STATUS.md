@@ -1,0 +1,96 @@
+# Project 9A and 10 closeout status
+
+Last updated: 2026-12-11 (Pacific). This is an execution tracker, not a final research report.
+
+## Completed
+
+- Confirmed that `29fa91ea0efce3e64eaf0a7562d4cb3630d7676d` is the checked-out revision and read the closeout runbook, workflow index, showcase and launcher.
+- Inspected the queue, recent accounting, input inventories and existing residual artifacts. The required four Fold 0 weights, audit CSVs, registration manifest and tumor manifest exist. Existence alone does not establish validity.
+- Submitted a separate one-epoch integration run, `smoke_20261211`, using the closeout DAG. It runs regression tests, complete input QA and lesion audit, and exercises the matched JHU and residual evaluation paths. Its results must not be reported as final model performance.
+- Prior relevant completed jobs include JHU Fold 0 inference/evaluation `3517305`/`3517308` and Project 10 preliminary input audit `3522916`; their outputs have not yet been accepted as closeout evidence. Earlier synthesis sampling had failed shards `3436221_0`, `_1` and `_6`, later rerun as `3451110`; successful scheduler status does not prove scientific comparability.
+
+## Active and pending jobs
+
+The following first-smoke jobs were accepted but preflight failed and dependent jobs left the queue. Consult `squeue` and `sacct` for current state. All closeout logs are `results/closeout/smoke_20261211/logs/<stage>_<jobid>.{out,err}`; IDs and settings are also in its `jobs.json` and `config.json`.
+
+| Stage | Slurm ID | Dependencies |
+|---|---:|---|
+| preflight | 3582746 | none |
+| tests | 3582747 | preflight |
+| QA | 3582748 | preflight |
+| tumors | 3582749 | preflight |
+| JHU matched benchmark | 3582750 | tests |
+| one-epoch residual train | 3582751 | QA, tests |
+| residual evaluation | 3582752 | train |
+| segmentation stress | 3582753 | evaluation |
+| smoke release | 3582754 | JHU, tumors, stress |
+
+The pre-existing job `3580951` was running residual training from the older two-way manifest, with logs `logs/p10_residual_3580951.{out,err}` and outputs in `results/project10/checkpoints/ncct_residual_resume_3526277/`. Its five-hour allocation began at 12:04 Pacific; do not overwrite its files. Backup jobs `3581052` and `3581790` were pending on dependencies. The smoke and prior training have distinct output directories and different split definitions.
+
+## Failures and limitations
+
+- Smoke preflight `3582746` failed: the cluster environment's `pip freeze` cannot import `pip._internal.req.constructors`. The log also reports a missing `httpx._urls` during an optional Hugging Face import. Dependent stages did not run. The launcher now inventories installed package metadata without calling pip; regression and environment compatibility remain to be checked in a fresh smoke run.
+- Previous residual job `3526277` failed with a stale NFS file handle while reading a source CT. Job `3580951` resumes historical training in a separate directory; its historical checkpoint restarted optimizer and scaler, as recorded in its log.
+- The pre-existing `results/project10/manifests/audited_splits.json` explicitly says only three cases received input audit and has no test split. It is not the full QA required for closeout, and the old run cannot establish held-out residual performance.
+- Phase 1 checkpoint training manifests were not found beside the Fold 0 weights. Phase 2 manifests exist, but checkpoint binding and patient overlap still need verification. Do not call JHU independent validation without evidence.
+- The smoke run omits diffusion pending verification of phase, grid, sidecars and checkpoint provenance against its audited cohort. No new results have yet been verified.
+
+## Corrected smoke submission
+
+Run `smoke_20261211b` uses committed revision `59ccafd`, one epoch, and no diffusion comparator. The full DAG was resubmitted after the first attempt stopped. Logs follow `results/closeout/smoke_20261211b/logs/<stage>_<jobid>.{out,err}`; check `jobs.json` and Slurm for current states.
+
+Preflight `3582763` failed because installed distribution metadata includes incomplete entries; dependent jobs left the queue. The inventory implementation is being corrected to retain incomplete entries and their paths rather than discarding them. The import and test gates remain in force.
+
+| Stage | Job ID | Dependencies |
+|---|---:|---|
+| preflight | 3582763 | none |
+| tests | 3582764 | preflight |
+| QA | 3582765 | preflight |
+| tumors | 3582766 | preflight |
+| JHU | 3582767 | tests |
+| train | 3582768 | tests, QA |
+| evaluate | 3582769 | train |
+| stress | 3582770 | evaluate |
+| release | 3582771 | JHU, tumors, stress |
+
+The third smoke run `smoke_20261211c` uses revision `7ad98a7` and retains incomplete distribution metadata and its location. Logs are `results/closeout/smoke_20261211c/logs/<stage>_<jobid>.{out,err}`.
+
+Final accounting: preflight, tests, QA, JHU, train, evaluate and stress completed; tumor audit failed and release was cancelled on its dependency. The optional Hugging Face import warning appears in the preflight log; `environment.json` retains the installed package inventory.
+
+| Stage | Job ID | Dependencies |
+|---|---:|---|
+| preflight | 3582789 | none |
+| tests | 3582790 | preflight |
+| QA | 3582791 | preflight |
+| tumors | 3582792 | preflight |
+| JHU | 3582793 | tests |
+| train | 3582794 | tests, QA |
+| evaluate | 3582795 | train |
+| stress | 3582796 | evaluate |
+| release | 3582797 | JHU, tumors, stress |
+
+### Results and blockers from the third smoke
+
+- Tests `3582790`: 230 passed. QA `3582791`: 128 of 138 pairs retained; 10 excluded for missing crop support or unusable GI conditioning. Splits contain 92/19/17 pairs and 47/10/7 patients in train/validation/test, respectively.
+- JHU `3582793`: completed on only one scan from one patient; ten scans were excluded for missing CTs. The Phase 2 training manifests match their checkpoints and record no overlap for this selected case, but Phase 1 checkpoint training overlap is unknown. This is a limited developmental result.
+- One-epoch smoke training `3582794`, evaluation `3582795` and stress `3582796` completed. Evaluation covers 17 test pairs from seven patients and the NCCT, phase-shift and residual methods; no diffusion comparison was run. The stress output covers 17 crops and eight conditions and measures segmenter consistency. These are smoke outputs, not final model results.
+- Tumor audit `3582792` verified only 2 of 1,990 manifest rows. It reported 1,301 voxel-count/volume failures and 687 missing-host-or-outside-host failures; synthetic controls passed. These are audit failure categories, not established root causes. Inspect saved masks, manifest and host provenance before deciding how to remediate. Release `3582797` was cancelled due to this failed dependency; no closeout release was produced.
+- Historical residual job `3580951` timed out at five hours during validation after completing epoch 19 of 30. `last_residual.pt` and the training log are preserved in `results/project10/checkpoints/ncct_residual_resume_3526277/`. Its old split cannot serve as the new held-out closeout experiment.
+
+## Next executable steps
+
+1. Inspect Slurm accounting and logs for every smoke stage, including failed dependency cancellations. Confirm the environment preflight and test suite actually pass.
+2. Review QA exclusions and patient separation, JHU matched coverage and checkpoint-bound overlap, tumor failures, comparison metrics and robustness coverage. Investigate and fix root causes without weakening gates. Preserve all partial artifacts.
+3. Once all smoke jobs have stopped, commit any necessary reviewed code changes and rerun the affected smoke stages on a consistent revision. Do not change the Git revision while the closeout DAG is active: each worker enforces the submitted commit.
+4. After a successful smoke and review, run full training with a fresh ID and frozen audited inputs; avoid duplicating verified work where provenance permits. Check whether existing diffusion crops satisfy all matching requirements before including them.
+5. Generate and validate the full release, patient-level uncertainty, publication tables and figures; reconcile README and Showcase historical claims, then commit code and documentation only. Keep patient-level data, checkpoints, logs and research artifacts out of Git.
+
+## Follow-up investigation, 2026-12-11
+
+- Checkout began at `105ebf1` with a staged advisor document. During this session the shared branch changed to a line containing advisor commits `1c459b5` and `277b647`, but missing `105ebf1` and the earlier preflight fixes. Those advisor changes were preserved; the tracker and preflight changes were restored from `105ebf1` on the new branch. Check the current Git log before running the closeout.
+- Regression job `3590430` passed 230 tests including the independent-check test, on the then-current branch. Eight CPU shards `3590431_0` through `_7` completed, as did merge `3590469`. The complete row-level report is `results/project10/diagnostics/tumor_audit_20261211/rows.jsonl`; shard files and `summary.json` are alongside it. Per-row hashes record the mask, phase images, selected host where available, and original manifest. Original inputs, audit and logs were not changed.
+- All 1,990 saved lesion masks were binary and nonempty; all phase images had matching geometry and finite values. Overlapping checks found 1,301 voxel-count and physical-volume mismatches, 1,792 cases without a usable host selected, and 189 outside-host cases among 198 with a selected host. NCCT, arterial and venous intensity mismatches occurred in 1,191, 1,204 and 1,196 rows respectively. Only two rows had no recorded failure. See the summary for combinations, performed checks and subtype breakdown; an unperformed containment check is not a pass.
+- Targeted forensic job `3590485` inspects examples of each lesion type and failure class, the two passing types, candidate host labels on the lesion grid, worker-manifest rows and synthesis sources. Expected output: `results/project10/diagnostics/tumor_audit_20261211/forensic_examples.json`; logs: `logs/tumor_forensics_3590485.{out,err}`. Review before regenerating or relabeling data. The current generator writes fixed output names without an overwrite guard, but that does not establish the historical cause.
+- Forensic job `3590485` completed. For one voxel-mismatch example of each subtype, the saved mask count matched the corresponding worker CSV and disagreed with the master CSV (HCC 40,292 vs 10,509; hemangioma 14,451 vs 21,406; metastasis 4,959 vs 27,957; PDAC 7,788 vs 15,023). The two passing examples matched their master counts. In sampled missing-host cases, the current candidate mask had no liver or pancreas labels on the lesion grid. In sampled containment failures, the entire PDAC lesion or much of the liver lesion lay outside the applicable current host label. These observations do not prove whether the historical host mask or geometry changed; original lineage is not bound by saved hashes. A generator preflight now refuses known output and worker-manifest collisions, but it cannot establish or repair historical provenance.
+- JHU search `3590441` completed with no matching CT candidates in `CancerVerse/CancerVerse`, `CancerVerse_dbox` or `JHU_data_radiologist_corrected`; `/mnt/scratch/user/chrsong/CancerVerse_data` is unavailable. See `results/diagnostics/jhu_search_20261211/candidates.txt` and `logs/jhu_search_3590441.{out,err}`. No additional CT identity or alignment can be checked from this search. Retain the single-case developmental benchmark and unknown Phase 1 overlap pending checkpoint-bound records or verified CTs.
+- Resource planning: historical job `3580951` used a five-hour GPU allocation, resumed at epoch 12, completed epoch 19 and timed out during epoch 20 validation. The one-epoch new-split smoke took 37m45s including startup, input verification and validation. A 30-epoch new-split run may take on the order of 19 GPU hours, subject to I/O, hardware and validation frequency; the launcher's 24-hour allocation warrants monitoring and potentially same-run checkpoint resume. The old checkpoint cannot establish the new patient-disjoint experiment. Do not submit full training or a fresh closeout until the tumor blocker and smoke prerequisites are resolved.

@@ -43,6 +43,20 @@ logging.basicConfig(
 log = logging.getLogger("tumor_generator")
 
 
+def reject_existing_outputs(files, out_dir, tumor_types, phases, worker_id):
+    """Fail before processing when a run could overwrite existing research outputs."""
+    worker_manifest = out_dir / f"tumor_manifest_worker_{worker_id}.csv"
+    if worker_manifest.exists():
+        raise FileExistsError(f"Use a fresh output directory: {worker_manifest}")
+    for ct_path in files:
+        stem = ct_path.name.removesuffix('.nii.gz').removesuffix('.nii')
+        for kind in tumor_types:
+            for suffix in ('mask', *phases):
+                target = out_dir / f"{stem}_{kind}_{suffix}.nii.gz"
+                if target.exists():
+                    raise FileExistsError(f"Use a fresh output directory: {target}")
+
+
 def load_nifti_volume(filepath: str | Path) -> Tuple[np.ndarray, np.ndarray]:
     """Load NIfTI volume and return data array (float32) and affine matrix."""
     nii = nib.load(str(filepath))
@@ -289,6 +303,7 @@ def main():
     if args.max_scans:
         my_files = my_files[: args.max_scans]
 
+    reject_existing_outputs(my_files, out_dir, args.tumor_types, args.phases, args.array_id)
     log.info(f"Total discovered volumes: {len(all_files)} | Assigned to worker {args.array_id}: {len(my_files)}")
 
     manifest_records = []

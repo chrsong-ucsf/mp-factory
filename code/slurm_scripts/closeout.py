@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -53,6 +54,18 @@ def save(path, value):
 
 def output(*cmd):
     return subprocess.check_output(cmd, text=True).strip()
+
+
+def environment_inventory():
+    """Record installed distributions without depending on pip's own integrity."""
+    packages = []
+    for dist in importlib.metadata.distributions():
+        name = dist.metadata.get("Name")
+        direct = dist.read_text("direct_url.json")
+        packages.append({"name": name, "version": dist.version,
+                         "metadata_path": str(dist._path), "direct_url_json": direct})
+    return {"python": sys.version, "executable": sys.executable,
+            "distributions": sorted(packages, key=lambda p: (p["name"] or "", p["version"] or "", p["metadata_path"]))}
 
 
 def revision():
@@ -120,7 +133,7 @@ def worker(run, stage):
                         "pandas", "skimage", "pytest", "matplotlib"):
             importlib.import_module(package)
         save(run / "inputs.json", inputs(config))
-        (run / "environment.txt").write_text(sys.version + "\n" + output(sys.executable, "-m", "pip", "freeze") + "\n")
+        save(run / "environment.json", environment_inventory())
     else:
         if inputs(config) != read(run / "inputs.json"):
             raise RuntimeError("Input artifacts changed since preflight")
@@ -148,7 +161,7 @@ def worker(run, stage):
         print(shlex.join(cmd), flush=True)
         subprocess.run(cmd, check=True)
     artifacts = {
-        "preflight": ["inputs.json", "environment.txt", "config.json"],
+        "preflight": ["inputs.json", "environment.json", "config.json"],
         "tests": ["tests.xml"],
         "qa": ["registration_log_audited.csv", "audited_splits.json"],
         "p9": ["p9/summary.json", "p9/cohort.json", "p9/matched.csv"],

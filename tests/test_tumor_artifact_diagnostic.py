@@ -1,7 +1,9 @@
 import nibabel as nib
 import numpy as np
+import pytest
 
 from code.project10.evaluation import diagnose_tumor_artifacts as diag
+from code.project10.kinetics.generate_multiphase_tumors import reject_existing_outputs
 
 
 def test_reports_independent_failures_and_passing_checks(tmp_path, monkeypatch):
@@ -25,4 +27,18 @@ def test_reports_independent_failures_and_passing_checks(tmp_path, monkeypatch):
     assert result['outside_host_voxels'] == 1
     assert result['checks']['arterial_geometry'] and result['checks']['arterial_intensity']
     assert not result['checks']['venous_intensity']
+
+
+def test_generator_refuses_to_replace_prior_mask_or_worker_manifest(tmp_path):
+    inputs = [tmp_path / 'case.nii.gz']
+    reject_existing_outputs(inputs, tmp_path, ['hcc'], ['ncct', 'venous'], 0)
+    existing = tmp_path / 'case_hcc_venous.nii.gz'
+    existing.write_bytes(b'original')
+    with pytest.raises(FileExistsError):
+        reject_existing_outputs(inputs, tmp_path, ['hcc'], ['ncct', 'venous'], 0)
+    assert existing.read_bytes() == b'original'
+    existing.unlink()
+    (tmp_path / 'tumor_manifest_worker_0.csv').write_text('original')
+    with pytest.raises(FileExistsError):
+        reject_existing_outputs(inputs, tmp_path, ['hcc'], ['ncct', 'venous'], 0)
 

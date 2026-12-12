@@ -6,6 +6,27 @@ from code.slurm_scripts import closeout as flow
 from code.manuscript.closeout_report import coverage
 
 
+def test_environment_inventory_uses_installed_metadata(monkeypatch):
+    class Distribution:
+        metadata = {"Name": "Example"}
+        version = "1.2"
+        _path = "/example.dist-info"
+
+        def read_text(self, name):
+            assert name == "direct_url.json"
+            return '{"url": "file:///source"}'
+
+    monkeypatch.setattr(flow.importlib.metadata, "distributions", lambda: [Distribution()])
+    assert flow.environment_inventory()["distributions"] == [
+        {"name": "Example", "version": "1.2", "metadata_path": "/example.dist-info",
+         "direct_url_json": '{"url": "file:///source"}'}]
+
+    Distribution.metadata = {}
+    Distribution.version = None
+    entry = flow.environment_inventory()["distributions"][0]
+    assert entry["name"] is None and entry["version"] is None
+
+
 def test_submission_graph_and_retry(tmp_path, monkeypatch):
     import pytest
     calls = []
