@@ -1,5 +1,11 @@
 # Project 9A and 10 closeout status
 
+## Current closeout assessment
+
+The replacement pilot completed successfully; research closeout is not finished. The input audit covered 52 training-partition candidates: 49 had eligible liver crops and 45 had eligible pancreas crops. The pilot generated one lesion of each of the four types. Its independent verifier reported that all four passed its implemented geometry, containment, intensity and procedural-kinetics checks. Regression job `3590742` passed 234 tests. These results are integration evidence, not clinical validation.
+
+Before any full-cohort generation, record and verify the actual geometry backend and its source hash, and establish producer-bound provenance for the host-label schema. The current host-label schema is an assumption, not verified producer-bound provenance. Fail closed if either lineage cannot be established. Repeat the pilot with verified lineage and independently review its evidence before scale-up. The full cohort, fresh smoke closeout, full residual experiment and final release have not been run.
+
 ## Replacement cohort work in progress
 
 - Started from clean revision `7336295`; no closeout jobs active. The shared scratch filesystem reported 1.3 PiB available and approximately 17.3 billion free inodes (filesystem-wide figures, not a personal quota guarantee). Original tumor outputs remain untouched.
