@@ -111,8 +111,18 @@ already accepted jobs in Slurm and their IDs in jobs.json.
 
 ## Reading results
 
-Require a successful release job and `release.done.json` before using the
-report. `release.json` hashes run artifacts except logs, incomplete attempts,
+After the release job succeeds, submit the independent hash and provenance
+recheck from the same committed revision (replace the run ID as needed):
+
+```bash
+sbatch --job-name=mp_verify_release --output=logs/closeout_verify_%j.out --error=logs/closeout_verify_%j.err code/slurm_scripts/run_closeout.sbatch results/closeout/final01 verify-release
+```
+
+Require a completed Slurm job with exit code zero before using the report. The
+check verifies the release completion stamp, every manifest entry, upstream stage
+records and frozen input evidence; it reads and rehashes source artifacts and
+can be I/O-intensive. A mismatch requires investigation, not a replacement
+manifest. `release.done.json` binds the report and the release manifest. `release.json` hashes run artifacts except logs, incomplete attempts,
 the manifest itself and the subsequent release stamp. Review exclusions and
 training overlap before interpretation. Historical production checks remain
 available separately in `run_verify_production_results.sbatch` and apply to

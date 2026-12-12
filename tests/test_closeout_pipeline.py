@@ -247,3 +247,27 @@ def test_tumor_sources_must_match_fresh_training_split(tmp_path):
         flow.verify_tumor_train_split(tmp_path, cfg)
     assert "qa" in flow.JOBS["tumors"][0]
     assert "tumors" in flow.JOBS["train"][0]
+
+
+def test_release_verifier_rejects_manifest_drift(tmp_path, monkeypatch):
+    import pytest
+
+    config = {"commit": "rev"}
+    flow.save(tmp_path / "config.json", config)
+    flow.save(tmp_path / "inputs.json", {"source": "hash"})
+    (tmp_path / "FINAL_REPORT.md").write_text("report")
+    for name in flow.JOBS:
+        if name != "release":
+            flow.save(tmp_path / f"{name}.done.json", {"commit": "rev", "sha256": {"inputs.json": flow.sha(tmp_path / "inputs.json")}})
+    files = ["config.json", "inputs.json", "FINAL_REPORT.md"] + [
+        f"{name}.done.json" for name in flow.JOBS if name != "release"]
+    flow.save(tmp_path / "release.json", {"commit": "rev", "scope": "research_closeout",
+                                           "sha256": {p: flow.sha(tmp_path / p) for p in files}})
+    flow.save(tmp_path / "release.done.json", {"commit": "rev", "sha256": {
+        "release.json": flow.sha(tmp_path / "release.json"),
+        "FINAL_REPORT.md": flow.sha(tmp_path / "FINAL_REPORT.md")}})
+    monkeypatch.setattr(flow, "inputs", lambda _: {"source": "hash"})
+    flow.verify_release(tmp_path, config)
+    (tmp_path / "tests.done.json").write_text("{}")
+    with pytest.raises(ValueError, match="Changed release artifact"):
+        flow.verify_release(tmp_path, config)

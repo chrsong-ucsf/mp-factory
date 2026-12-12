@@ -188,10 +188,39 @@ def verify_tumor_train_split(run, config):
             raise ValueError(f"Tumor source is not in this run's audited train split: {pair}")
 
 
+def verify_release(run, config):
+    """Revalidate the completed release and its frozen upstream evidence."""
+    check(run, "release")
+    if not {"release.json", "FINAL_REPORT.md"} <= read(run / "release.done.json")["sha256"].keys():
+        raise ValueError("Incomplete release completion record")
+    release = read(run / "release.json")
+    if release.get("commit") != config["commit"] or release.get("scope") != "research_closeout":
+        raise ValueError("Invalid release identity")
+    hashes = release.get("sha256")
+    required = {"config.json", "inputs.json", "FINAL_REPORT.md"} | {
+        f"{name}.done.json" for name in JOBS if name != "release"
+    }
+    if not isinstance(hashes, dict) or not required <= hashes.keys():
+        raise ValueError("Incomplete release manifest")
+    for name, expected in hashes.items():
+        path = Path(name)
+        if path.is_absolute() or ".." in path.parts or not path.parts:
+            raise ValueError(f"Invalid release artifact path: {name}")
+        if sha(run / path) != expected:
+            raise ValueError(f"Changed release artifact: {name}")
+    for name in JOBS:
+        check(run, name)
+    if inputs(config) != read(run / "inputs.json"):
+        raise ValueError("Frozen input artifacts changed")
+    print(f"Verified research release: {run}", flush=True)
+
+
 def worker(run, stage):
     config = read(run / "config.json")
     if not os.getenv("SLURM_JOB_ID") or revision() != config["commit"]:
         raise RuntimeError("Requires a Slurm allocation on the submitted commit")
+    if stage == "verify-release":
+        return verify_release(run, config)
     deps, gpu, _, _ = JOBS[stage]
     for dep in set(deps + (["preflight"] if stage != "preflight" else [])):
         check(run, dep)
