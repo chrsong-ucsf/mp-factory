@@ -9,8 +9,8 @@ The submission host needs Git, squeue and sbatch. Use a fresh run ID.
 cd /mnt/scratch/user/chrsong/mp-factory
 git status --short
 squeue --me
-python3 code/slurm_scripts/closeout.py --run-id final01
-python3 code/slurm_scripts/closeout.py --run-id final01 --submit
+python3 code/slurm_scripts/closeout.py --run-id final01 --tumor-cohort "$COHORT" --tumor-evidence "$EVIDENCE"
+python3 code/slurm_scripts/closeout.py --run-id final01 --tumor-cohort "$COHORT" --tumor-evidence "$EVIDENCE" --submit
 ```
 
 The first invocation prints the graph without writing files or submitting work.
@@ -40,11 +40,12 @@ steps described in [the workflow index](WORKFLOW_INDEX.md).
   its matching `*_support.nii.gz` and a raw v2 mask under
   `results/totalseg_gi_masks/`. The audit requires full support on the 128³ crop.
   It never rewrites the registration log.
-* `results/project10/synthetic_tumors/` must contain
-  `tumor_manifest_master.csv`, masks and NCCT, arterial and venous volumes.
-  Host masks are searched in the v2 TotalSegmentator directories
-  `totalseg_gi_masks`, `totalseg_gi_masks_bdmap` and `totalseg_masks` under results.
-  A historical CSV alone cannot pass the lesion audit.
+* Set `COHORT` to a provenance-bound replacement tumor cohort and `EVIDENCE`
+  to its successful independent verification JSON. The legacy
+  `results/project10/synthetic_tumors/` is not accepted by this workflow.
+  The launcher binds cohort files, source audit, pilot and verification hashes;
+  each worker checks for drift. Residual training waits for fresh tumor
+  verification. See `CLOSEOUT_STATUS.md` for current availability.
 
 ## Execution
 
@@ -55,7 +56,7 @@ steps described in [the workflow index](WORKFLOW_INDEX.md).
 | qa | preflight | Pair audit, exclusions, source hashes, patient partitions |
 | tumors | preflight | Every saved lesion checked for host containment, geometry and HU, plus synthetic controls |
 | p9 | tests | Four fresh predictions and two consensuses per eligible scan, matched with TotalSegmentator |
-| train | qa, tests | Residual training log, last and best checkpoints |
+| train | qa, tests, tumors | Residual training log, last and best checkpoints |
 | evaluate | train | Matched test predictions, per-pair CSV and patient estimates |
 | stress | evaluate | Eight conditions on the first 50 or fewer sorted residual crops |
 | release | p9, tumors, stress | Hash checks, matched coverage, FINAL_REPORT.md and release.json |
@@ -72,7 +73,7 @@ For a fourth, exploratory comparator add the following option to both preview
 and submission using a new ID.
 
 ```bash
-python3 code/slurm_scripts/closeout.py --run-id comparison01 --diffusion-dir results/project10/synthetic_volumes_v2 --submit
+python3 code/slurm_scripts/closeout.py --run-id comparison01 --tumor-cohort "$COHORT" --tumor-evidence "$EVIDENCE" --diffusion-dir results/project10/synthetic_volumes_v2 --submit
 ```
 
 Diffusion requires matching phase IDs, physical crop grids, sidecars, source
@@ -96,8 +97,8 @@ when the split is unusable. Tumor failures appear in tumors/summary.json.
 After all jobs have stopped, retry interrupted work using the same settings.
 
 ```bash
-python3 code/slurm_scripts/closeout.py --run-id final01 --resume
-python3 code/slurm_scripts/closeout.py --run-id final01 --resume --submit
+python3 code/slurm_scripts/closeout.py --run-id final01 --tumor-cohort "$COHORT" --tumor-evidence "$EVIDENCE" --resume
+python3 code/slurm_scripts/closeout.py --run-id final01 --tumor-cohort "$COHORT" --tumor-evidence "$EVIDENCE" --resume --submit
 ```
 
 Completed stages are reused. Workers check upstream completion records and hashes.

@@ -1,5 +1,11 @@
 # Project 9A and 10 closeout status
 
+## Replacement cohort work in progress
+
+- Started from clean revision `7336295`; no closeout jobs active. The shared scratch filesystem reported 1.3 PiB available and approximately 17.3 billion free inodes (filesystem-wide figures, not a personal quota guarantee). Original tumor outputs remain untouched.
+- Candidate audit job `3590686` uses `code/project10/kinetics/audit_replacement_inputs.py` at revision `931bc46` and writes `results/project10/tumor_replacement/input_audit_v1/{config.json,candidates.jsonl}`. Logs: `logs/tumor_input_3590686.{out,err}`. It selects one NCCT per subject from the prior audited residual-training partition, checks frozen input hashes, crop geometry, and resampled liver/pancreas label counts. It records the TotalSegmentator v2 label assumption explicitly because historical producer provenance is not checkpoint-bound. Do not consume incomplete output as a verified source inventory.
+- JHU remains a one-patient developmental comparison, with unknown Phase 1 checkpoint-bound overlap. Historical tumor outputs are not eligible for release.
+
 Last updated: 2026-12-11 (Pacific). This is an execution tracker, not a final research report.
 
 ## Completed

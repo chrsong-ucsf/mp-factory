@@ -17,7 +17,6 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[2]
 P10 = Path("results/project10")
 REG = P10 / "manifests/registration_log.csv"
-TUMORS = P10 / "synthetic_tumors"
 SEG = Path("results/mednext_phase2/fold_0/best_mednext_phase2.pt")
 BATCH = "code/slurm_scripts/run_closeout.sbatch"
 # Dependencies, GPU, hours, host memory (GiB). Insertion order is topological.
@@ -27,7 +26,7 @@ JOBS = {
     "qa": (["preflight"], False, 6, 96),
     "tumors": (["preflight"], False, 12, 64),
     "p9": (["tests"], True, 12, 96),
-    "train": (["qa", "tests"], True, 24, 64),
+    "train": (["qa", "tests", "tumors"], True, 24, 64),
     "evaluate": (["train"], True, 8, 64),
     "stress": (["evaluate"], True, 4, 64),
     "release": (["p9", "tumors", "stress"], False, 2, 32),
@@ -86,8 +85,8 @@ def commands(run, config):
         "qa": ["code/project10/training/build_audited_manifest.py", "--manifest", REG,
                "--out-manifest", manifest, "--out-splits", splits],
         "p9": ["code/evaluation/p9_closeout.py", "--out-dir", run / "p9"],
-        "tumors": ["code/project10/evaluation/audit_closeout_tumors.py",
-                   "--tumors-dir", TUMORS, "--out-dir", run / "tumors"],
+        "tumors": ["code/project10/evaluation/verify_replacement_tumors.py",
+                   "--cohort", config["tumor_cohort"], "--out", run / "tumors/summary.json"],
         "train": ["code/project10/training/train_ncct_residual.py", *shared,
                   "--out-dir", train, "--epochs", str(config["epochs"])],
         "evaluate": ["code/project10/evaluation/evaluate_ncct_residual.py", *shared,
@@ -103,10 +102,48 @@ def commands(run, config):
 
 def inputs(config):
     from code.evaluation.p9_closeout import CHECKPOINTS
-    files = [REG, *(Path("results") / p for p in CHECKPOINTS.values()), TUMORS / "tumor_manifest_master.csv",
+    cohort = Path(config["tumor_cohort"])
+    evidence_path = Path(config["tumor_evidence"])
+    evidence = read(evidence_path)
+    if (not evidence.get("passed") or evidence.get("mode") != "cohort" or
+            Path(evidence.get("cohort", "")).resolve() != cohort.resolve() or
+            evidence.get("cohort_config_sha256") != sha(cohort / "config.json") or
+            evidence.get("attempts_sha256") != sha(cohort / "attempts.json")):
+        raise ValueError("Replacement tumor cohort lacks matching successful verification")
+    attempts = read(cohort / "attempts.json")
+    cohort_config = read(cohort / "config.json")
+    audit_dir = Path(cohort_config["input_audit"])
+    pilot_evidence = Path(cohort_config["pilot_evidence"])
+    if (cohort_config.get("mode") != "cohort" or
+            sha(audit_dir / "candidates.jsonl") != cohort_config["input_audit_sha256"] or
+            sha(audit_dir / "config.json") != cohort_config["input_config_sha256"] or
+            sha(pilot_evidence) != cohort_config["pilot_evidence_sha256"]):
+        raise ValueError("Changed tumor source audit or pilot evidence")
+    generated = [r for r in attempts if r["status"] == "generated"]
+    if (not generated or any(r["status"] == "failed" for r in attempts) or
+            evidence.get("verified") != len(generated) or evidence.get("failures")):
+        raise ValueError("Incomplete replacement tumor evidence")
+    files = [REG, *(Path("results") / p for p in CHECKPOINTS.values()),
+             cohort / "config.json", cohort / "attempts.json", evidence_path, pilot_evidence,
+             audit_dir / "config.json", audit_dir / "candidates.jsonl",
              Path("results/ensemble_audit_summary.csv"),
              Path("results/ensemble_phase2_audit_summary.csv"),
              Path("results/model_comparison_phase2.csv")]
+    checked_sources = {}
+    for row in generated:
+        folder = cohort / row["folder"]
+        if folder.parent != cohort or folder.name != f"{row['pair_id']}__{row['type']}":
+            raise ValueError("Invalid lesion path")
+        for name, expected in row["hashes"].items():
+            path = folder / name
+            if Path(name).name != name or sha(path) != expected:
+                raise ValueError(f"Changed lesion artifact {path}")
+        for key, digest_key in (("source", "source_sha256"), ("host_mask", "host_sha256")):
+            path = row["candidate"][key]
+            if path not in checked_sources:
+                checked_sources[path] = sha(path)
+            if checked_sources[path] != row["candidate"][digest_key]:
+                raise ValueError(f"Changed tumor {key}")
     if config["diffusion"] and not Path(config["diffusion"]).is_dir():
         raise FileNotFoundError(config["diffusion"])
     return {str(p): sha(p) for p in files}
@@ -237,19 +274,25 @@ def main():
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--diffusion-dir", help="Optional frozen diffusion crops with matching provenance")
+    parser.add_argument("--tumor-cohort", help="Verified replacement tumor cohort directory")
+    parser.add_argument("--tumor-evidence", help="Independent successful cohort verification JSON")
     parser.add_argument("--resume", action="store_true", help="Retry incomplete stages for --run-id")
     parser.add_argument("--submit", action="store_true")
     parser.add_argument("--worker", nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
         return worker(Path(args.worker[0]), args.worker[1])
+    if not args.tumor_cohort or not args.tumor_evidence:
+        parser.error("--tumor-cohort and --tumor-evidence are required")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", args.run_id) or args.epochs < 1:
         parser.error("Invalid run ID or epoch count")
     run = ROOT / "results/closeout" / args.run_id
     if args.resume and not (run / "config.json").is_file():
         parser.error("Resume requires a previous --run-id")
     print("Run directory", run)
-    submit(run, {"epochs": args.epochs, "diffusion": args.diffusion_dir},
+    submit(run, {"epochs": args.epochs, "diffusion": args.diffusion_dir,
+                 "tumor_cohort": str(Path(args.tumor_cohort).resolve()),
+                 "tumor_evidence": str(Path(args.tumor_evidence).resolve())},
            args.submit, args.resume)
 
 

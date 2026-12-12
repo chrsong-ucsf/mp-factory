@@ -41,7 +41,7 @@ def test_submission_graph_and_retry(tmp_path, monkeypatch):
     monkeypatch.setattr(flow, "revision", lambda: "rev")
     monkeypatch.setattr(flow, "output", fake)
     run = tmp_path / "closeout"
-    cfg = {"epochs": 1, "diffusion": None}
+    cfg = {"epochs": 1, "diffusion": None, "tumor_cohort": "/cohort", "tumor_evidence": "/evidence"}
     flow.submit(run, cfg, False)
     assert not calls and not run.exists()
     flow.submit(run, cfg, True)
@@ -60,6 +60,54 @@ def test_submission_graph_and_retry(tmp_path, monkeypatch):
     flow.submit(run, cfg, True, resume=True)
     assert calls[0][-1] == "tests"
     assert not any(a.startswith("--dependency") for a in calls[0])
+    assert "tumors" in flow.JOBS["train"][0]
+
+
+def test_replacement_cohort_evidence_rejects_drift(tmp_path, monkeypatch):
+    import json
+    import pytest
+    import code.evaluation.p9_closeout as p9
+    monkeypatch.setattr(p9, "CHECKPOINTS", {})
+    monkeypatch.setattr(flow, "REG", tmp_path / "reg")
+    (tmp_path / "reg").write_text("reg")
+    cohort, audit = tmp_path / "cohort", tmp_path / "audit"
+    cohort.mkdir()
+    audit.mkdir()
+    (audit / "config.json").write_text('{}')
+    (audit / "candidates.jsonl").write_text('{}')
+    pilot = tmp_path / "pilot.json"
+    pilot.write_text('{}')
+    source, host = tmp_path / 'source', tmp_path / 'host'
+    source.write_bytes(b'source')
+    host.write_bytes(b'host')
+    tumor = cohort / 'a__hcc'
+    tumor.mkdir()
+    (tumor / 'mask.nii.gz').write_bytes(b'mask')
+    config = {'mode': 'cohort', 'input_audit': str(audit),
+              'input_audit_sha256': flow.sha(audit / 'candidates.jsonl'),
+              'input_config_sha256': flow.sha(audit / 'config.json'),
+              'pilot_evidence': str(pilot), 'pilot_evidence_sha256': flow.sha(pilot)}
+    flow.save(cohort / 'config.json', config)
+    attempt = {'status': 'generated', 'folder': 'a__hcc', 'pair_id': 'a', 'type': 'hcc',
+               'hashes': {'mask.nii.gz': flow.sha(tumor / 'mask.nii.gz')},
+               'candidate': {'source': str(source), 'source_sha256': flow.sha(source),
+                             'host_mask': str(host), 'host_sha256': flow.sha(host)}}
+    flow.save(cohort / 'attempts.json', [attempt])
+    evidence = tmp_path / 'evidence.json'
+    flow.save(evidence, {'passed': True, 'mode': 'cohort', 'cohort': str(cohort),
+                         'cohort_config_sha256': flow.sha(cohort / 'config.json'),
+                         'attempts_sha256': flow.sha(cohort / 'attempts.json'),
+                         'verified': 1, 'failures': []})
+    cfg = {'tumor_cohort': str(cohort), 'tumor_evidence': str(evidence), 'diffusion': None}
+    flow.inputs(cfg)
+    (tumor / 'mask.nii.gz').write_bytes(b'changed')
+    with pytest.raises(ValueError, match='Changed lesion artifact'):
+        flow.inputs(cfg)
+    data = json.loads(evidence.read_text())
+    data['passed'] = False
+    flow.save(evidence, data)
+    with pytest.raises(ValueError, match='lacks matching'):
+        flow.inputs(cfg)
 
 
 def test_drift_and_coverage(tmp_path):
