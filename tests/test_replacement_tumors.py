@@ -65,11 +65,16 @@ def test_host_producer_rejects_changed_weights_and_mask(tmp_path):
         path = tmp_path / name
         path.write_bytes(name.encode())
         files[name] = str(path)
+    overlay = tmp_path / 'overlay'
+    overlay.mkdir()
+    overlay_file = overlay / 'dependency.py'
+    overlay_file.write_bytes(b'dependency')
     record = {'format': 'totalsegmentator-native-binary-v1', 'task': 'total', 'fast': True,
               'producer_script_sha256': digest(produce_host_masks.__file__),
               'source': files['source'], 'source_sha256': digest(files['source']),
               'weights': {files['checkpoint_final.pth']: digest(files['checkpoint_final.pth'])},
-              'software_files': {files['software.py']: digest(files['software.py'])}, 'overlay_files': {files['software.py']: digest(files['software.py'])},
+              'software_files': {files['software.py']: digest(files['software.py'])},
+              'overlay': str(overlay), 'overlay_files': {str(overlay_file): digest(overlay_file)},
               'masks': {organ: {'path': files[organ + '.nii.gz'], 'sha256': digest(files[organ + '.nii.gz'])}
                         for organ in ('liver', 'pancreas')},
               'command': ['TotalSegmentator', '-i', files['source'], '-o', str(tmp_path),

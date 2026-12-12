@@ -19,6 +19,11 @@ def inventory(root, pattern):
     return {str(p.resolve()): sha(p) for p in sorted(root.rglob(pattern)) if p.is_file()}
 
 
+def overlay_inventory(root):
+    return {str(p.resolve()): sha(p) for p in sorted(root.rglob('*'))
+            if p.is_file() and '__pycache__' not in p.parts and not p.name.endswith('.pyc')}
+
+
 def validate_producer(record):
     if record.get('format') != 'totalsegmentator-native-binary-v1' or record.get('task') != 'total' or record.get('fast') is not True:
         raise ValueError('Unverified host producer contract')
@@ -29,6 +34,8 @@ def validate_producer(record):
         raise ValueError('Unexpected host producer command')
     if not record.get('weights') or not record.get('software_files') or not record.get('overlay_files'):
         raise ValueError('Missing host producer implementation or weights')
+    if overlay_inventory(Path(record['overlay'])) != record['overlay_files']:
+        raise ValueError('Host producer overlay changed')
     if not any(p.endswith('checkpoint_final.pth') for p in record['weights']):
         raise ValueError('Missing model checkpoint')
     for path, digest in {**record['weights'], **record['software_files'], **record['overlay_files']}.items():
@@ -60,11 +67,11 @@ def main():
     import nnunetv2
     modules = (Path(totalsegmentator.__file__).parent, Path(nnunetv2.__path__[0]))
     overlay = args.overlay.resolve()
-    import urllib3, httpx
-    for module in (urllib3, httpx):
+    import urllib3, httpx, skimage
+    for module in (urllib3, httpx, skimage, totalsegmentator):
         if not Path(module.__file__).resolve().is_relative_to(overlay):
             raise ValueError('Required overlay package not loaded from pinned overlay')
-    overlay_files = {**inventory(overlay, '*.py'), **inventory(overlay, 'METADATA'), **inventory(overlay, 'RECORD')}
+    overlay_files = overlay_inventory(overlay)
     if not overlay_files:
         raise ValueError('Empty dependency overlay')
     software = {}
@@ -91,7 +98,8 @@ def main():
         producer = {'format': 'totalsegmentator-native-binary-v1', 'task': 'total', 'fast': True,
                     'producer_script_sha256': sha(__file__),
                     'source': record['source'], 'source_sha256': record['source_sha256'], 'command': command,
-                    'versions': {name: importlib.metadata.version(name) for name in ('TotalSegmentator', 'nnunetv2', 'urllib3', 'httpx')},
+                    'versions': {name: importlib.metadata.version(name) for name in ('TotalSegmentator', 'nnunetv2', 'urllib3', 'httpx', 'scikit-image')},
+                    'overlay': str(overlay),
                     'overlay_files': overlay_files,
                     'software_files': software, 'weights': weights, 'masks': masks}
         validate_producer(producer)
