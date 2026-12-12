@@ -45,7 +45,9 @@ steps described in [the workflow index](WORKFLOW_INDEX.md).
   `results/project10/synthetic_tumors/` is not accepted by this workflow.
   The launcher binds cohort files, source audit, pilot and verification hashes;
   each worker checks for drift. Residual training waits for fresh tumor
-  verification. See `CLOSEOUT_STATUS.md` for current availability.
+  verification. Tumor source pairs and patients must also match the fresh audited
+  training split; an excluded or held-out source stops the run. See
+  `CLOSEOUT_STATUS.md` for current availability.
 
 ## Execution
 
@@ -54,7 +56,7 @@ steps described in [the workflow index](WORKFLOW_INDEX.md).
 | preflight | — | Revision, environment and input hashes |
 | tests | preflight | CPU pytest over tests and code, JUnit XML |
 | qa | preflight | Pair audit, exclusions, source hashes, patient partitions |
-| tumors | preflight | Every saved lesion checked for host containment, geometry and HU, plus synthetic controls |
+| tumors | preflight, qa | Every saved lesion checked for host containment, geometry and HU, plus synthetic controls; source pairs and patients must belong to this run’s audited training split |
 | p9 | tests | Four fresh predictions and two consensuses per eligible scan, matched with TotalSegmentator |
 | train | qa, tests, tumors | Residual training log, last and best checkpoints |
 | evaluate | train | Matched test predictions, per-pair CSV and patient estimates |

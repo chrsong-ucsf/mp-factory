@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import importlib
 import importlib.metadata
@@ -24,7 +25,7 @@ JOBS = {
     "preflight": ([], False, 1, 16),
     "tests": (["preflight"], False, 3, 64),
     "qa": (["preflight"], False, 6, 96),
-    "tumors": (["preflight"], False, 12, 64),
+    "tumors": (["preflight", "qa"], False, 12, 64),
     "p9": (["tests"], True, 12, 96),
     "train": (["qa", "tests", "tumors"], True, 24, 64),
     "evaluate": (["train"], True, 8, 64),
@@ -108,13 +109,20 @@ def inputs(config):
     if (not evidence.get("passed") or evidence.get("mode") != "cohort" or
             Path(evidence.get("cohort", "")).resolve() != cohort.resolve() or
             evidence.get("cohort_config_sha256") != sha(cohort / "config.json") or
-            evidence.get("attempts_sha256") != sha(cohort / "attempts.json")):
+            evidence.get("attempts_sha256") != sha(cohort / "attempts.json") or
+            evidence.get("verification_script_sha256") != sha(Path("code/project10/evaluation/verify_replacement_tumors.py")) or
+            evidence.get("geometry_backend") != "ellipsoid" or
+            evidence.get("lineage_version") != "totalsegmentator-native-binary-v1" or
+            not evidence.get("synthetic_controls", {}).get("all_passed")):
         raise ValueError("Replacement tumor cohort lacks matching successful verification")
     attempts = read(cohort / "attempts.json")
     cohort_config = read(cohort / "config.json")
     audit_dir = Path(cohort_config["input_audit"])
     pilot_evidence = Path(cohort_config["pilot_evidence"])
     if (cohort_config.get("mode") != "cohort" or
+            cohort_config.get("geometry_backend") != "ellipsoid" or
+            cohort_config.get("generator_sha256") != sha(Path("code/project10/kinetics/replacement_tumors.py")) or
+            cohort_config.get("kinetics_sha256") != sha(Path("code/project10/kinetics/multiphase_tumor_kinetics.py")) or
             sha(audit_dir / "candidates.jsonl") != cohort_config["input_audit_sha256"] or
             sha(audit_dir / "config.json") != cohort_config["input_config_sha256"] or
             sha(pilot_evidence) != cohort_config["pilot_evidence_sha256"]):
@@ -138,15 +146,46 @@ def inputs(config):
             path = folder / name
             if Path(name).name != name or sha(path) != expected:
                 raise ValueError(f"Changed lesion artifact {path}")
-        for key, digest_key in (("source", "source_sha256"), ("host_mask", "host_sha256")):
+        for key, digest_key in (("source", "source_sha256"), ("host_producer", "host_producer_sha256")):
             path = row["candidate"][key]
             if path not in checked_sources:
                 checked_sources[path] = sha(path)
             if checked_sources[path] != row["candidate"][digest_key]:
                 raise ValueError(f"Changed tumor {key}")
+        producer = read(Path(row["candidate"]["host_producer"]))
+        for organ in ("liver", "pancreas"):
+            mask = producer["masks"][organ]
+            if mask["path"] not in checked_sources:
+                checked_sources[mask["path"]] = sha(mask["path"])
+            if checked_sources[mask["path"]] != mask["sha256"]:
+                raise ValueError(f"Changed tumor {organ} host mask")
     if config["diffusion"] and not Path(config["diffusion"]).is_dir():
         raise FileNotFoundError(config["diffusion"])
     return {str(p): sha(p) for p in files}
+
+
+def verify_tumor_train_split(run, config):
+    """Bind generated lesion patients and pairs to this run's audited training split."""
+    splits = read(run / "audited_splits.json")["splits"]
+    train = splits["train"]
+    patients, pairs = set(train["patient_ids"]), set(train["pair_ids"])
+    held_out = set(splits["validation"]["patient_ids"]) | set(splits["test"]["patient_ids"])
+    if not patients or not pairs or patients & held_out:
+        raise ValueError("Invalid or overlapping audited patient splits")
+    with (run / "registration_log_audited.csv").open(newline="") as stream:
+        records = list(csv.DictReader(stream))
+    mapping = {row["pair_id"]: row["patient_id"] for row in records}
+    if len(mapping) != len(records):
+        raise ValueError("Duplicate audited pair identities")
+    attempts = read(Path(config["tumor_cohort"]) / "attempts.json")
+    generated = [row for row in attempts if row["status"] == "generated"]
+    if not generated:
+        raise ValueError("No generated tumor cases")
+    for row in generated:
+        pair = row["pair_id"]
+        patient = row["candidate"]["patient_id"]
+        if pair not in pairs or patient not in patients or mapping.get(pair) != patient:
+            raise ValueError(f"Tumor source is not in this run's audited train split: {pair}")
 
 
 def worker(run, stage):
@@ -174,6 +213,8 @@ def worker(run, stage):
     else:
         if inputs(config) != read(run / "inputs.json"):
             raise RuntimeError("Input artifacts changed since preflight")
+        if stage in ("tumors", "train", "release"):
+            verify_tumor_train_split(run, config)
         if stage == "release":
             check(run, "qa")
             from project10.training.build_audited_manifest import verify_audited_inputs

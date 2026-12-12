@@ -80,10 +80,15 @@ def test_replacement_cohort_evidence_rejects_drift(tmp_path, monkeypatch):
     source, host = tmp_path / 'source', tmp_path / 'host'
     source.write_bytes(b'source')
     host.write_bytes(b'host')
+    producer = tmp_path / 'producer.json'
+    flow.save(producer, {'masks': {organ: {'path': str(host), 'sha256': flow.sha(host)}
+                                   for organ in ('liver', 'pancreas')}})
     tumor = cohort / 'a__hcc'
     tumor.mkdir()
     (tumor / 'mask.nii.gz').write_bytes(b'mask')
-    config = {'mode': 'cohort', 'input_audit': str(audit),
+    config = {'mode': 'cohort', 'geometry_backend': 'ellipsoid', 'input_audit': str(audit),
+              'generator_sha256': flow.sha(Path('code/project10/kinetics/replacement_tumors.py')),
+              'kinetics_sha256': flow.sha(Path('code/project10/kinetics/multiphase_tumor_kinetics.py')),
               'input_audit_sha256': flow.sha(audit / 'candidates.jsonl'),
               'input_config_sha256': flow.sha(audit / 'config.json'),
               'pilot_evidence': str(pilot), 'pilot_evidence_sha256': flow.sha(pilot)}
@@ -91,15 +96,25 @@ def test_replacement_cohort_evidence_rejects_drift(tmp_path, monkeypatch):
     attempt = {'status': 'generated', 'folder': 'a__hcc', 'pair_id': 'a', 'type': 'hcc',
                'hashes': {'mask.nii.gz': flow.sha(tumor / 'mask.nii.gz')},
                'candidate': {'source': str(source), 'source_sha256': flow.sha(source),
-                             'host_mask': str(host), 'host_sha256': flow.sha(host)}}
+                             'host_producer': str(producer), 'host_producer_sha256': flow.sha(producer)}}
     flow.save(cohort / 'attempts.json', [attempt])
     evidence = tmp_path / 'evidence.json'
     flow.save(evidence, {'passed': True, 'mode': 'cohort', 'cohort': str(cohort),
                          'cohort_config_sha256': flow.sha(cohort / 'config.json'),
                          'attempts_sha256': flow.sha(cohort / 'attempts.json'),
-                         'verified': 1, 'failures': []})
+                         'verified': 1, 'failures': [], 'geometry_backend': 'ellipsoid',
+                         'lineage_version': 'totalsegmentator-native-binary-v1',
+                         'verification_script_sha256': flow.sha(Path('code/project10/evaluation/verify_replacement_tumors.py')),
+                         'synthetic_controls': {'all_passed': True}})
     cfg = {'tumor_cohort': str(cohort), 'tumor_evidence': str(evidence), 'diffusion': None}
     flow.inputs(cfg)
+    data = json.loads(evidence.read_text())
+    data['synthetic_controls']['all_passed'] = False
+    flow.save(evidence, data)
+    with pytest.raises(ValueError, match='lacks matching'):
+        flow.inputs(cfg)
+    data['synthetic_controls']['all_passed'] = True
+    flow.save(evidence, data)
     (tumor / 'mask.nii.gz').write_bytes(b'changed')
     with pytest.raises(ValueError, match='Changed lesion artifact'):
         flow.inputs(cfg)
@@ -205,3 +220,30 @@ def test_release_smoke_and_replaced_prediction(tmp_path):
         assert "Prediction drift" in str(exc)
     else:
         raise AssertionError("Release accepted a replaced prediction")
+
+
+def test_tumor_sources_must_match_fresh_training_split(tmp_path):
+    import pytest
+
+    cohort = tmp_path / "cohort"
+    cohort.mkdir()
+    cfg = {"tumor_cohort": str(cohort)}
+    flow.save(cohort / "attempts.json", [{"status": "generated", "pair_id": "a",
+                                           "candidate": {"patient_id": "p"}}])
+    splits = {"train": {"pair_ids": ["a"], "patient_ids": ["p"]},
+              "validation": {"pair_ids": ["b"], "patient_ids": ["q"]},
+              "test": {"pair_ids": ["c"], "patient_ids": ["r"]}}
+    flow.save(tmp_path / "audited_splits.json", {"splits": splits})
+    (tmp_path / "registration_log_audited.csv").write_text("pair_id,patient_id\na,p\n")
+    flow.verify_tumor_train_split(tmp_path, cfg)
+    splits["train"]["pair_ids"] = ["other"]
+    flow.save(tmp_path / "audited_splits.json", {"splits": splits})
+    with pytest.raises(ValueError, match="not in this run"):
+        flow.verify_tumor_train_split(tmp_path, cfg)
+    splits["train"]["pair_ids"] = ["a"]
+    splits["test"]["patient_ids"] = ["p"]
+    flow.save(tmp_path / "audited_splits.json", {"splits": splits})
+    with pytest.raises(ValueError, match="overlapping"):
+        flow.verify_tumor_train_split(tmp_path, cfg)
+    assert "qa" in flow.JOBS["tumors"][0]
+    assert "tumors" in flow.JOBS["train"][0]
