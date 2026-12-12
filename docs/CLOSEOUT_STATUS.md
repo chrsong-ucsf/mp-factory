@@ -79,6 +79,17 @@ Final accounting: preflight, tests, QA, JHU, train, evaluate and stress complete
 
 ## Next executable steps
 
+The following recovery sequence supersedes the generic steps below wherever they conflict. The historical tumor inventory remains blocked from release.
+
+1. Preserve the original lesion volumes, master and worker manifests, row-level diagnostics and logs. Do not replace the master with worker rows. Verify the current checkout, available storage, queue and input artifacts before making changes.
+2. Audit candidate source images and liver and pancreas host masks. Record identities, physical grids, label schema and content hashes. Account for rejected or unavailable inputs. If no suitable inputs are available, document the blocker and stop dependent generation.
+3. Implement a provenance-bound generation and independent audit workflow using a fresh, versioned output directory. Bind every lesion to its source image, selected host mask, transform or resampling details, generator revision and parameters, seed, saved mask and phase-image hashes. Prevent output collisions and concurrent writers. Recompute saved voxel counts, physical volumes, intensities, geometry, containment and kinetic summaries independently, with explicit failures and exclusions.
+4. Generate a small pilot covering all four lesion types through Slurm. Inspect the outputs and run the independent audit, including meaningful failure controls. Fix defects and repeat until the pilot passes before generating the replacement cohort. Do not claim clinical realism from procedural checks.
+5. Generate and independently audit the replacement cohort under its own immutable run identity. Record attempted, completed, failed and excluded cases. Keep prior artifacts intact and publish no release until the evidence supports the cohort.
+6. Update the closeout launcher to select and freeze the replacement tumor cohort explicitly. Ensure residual training depends on successful verification of that cohort, and bind the selected cohort and audit evidence into the release provenance. Test dependency and failure behavior.
+7. On a consistent committed revision, run the regression suite and a fresh one-epoch closeout smoke through Slurm. Review the logs, exclusions, JHU coverage, split identities and release evidence. Only after the smoke passes and is reviewed, submit the full residual experiment on the new patient-disjoint split. The historical 19-hour estimate is provisional; preserve same-run checkpoint resume.
+8. Complete the final matched evaluation and release verification. Describe the single-case JHU evaluation as developmental and Phase 1 training overlap as unknown until checkpoint-bound evidence establishes otherwise. Record job IDs, paths, results and unresolved limitations here.
+
 1. Inspect Slurm accounting and logs for every smoke stage, including failed dependency cancellations. Confirm the environment preflight and test suite actually pass.
 2. Review QA exclusions and patient separation, JHU matched coverage and checkpoint-bound overlap, tumor failures, comparison metrics and robustness coverage. Investigate and fix root causes without weakening gates. Preserve all partial artifacts.
 3. Once all smoke jobs have stopped, commit any necessary reviewed code changes and rerun the affected smoke stages on a consistent revision. Do not change the Git revision while the closeout DAG is active: each worker enforces the submitted commit.
