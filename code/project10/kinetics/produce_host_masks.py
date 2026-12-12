@@ -27,11 +27,11 @@ def validate_producer(record):
     expected = ['TotalSegmentator', '-i', record['source'], '-o', str(Path(record['masks']['liver']['path']).parent), '--fast', '--task', 'total', '--device', 'gpu']
     if record.get('command') != expected:
         raise ValueError('Unexpected host producer command')
-    if not record.get('weights') or not record.get('software_files'):
+    if not record.get('weights') or not record.get('software_files') or not record.get('overlay_files'):
         raise ValueError('Missing host producer implementation or weights')
     if not any(p.endswith('checkpoint_final.pth') for p in record['weights']):
         raise ValueError('Missing model checkpoint')
-    for path, digest in {**record['weights'], **record['software_files']}.items():
+    for path, digest in {**record['weights'], **record['software_files'], **record['overlay_files']}.items():
         if sha(path) != digest:
             raise ValueError('Host producer software or weights changed')
     if sha(record['source']) != record['source_sha256']:
@@ -48,6 +48,7 @@ def main():
     p.add_argument('--previous-audit', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--count', type=int, default=2)
+    p.add_argument('--overlay', type=Path, required=True)
     args = p.parse_args()
     previous = json.loads((args.previous_audit / 'config.json').read_text())
     records = [json.loads(line) for line in (args.previous_audit / 'candidates.jsonl').read_text().splitlines()]
@@ -58,6 +59,14 @@ def main():
     import totalsegmentator
     import nnunetv2
     modules = (Path(totalsegmentator.__file__).parent, Path(nnunetv2.__path__[0]))
+    overlay = args.overlay.resolve()
+    import urllib3, httpx
+    for module in (urllib3, httpx):
+        if not Path(module.__file__).resolve().is_relative_to(overlay):
+            raise ValueError('Required overlay package not loaded from pinned overlay')
+    overlay_files = {**inventory(overlay, '*.py'), **inventory(overlay, 'METADATA'), **inventory(overlay, 'RECORD')}
+    if not overlay_files:
+        raise ValueError('Empty dependency overlay')
     software = {}
     for module in modules:
         software.update(inventory(module, '*.py'))
@@ -82,7 +91,8 @@ def main():
         producer = {'format': 'totalsegmentator-native-binary-v1', 'task': 'total', 'fast': True,
                     'producer_script_sha256': sha(__file__),
                     'source': record['source'], 'source_sha256': record['source_sha256'], 'command': command,
-                    'versions': {name: importlib.metadata.version(name) for name in ('TotalSegmentator', 'nnunetv2')},
+                    'versions': {name: importlib.metadata.version(name) for name in ('TotalSegmentator', 'nnunetv2', 'urllib3', 'httpx')},
+                    'overlay_files': overlay_files,
                     'software_files': software, 'weights': weights, 'masks': masks}
         validate_producer(producer)
         path = (folder / 'producer.json').resolve()

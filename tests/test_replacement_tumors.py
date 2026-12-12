@@ -69,7 +69,7 @@ def test_host_producer_rejects_changed_weights_and_mask(tmp_path):
               'producer_script_sha256': digest(produce_host_masks.__file__),
               'source': files['source'], 'source_sha256': digest(files['source']),
               'weights': {files['checkpoint_final.pth']: digest(files['checkpoint_final.pth'])},
-              'software_files': {files['software.py']: digest(files['software.py'])},
+              'software_files': {files['software.py']: digest(files['software.py'])}, 'overlay_files': {files['software.py']: digest(files['software.py'])},
               'masks': {organ: {'path': files[organ + '.nii.gz'], 'sha256': digest(files[organ + '.nii.gz'])}
                         for organ in ('liver', 'pancreas')},
               'command': ['TotalSegmentator', '-i', files['source'], '-o', str(tmp_path),
