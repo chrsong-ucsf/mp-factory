@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "source_root": "/mnt/scratch/user/chrsong/mp-factory",
+  "discovery": "results/project10/manifests/multiphase_pairs_verified_same_session.csv",
+  "workers": [
+    "results/project10/manifests/registration_log_0.csv",
+    "results/project10/manifests/registration_log_1.csv",
+    "results/project10/manifests/registration_log_2.csv",
+    "results/project10/manifests/registration_log_3.csv",
+    "results/project10/manifests/registration_log_4.csv",
+    "results/project10/manifests/registration_log_5.csv",
+    "results/project10/manifests/registration_log_6.csv",
+    "results/project10/manifests/registration_log_7.csv"
+  ],
+  "merged": "results/project10/manifests/registration_log.csv",
+  "smoke": "results/closeout/smoke_20261211c/registration_log_audited.csv",
+  "legacy": "results/project10/manifests/registration_log_audited.csv",
+  "archive": "docs/manifests/multiphase_pairs.csv",
+  "splits": "results/closeout/smoke_20261211c/audited_splits.json",
+  "asset_splits": "results/closeout/smoke_20261211c/audited_splits.json",
+  "reference_cohort": "results/closeout/smoke_20261211c/p9/cohort.json",
+  "legacy_splits": "results/project10/manifests/audited_splits.json",
+  "evaluation_evidence": "results/closeout/smoke_20261211c/evaluation/summary.json",
+  "source_roots": [
+    "CancerVerse/CancerVerse",
+    "CancerVerse_dbox"
+  ],
+  "models": [
+    {
+      "id": "mednext_phase1_fold_0",
+      "checkpoint": "results/mednext_models/fold_0/best_mednext_gi.pt",
+      "evidence": "results/mednext_models/fold_0/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase1_fold_1",
+      "checkpoint": "results/mednext_models/fold_1/best_mednext_gi.pt",
+      "evidence": "results/mednext_models/fold_1/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase1_fold_2",
+      "checkpoint": "results/mednext_models/fold_2/best_mednext_gi.pt",
+      "evidence": "results/mednext_models/fold_2/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase1_fold_3",
+      "checkpoint": "results/mednext_models/fold_3/best_mednext_gi.pt",
+      "evidence": "results/mednext_models/fold_3/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase1_fold_0",
+      "checkpoint": "results/swin_unetr_models/fold_0/best_swin_unetr_gi.pt",
+      "evidence": "results/swin_unetr_models/fold_0/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase1_fold_1",
+      "checkpoint": "results/swin_unetr_models/fold_1/best_swin_unetr_gi.pt",
+      "evidence": "results/swin_unetr_models/fold_1/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase1_fold_2",
+      "checkpoint": "results/swin_unetr_models/fold_2/best_swin_unetr_gi.pt",
+      "evidence": "results/swin_unetr_models/fold_2/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase1_fold_3",
+      "checkpoint": "results/swin_unetr_models/fold_3/best_swin_unetr_gi.pt",
+      "evidence": "results/swin_unetr_models/fold_3/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase2_fold_0",
+      "checkpoint": "results/mednext_phase2/fold_0/best_mednext_phase2.pt",
+      "evidence": "results/mednext_phase2/fold_0/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase2_fold_1",
+      "checkpoint": "results/mednext_phase2/fold_1/best_mednext_phase2.pt",
+      "evidence": "results/mednext_phase2/fold_1/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase2_fold_2",
+      "checkpoint": "results/mednext_phase2/fold_2/best_mednext_phase2.pt",
+      "evidence": "results/mednext_phase2/fold_2/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "mednext_phase2_fold_3",
+      "checkpoint": "results/mednext_phase2/fold_3/best_mednext_phase2.pt",
+      "evidence": "results/mednext_phase2/fold_3/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase2_fold_0",
+      "checkpoint": "results/swin_unetr_phase2/fold_0/best_swin_unetr_phase2.pt",
+      "evidence": "results/swin_unetr_phase2/fold_0/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase2_fold_1",
+      "checkpoint": "results/swin_unetr_phase2/fold_1/best_swin_unetr_phase2.pt",
+      "evidence": "results/swin_unetr_phase2/fold_1/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase2_fold_2",
+      "checkpoint": "results/swin_unetr_phase2/fold_2/best_swin_unetr_phase2.pt",
+      "evidence": "results/swin_unetr_phase2/fold_2/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "swin_phase2_fold_3",
+      "checkpoint": "results/swin_unetr_phase2/fold_3/best_swin_unetr_phase2.pt",
+      "evidence": "results/swin_unetr_phase2/fold_3/train_manifest.json",
+      "native_manifest": true
+    },
+    {
+      "id": "autoencoder_ablation",
+      "checkpoint": "results/project10/checkpoints/stage1_ae_ablation/p10_stage2_stage1_3427536_epoch005.pt"
+    },
+    {
+      "id": "autoencoder_historical",
+      "checkpoint": "results/project10/checkpoints/stage1_ae/best_stage1_ae.pt"
+    },
+    {
+      "id": "diffusion_historical",
+      "checkpoint": "results/project10/checkpoints/stage2_synthesis/best_synthesis_net.pt",
+      "historical_rule": "stage2_seed42"
+    },
+    {
+      "id": "diffusion_v2",
+      "checkpoint": "results/project10/checkpoints/stage2_synthesis_v2/best_synthesis_net.pt",
+      "historical_rule": "stage2_seed42"
+    },
+    {
+      "id": "residual_smoke",
+      "checkpoint": "results/closeout/smoke_20261211c/train/best_residual_composite.pt"
+    },
+    {
+      "id": "residual_historical",
+      "checkpoint": "results/project10/checkpoints/ncct_residual_resume_3526277/last_residual.pt"
+    },
+    {
+      "id": "ensemble_phase1"
+    },
+    {
+      "id": "ensemble_phase2"
+    },
+    {
+      "id": "totalsegmentator_teacher"
+    },
+    {
+      "id": "pretrained_initializers"
+    },
+    {
+      "id": "residual_frozen_segmenter"
+    }
+  ]
+}
