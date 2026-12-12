@@ -342,12 +342,16 @@ class MultiPhaseTumorAugment:
         size: Optional[str] = None,
         organ: str = "liver",
         seed: Optional[int] = None,
+        geometry_backend: str = "auto",
     ):
         if tumor_type not in SUPPORTED_TUMOR_TYPES:
             raise ValueError(f"tumor_type must be one of {SUPPORTED_TUMOR_TYPES}, got {tumor_type!r}")
         self.tumor_type = tumor_type
         self.size = size or random.choice(self.TUMOR_SIZE_MAP[tumor_type])
         self.organ = organ
+        if geometry_backend not in ("auto", "ellipsoid"):
+            raise ValueError("Unsupported geometry backend")
+        self.geometry_backend = geometry_backend
         self._geo_mask: Optional[np.ndarray] = None
         if seed is not None:
             np.random.seed(seed)
@@ -355,7 +359,13 @@ class MultiPhaseTumorAugment:
 
     def sample_geometry(self, organ_mask: np.ndarray) -> "MultiPhaseTumorAugment":
         """Randomly generate and fix the tumour shape for this case."""
-        self._geo_mask = _make_tumor_geometry(organ_mask, tumor_type_size=self.size)
+        if self.geometry_backend == "ellipsoid":
+            radius_map = {"tiny": (3, 5), "small": (5, 12), "medium": (10, 24), "large": (20, 40)}
+            if self.size not in radius_map:
+                raise ValueError("Unsupported ellipsoid size")
+            self._geo_mask = _make_ellipsoid_mask(organ_mask.shape, organ_mask, *radius_map[self.size])
+        else:
+            self._geo_mask = _make_tumor_geometry(organ_mask, tumor_type_size=self.size)
         return self
 
     @property

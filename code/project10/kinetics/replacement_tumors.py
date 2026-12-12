@@ -34,20 +34,34 @@ def read_candidates(directory):
         raise ValueError('Source audit is incomplete or has duplicate candidates')
     if sha(config['manifest']) != config['manifest_sha256'] or sha(config['splits']) != config['splits_sha256']:
         raise ValueError('Audited source manifest or split changed')
+    if config.get('mask_schema') != 'named binary native CT masks with producer lineage':
+        raise ValueError('Source audit lacks producer-bound named organ masks')
+    if any(r['status'] == 'audited' and not r.get('host_producer_sha256') for r in records):
+        raise ValueError('Source audit lacks host producer provenance')
     return config, records
 
 
 def source_crop(ds, index, candidate):
-    if sha(candidate['source']) != candidate['source_sha256'] or sha(candidate['host_mask']) != candidate['host_sha256']:
-        raise ValueError('Source CT or host mask changed after input audit')
+    from project10.kinetics.produce_host_masks import validate_producer
+    if sha(candidate['host_producer']) != candidate['host_producer_sha256']:
+        raise ValueError('Host producer record changed')
+    producer = json.loads(Path(candidate['host_producer']).read_text())
+    validate_producer(producer)
+    if producer['source'] != candidate['source'] or producer['source_sha256'] != candidate['source_sha256']:
+        raise ValueError('Host producer source identity mismatch')
     batch = ds[index]
     tensor = batch['ncct']
     image = np.asarray(tensor[0], dtype=np.float32) * 2000.0
     affine = np.asarray(tensor.affine)
     if list(image.shape) != candidate['shape'] or not np.allclose(affine, candidate['affine'], atol=1e-5, rtol=0):
         raise ValueError('NCCT crop grid differs from input audit')
-    raw = nib.load(candidate['host_mask'])
-    labels = np.asanyarray(resample_from_to(raw, (image.shape, affine), order=0).dataobj)
+    labels = np.zeros(image.shape, dtype=np.uint8)
+    for organ, label in (('liver', 5), ('pancreas', 7)):
+        raw = nib.load(producer['masks'][organ]['path'])
+        mask = np.asanyarray(resample_from_to(raw, (image.shape, affine), order=0).dataobj)
+        if not np.isin(mask, (0, 1)).all() or ((mask == 1) & (labels != 0)).any():
+            raise ValueError('Invalid or overlapping binary organ masks')
+        labels[mask == 1] = label
     if {str(k): int((labels == k).sum()) for k in (5, 7)} != candidate['host_voxels']:
         raise ValueError('Resampled host labels differ from input audit')
     if not np.isfinite(image).all():
@@ -80,6 +94,10 @@ def main():
                 evidence.get('input_audit_sha256') != sha(args.input_audit / 'candidates.jsonl') or
                 evidence.get('cohort_config_sha256') != sha(pilot / 'config.json') or
                 evidence.get('attempts_sha256') != sha(pilot / 'attempts.json') or
+                evidence.get('geometry_backend') != 'ellipsoid' or
+                evidence.get('lineage_version') != 'totalsegmentator-native-binary-v1' or
+                evidence.get('verification_script_sha256') != sha(Path(__file__).parents[1] / 'evaluation' / 'verify_replacement_tumors.py') or
+                not evidence.get('synthetic_controls', {}).get('all_passed') or
                 {r['type'] for r in evidence.get('results', [])} != set(SUPPORTED_TUMOR_TYPES)):
             raise ValueError('Pilot evidence does not verify this source audit')
     args.out.mkdir(parents=True, exist_ok=False)
@@ -91,6 +109,7 @@ def main():
               'input_audit': str(args.input_audit.resolve()), 'input_audit_sha256': sha(args.input_audit / 'candidates.jsonl'),
               'input_config_sha256': sha(args.input_audit / 'config.json'), 'seed': args.seed,
               'size': 'small', 'phases': list(PHASES),
+              'geometry_backend': 'ellipsoid',
               'pilot_evidence': str(args.pilot_evidence.resolve()) if args.pilot_evidence else None,
               'pilot_evidence_sha256': sha(args.pilot_evidence) if args.pilot_evidence else None,
               'scope': 'Procedural simulator consistency, not clinical validation'}
@@ -122,7 +141,8 @@ def main():
                 image, affine, labels = source_crop(ds, indices[pair], candidate)
                 host = labels == (7 if kind == 'pdac' else 5)
                 aug = MultiPhaseTumorAugment(tumor_type=kind, size='small',
-                                              organ='pancreas' if kind == 'pdac' else 'liver', seed=entry['seed'])
+                                              organ='pancreas' if kind == 'pdac' else 'liver', seed=entry['seed'],
+                                              geometry_backend='ellipsoid')
                 aug.sample_geometry(host)
                 lesion = np.asarray(aug.geo_mask, dtype=bool)
                 if int(lesion.sum()) < 50 or (lesion & ~host).any():

@@ -24,8 +24,13 @@ def sha(path):
 
 def verify_one(root, entry, ds, indices):
     candidate, pair, kind = entry['candidate'], entry['pair_id'], entry['type']
-    if candidate['pair_id'] != pair or sha(candidate['source']) != candidate['source_sha256'] or sha(candidate['host_mask']) != candidate['host_sha256']:
+    from project10.kinetics.produce_host_masks import validate_producer
+    if candidate['pair_id'] != pair or sha(candidate['source']) != candidate['source_sha256'] or sha(candidate['host_producer']) != candidate['host_producer_sha256']:
         raise ValueError('Changed or inconsistent source identity')
+    producer = json.loads(Path(candidate['host_producer']).read_text())
+    validate_producer(producer)
+    if producer['source'] != candidate['source'] or producer['source_sha256'] != candidate['source_sha256']:
+        raise ValueError('Host producer source identity mismatch')
     crop = ds[indices[pair]]['ncct']
     expected = np.asarray(crop[0], dtype=np.float32) * 2000.0
     affine = np.asarray(crop.affine)
@@ -49,8 +54,8 @@ def verify_one(root, entry, ds, indices):
     if not np.isin(mask, [0, 1]).all() or int(mask.sum()) < 50:
         raise ValueError('Invalid lesion mask')
     lesion = mask.astype(bool)
-    label = 7 if kind == 'pdac' else 5
-    host = np.asanyarray(resample_from_to(nib.load(candidate['host_mask']), (source.shape, affine), order=0).dataobj) == label
+    organ = 'pancreas' if kind == 'pdac' else 'liver'
+    host = np.asanyarray(resample_from_to(nib.load(producer['masks'][organ]['path']), (source.shape, affine), order=0).dataobj) == 1
     count = int(lesion.sum())
     volume = count * abs(np.linalg.det(affine[:3, :3])) / 1000
     if (lesion & ~host).any() or int(host.sum()) < 200 or count != entry['voxels'] or not np.isclose(volume, entry['volume_cc'], rtol=1e-5, atol=1e-5):
@@ -79,6 +84,10 @@ def main():
     args = p.parse_args()
     root = args.cohort.resolve()
     config = json.loads((root / 'config.json').read_text())
+    kinetics = Path(__file__).parents[1] / 'kinetics' / 'multiphase_tumor_kinetics.py'
+    generator = Path(__file__).parents[1] / 'kinetics' / 'replacement_tumors.py'
+    if config.get('geometry_backend') != 'ellipsoid' or config.get('kinetics_sha256') != sha(kinetics) or config.get('generator_sha256') != sha(generator):
+        raise ValueError('Unpinned or changed generator geometry backend')
     attempts = json.loads((root / 'attempts.json').read_text())
     audit_dir = Path(config['input_audit'])
     if sha(audit_dir / 'candidates.jsonl') != config['input_audit_sha256'] or sha(audit_dir / 'config.json') != config['input_config_sha256']:
@@ -90,6 +99,10 @@ def main():
     if len(candidates) != audit['candidate_count'] or len({r['pair_id'] for r in candidates}) != len(candidates):
         raise ValueError('Incomplete or duplicate source audit')
     source_by_pair = {r['pair_id']: r for r in candidates}
+    identities = [(r.get('pair_id'), r.get('type')) for r in attempts]
+    expected = {(r['pair_id'], kind) for r in candidates for kind in TYPES}
+    if len(identities) != len(expected) or set(identities) != expected:
+        raise ValueError('Incomplete or duplicate candidate/type attempts')
     train_ids = set(json.loads(Path(audit['splits']).read_text())['splits']['train']['pair_ids'])
     ds = MultiphasePairedDataset(registration_csv=audit['manifest'], base_dir='.',
                                  mask_dir='results/totalseg_gi_masks', totalseg_task='total')
@@ -111,6 +124,7 @@ def main():
     passed = bool(generated and len(results) == len(generated) and not failures and
                   {r['type'] for r in results} == TYPES and controls['all_passed'])
     result = {'passed': passed, 'mode': config['mode'], 'cohort': str(root),
+              'geometry_backend': 'ellipsoid', 'lineage_version': 'totalsegmentator-native-binary-v1',
               'cohort_config_sha256': sha(root / 'config.json'), 'attempts_sha256': sha(root / 'attempts.json'),
               'input_audit_sha256': config['input_audit_sha256'], 'verification_script_sha256': sha(__file__),
               'attempt_status': dict(Counter(r['status'] for r in attempts)), 'verified': len(results),
