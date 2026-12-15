@@ -25,3 +25,13 @@
 ## Next evidence checkpoint
 
 Preserve source artifacts and job logs. A data steward must authenticate a versioned patient and session crosswalk and investigate the unavailable reference root and provenance of the 138-record subset. Trace the producer-bound label dictionary and historical run and patch provenance. A qualified abdominal reviewer must approve prospective acceptance criteria before examining registration outcomes; record individual reviews in restricted evidence. This inventory describes current data only. Do not freeze branch eligibility until the remaining Priority 1C evidence is reconciled and Priority 1D is explicitly authorized.
+
+## Evidence recheck and intake
+
+The workspace was clean at revision `41def4c` when rechecked on 2026-12-15. A Slurm queue check showed no active user jobs, and a limited search found no newer result files resolving these blockers. This recheck does not establish that all possible evidence has been located.
+
+- **Data steward:** provide a versioned, authenticated patient and session crosswalk, with source authority and a binding to the historical pair inputs; document the selection command or decision and input/output provenance for the 138-record subset. Investigate access to the unavailable approved reference root and retain acquisition identifiers and any findings in restricted evidence.
+- **Segmentation producer or run owner:** provide producer version, task, weights and label dictionary bound to each relevant mask and source image by immutable identifiers or hashes, plus historical run and patch provenance where available. Missing lineage remains unknown; matching mask hashes alone cannot establish the dictionary.
+- **Qualified abdominal reviewer:** approve prospective anatomical acceptance criteria before viewing registration outcomes, then assess phase-stratified source, target and warped overlays, landmarks, boundaries, displacement and support, including failed and excluded pairs. For the reference candidate, assess acquisition identity, geometry and anatomical alignment against the annotation. Record qualifications, criteria, decisions and supporting evidence in restricted storage.
+
+These are evidence requests, not completed attestations or reviews. Eligibility remains blocked pending reconciliation; no Priority 1D work is authorized by this receipt.
