@@ -35,3 +35,251 @@ The workspace was clean at revision `41def4c` when rechecked on 2026-12-15. A Sl
 - **Qualified abdominal reviewer:** approve prospective anatomical acceptance criteria before viewing registration outcomes, then assess phase-stratified source, target and warped overlays, landmarks, boundaries, displacement and support, including failed and excluded pairs. For the reference candidate, assess acquisition identity, geometry and anatomical alignment against the annotation. Record qualifications, criteria, decisions and supporting evidence in restricted storage.
 
 These are evidence requests, not completed attestations or reviews. Eligibility remains blocked pending reconciliation; no Priority 1D work is authorized by this receipt.
+
+## Priority 1C follow-up
+
+**Priority 1D entry remains BLOCKED.** The follow-up used the CHPC checkout at
+`4240738` and read-only Slurm CPU diagnostics. Restricted rows, tool scripts,
+logs and machine-readable results are in
+`results/provenance_ledger/priority1c_followup_20261215/` (owner-only access).
+The live user queue was empty before submission. The geometry screen below
+applies existing technical thresholds. Qualified anatomical review remains
+pending.
+
+### Registration subset provenance
+
+The original Slurm merge, job `3098728`, reported 206 rows. Job `3427731`
+wrote the current 138-row file from a 202-row input, copied before the write to
+`registration_log.csv.audit_bak2`. The inline Python payload survives in
+`logs/audit_p10_csv_3427731.err` and matches the payload later preserved in
+`code/slurm_scripts/audit_p10_csv.sh` at commit
+`c7389243c57eb047bdfc4c0efc9864091fc8642c`. The job ran on December 5,
+before that commit. Accounting records exit `135:0` after the stdout sentinel
+reported a successful write. Removing the 64 logged zero-based indices from
+the 202-row backup reproduces all 138 current rows, in order and field for
+field. The 138 rows also match their original merge records.
+
+| Disposition | Rows | Evidence |
+|---|---:|---|
+| Physical target overlap below loader minimum | 27 | Job 3427731, exact input index and error |
+| Incomplete target crop support | 28 | Job 3427731, exact input index and error |
+| Loader reported zero mask overlap | 2 | Job 3427731, exact input index and error |
+| Loader reported empty mapped GI | 7 | Job 3427731, exact input index and error |
+| Earlier provisional omissions with same logged missing source mask | 2 | Both provisional pairs sharing that source disappear before the 202-row backup. Job 3416638 loaded 204 and reported the missing mask. Job 3416748 then loaded 202. The earlier edit command is unavailable. Slurm accounting around the 10:16 backup timestamp shows no dedicated edit job. |
+| Earlier registration failures | 2 | Original merge status and worker errors |
+| **Total omitted** | **68** | **66 provisional passes and 2 failures** |
+
+The per-row replay and the contemporaneous missing-mask join are in
+`historical_filter_replay.json` and `early_rejections_and_mounts.json`.
+These record historical exclusions separately from current technical results.
+
+### Mask dictionaries and archived Phase 3
+
+All ten current smoke-exclusion masks have embedded label tables matching the
+installed TotalSegmentator `total` table, and their hashes match the prior
+Priority 1C inspection. Each contains at least one of the configured
+`total` GI IDs in the raw NIfTI. Presence was stomach ID 6 in 5 masks,
+duodenum ID 19 in 1, small bowel ID 18 in 9 and colon ID 20 in 8. The
+`total_v1` query of 6/56/55/57 finds one or more numeric hits in 5 masks.
+The project GI query of 1/2/3/4 finds hits in 3. The embedded dictionaries
+establish the meaning of those integers for the current files.
+
+The candidate producer `run_totalseg_gi_array.py` writes multilabel
+`_gi_mask.nii.gz` with `fast=True` and the API default task. The installed
+TotalSegmentator 2.16.0 API selects task 297 for fast `total`. Its cached
+checkpoint SHA-256 is
+`1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac`.
+The current mask headers establish the schema. The run-specific producer
+version, exact weights and source image hashes at write time lack a
+per-mask historical binding.
+
+Phase 3 ensemble job `2766319` records MedNeXt and Swin-UNETR as its two
+voters. The saved prediction logs report MedNeXt fold 2 and Swin-UNETR fold 0.
+Their current checkpoint hashes are
+`11adfc5db41ab4f45eb83bc4e87ed2b97852e611f1d9b35e36f8f3824057a441` and
+`dae581082787f441e3ddbf52497d44b9c474ba7273b480bce3a56c7822f54f1e`.
+These are current file hashes for the logged paths. The historical ensembled
+checkpoint bytes and probability and patch inputs lack an immutable binding.
+
+| Saved stage | Masks read | Stomach 1 | Duodenum 2 | Small bowel 3 | Colon 4 |
+|---|---:|---:|---:|---:|---:|
+| MedNeXt prediction | 1,632 | 2 | 117 | 1,011 | 341 |
+| Swin-UNETR prediction | 1,632 | 57 | 26 | 1,070 | 91 |
+| Consensus | 1,632 | 2 | 25 | 720 | 53 |
+| Autolabel | 462 | 0 | 1 | 147 | 2 |
+
+All 903 archived zero-component records have background-only consensus
+NIfTIs. For 405, both saved predictions are already empty. The other 498
+have a GI class in at least one saved prediction and lose the remaining GI
+signal by the saved consensus stage. Current remapping, geometry, support
+and probability voting are distinct operations in that interval. Exact
+historical attribution among those operations is pending. The 34 eligible
+archive rows marked weak have only labels 0 and 3 in each prediction and
+consensus. The other organs are already absent at the earliest saved
+prediction stage. Of 31 saved autolabels for those 34, 27 preserve class 3 and
+all 31 include 255 ignore. No original combined coarse mask was found at
+the inspected convention path. These files establish the observable loss
+intervals. Training-patch exposure and clinical causes remain unknown.
+
+### Phase 3 diagnostic vote replay
+
+Job `3683378` selected the two smallest persisted inputs in each of three
+predefined strata. In the six-case current-code replay, all twelve
+probability archives required hard-mask fallback because their shapes
+differed from the native prediction grids and they carried no affine.
+Both selected background-only prediction cases replayed to the exact
+saved background. Both selected cases with GI in the aligned predictions
+also replayed to the exact empty saved consensus. The two weak cases
+preserved small bowel in the replay, with foreground voxel counts
+different from the saved consensus. This reproduces one mechanism for
+empty votes where foreground survives alignment. Historical probability
+geometry and original-run bindings remain unresolved.
+
+### Patient/session and checkpoint exposure
+
+All 301 unique scan aliases across the 206 pairs resolve uniquely in the
+local institutional metadata export. The worker verified readable CT
+headers for all 301, with zero header extensions, `ct.json` sidecars or
+DICOM files beside those CTs. The restricted candidate crosswalk retains
+the export's patient aliases, encrypted accessions and exam-date values.
+The export lacks an authenticated canonical identifier and session
+timestamp binding. **Authenticated coverage is 0/301 scans.**
+
+The checkpoint audit found 73 weight paths in the inspected Project 9 and
+Project 10 result roots and 16 candidate manifests. Priority 1B evidence
+binds eight configured roster paths to weights, lists eight configured
+rosters missing and leaves the other 57 paths without a configured roster.
+Canonical membership remains unknown for all 73 paths. The historical
+Stage 2 best weights
+(`1cf4af5bf792c3114b6fa0a5b4392e2219bd2ae75d33a614b2c8b3ba43b7e20a`)
+contain no roster or recorded parent hash. The v2 best weights
+(`7e2851e27aaad377c0b546acaa68d3ff5eaed3c55c2db825862dac57340653f2`)
+record the autoencoder parent
+`07cf1f5d7f38ff1b62366890858d91c43538720d321336739d4d64a4c9e66542`
+and no roster. Saved logs report 119 training and 19 validation pairs for
+the later Stage 2 runs. The seven-of-seven alias-level test/train collision
+from the Priority 1B historical rule replay remains a development constraint.
+No authenticated absence of exposure can be inferred.
+
+### JHU reference
+
+Ten JHU records are **DEFERRED** because CTs are missing. The recovered
+direct reference candidate is **DEFERRED** pending acquisition identity and anatomical
+review. Counts are zero included, eleven deferred and zero excluded.
+Three approved roots were readable. The fourth returned `ENOENT` and
+was not a mountpoint on the CPU worker. Its nearest existing ancestor is
+on NFS. The probe did not return a permission-denied error.
+
+The recovered CT and corrected mask are 512 × 512 × 671 on matched
+0.90625 × 0.90625 × 1.0 mm spacing. CT orientation is LAS and the annotation
+is LAI. Reversing the annotation slice axis maps every voxel center to the
+CT lattice to within 1e-5 voxels. All 2,700,530 nonzero annotation spatial
+voxels fall within that CT lattice. Acquisition and landmark correspondence
+remain unverified. The prior direct/propagated distinction remains in the
+restricted disposition file.
+
+### Input fingerprints
+
+| Input | SHA-256 |
+|---|---|
+| 206-row `registration_log.csv.bak` | `f2fc84e8e4d690f276707e0a182923914c549111d537c2b207d267012e98a770` |
+| 202-row `registration_log.csv.audit_bak` | `d2a643247aa13b436e1bbdb131d99a8e5a9a292d4f2776658aa372de77f1040f` |
+| 138-row `registration_log.csv` | `31abcf24fef56ce7d17cdfbf235b07906931d3c08f7a922440be3ff270c838e6` |
+| Verified discovery CSV | `8138a0752c907fc7dcae3c80b03d2b315fda99e48e276f9801a623bf4ea5f420` |
+| Smoke audit configuration | `7b9e587184facfe4319f69308ca4c916d4adba34c84f74f0851d695c3d1c65ae` |
+| Archived Phase 3 ensemble CSV | `6a2f3341ba43692028cc631295cf0728ba6db9a0a1a3ac3495f9069643556465` |
+| Job 3427731 stdout | `c612686f16ed7b2b351396cf2f2218014dd6df2a3bece601ac9a6bfbfed612a2` |
+| Job 3427731 stderr and preserved Python payload | `f404c673d71c8577808f055dc60b0bda912a2268c356dafbefaec3c2819b8832` |
+
+Hashes for restricted metadata, reference inputs, per-scan masks and
+diagnostic shards are in the corresponding protected JSON files.
+
+### Smoke crop replay and provisional registration protocol
+
+Job `3683295` found at least one correctly mapped GI class after alignment to
+the NCCT grid in all ten exclusions. The loader's 1.5 mm resampling and
+centered 128³ crop returned zero GI voxels in all ten, with 100% target
+support in all ten. These current-input results locate the immediate failure
+in spatial patch selection. Smoke-time hashes for the excluded masks were
+not retained.
+
+The technical registration screen uses the NCCT as the fixed reference.
+It records pre-warp moving field of view overlap as a fraction of fixed-grid
+volume and post-warp overlap from the binary observed support mask. The
+residual loader checks at least 10% post-warp overlap and 100% observed
+support in the centered 128³ patch after 1.5 mm resampling. The screen requires
+matched registered/support/DVF grids and a finite positive determinant in
+every DVF voxel. It records minimum and maximum determinants after expressing
+the LPS displacement vectors along the image axes. There is no approved
+upper determinant bound. It also records foreground per-organ Dice and
+six-connected component counts over common observed support when both
+masks are available under the configured `total` dictionary. No threshold
+for anatomical overlap, topology or landmarks has qualified reviewer
+approval. A technical PASS leaves anatomical acceptance unreviewed.
+
+All 32 retry tasks and the aggregation exited `0:0`. The aggregate
+contains one result for each of the 204 candidates.
+
+| Population | Technical PASS | Technical FAIL | Unassessable | Organ overlap/topology recorded | Anatomy unreviewed |
+|---|---:|---:|---:|---:|---:|
+| Current registration file | 138 | 0 | 0 | 137 | 138 |
+| Omitted provisional registrations | 10 | 56 | 0 | 64 | 66 |
+| **Total** | **148** | **56** | **0** | **201** | **204** |
+
+Among the omitted rows, 27 failed the registered overlap minimum, 49
+failed full patch support and one had a nonpositive determinant. These
+failure counts overlap. The determinant extrema were 0.156785 to 1.255489
+for the current file and −0.019901 to 1.652661 for omitted provisional
+rows. Per-pair physical overlap, patch support, determinant and organ
+metrics are in the protected geometry shards. The three rows without
+both-mask metrics have no anatomical result. The ten omitted technical
+passes still require the same identity, conditioning and independent
+review gates as the current records.
+
+Job `3683374` rehashed eight native checkpoint and manifest bindings. None
+lists an exact scan alias from the 301 in its recorded training or validation
+scans. The current 138-row alias rule replay reproduced 119 training and 19
+validation pairs. It also reproduced the seven-of-seven residual test alias
+collision. The exact-scan checks do not cover aliases, alternate acquisitions
+or parent and teacher exposure.
+
+### Slurm evidence runs
+
+| Job | Scope |
+|---|---|
+| 3682763 | Registration diff, metadata and reference inventory |
+| 3682764 | Phase 3 label and per-file hash inventory across 16 CPU shards |
+| 3682815 | Historical producer and checkpoint trace |
+| 3683235 | Exact registration filter replay, raw mask dictionaries and JHU lattice check |
+| 3683274 | Phase 3 denominator and label aggregation |
+| 3683295 | Smoke resampling and crop replay |
+| 3683306 | Earlier registration omissions and reference mount probe |
+| 3683374 | Weight-bound roster rehash and candidate scan-alias overlap |
+| 3683378 | Phase 3 six-case vote replay with normalized singleton axes |
+| 3682783 | Initial 12 GB geometry array exhausted memory. Partial results remain preserved. |
+| 3683250 | Geometry retry with 48 GB per task in 32 CPU shards |
+| 3683275 | Geometry aggregation and pair-coverage verification |
+| 3683676 | Protected SHA-256 evidence index |
+
+The protected `SHA256SUMS` indexes the diagnostic scripts and JSON outputs.
+The geometry aggregate digest is
+`c1423e9da99b2ffd0f328e68fcb840e272ef3ffb8d61755db7b7423c7bcdbb92`.
+The Phase 3 aggregate digest is
+`f483f4702421e6ee1c4956fba143db2a2e3f9e09db76bedce81c8e3c0c255bae`.
+The smoke crop aggregate digest is
+`65e626cc22c9bd024b34c258cc3e55079e7f35cd9e70f0762eebd46d9ff94044`.
+
+### Priority 1D entry gates and next prompt
+
+| Branch | Entry decision | Outstanding evidence |
+|---|---|---|
+| Residual synthesis | BLOCKED | Authenticated patient/session crosswalk, patient-disjoint usable splits, historical mask producer and image binding, qualified anatomical acceptance and review, and portal-venous coverage after exclusions |
+| Diffusion comparison | BLOCKED | Residual gates plus checkpoint-bound training and ancestry rosters that resolve Stage 1 and Stage 2 exposure. The historical alias replay provides evidence against independence under the recorded split rule. |
+| Segmentation ranking | BLOCKED | Acquisition and anatomical review of the recovered JHU reference, adequate independent direct reference coverage, and parent and teacher checkpoint exposure |
+| Lesion eligibility | BLOCKED | Verified training-only host sources and independently reviewed pilot evidence. Utility also requires an independent real holdout. |
+
+**Exact next Codex prompt for Priority 1D**
+
+```text
+Read AGENTS.md, docs/hpc_handoff/README.md, docs/hpc_handoff/01_data.md, and the latest appended Priority 1C receipt at docs/hpc_handoff/priority1c_receipt_20261215.md. Recheck the live Slurm queue and verify the authenticated patient/session crosswalk, checkpoint and parent/teacher rosters, historical mask producer bindings, prospective reviewer criteria and anatomical decisions, and reference dispositions against the restricted CHPC evidence. Execute Priority 1D only for branches with satisfied prerequisites. Reconcile one final disposition per input, verify all referenced hashes afresh through Slurm, and publish restricted branch manifests with immutable splits and aggregate READY, DEVELOPMENT_ONLY, or BLOCKED receipts. Report current counts against 138 to 128 pairs and historical splits of 92/19/17 pairs from 47/10/7 patients. Require portal validation and evaluation coverage for residual synthesis and omit a diffusion comparison wherever checkpoint independence is unverified. Retain direct and propagated references separately and invalidate descendants if upstream hashes change. If any gate remains unresolved, record the affected branch as BLOCKED and leave its cohort unfrozen. Stop at the 1D evidence receipt. Use approved CHPC storage and Slurm CPU verification only. Do not use SSH, submit training or synthesis, or disclose raw identifiers.
+```
