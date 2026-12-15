@@ -20,6 +20,7 @@ Usage:
 """
 
 import csv
+from functools import partial
 import logging
 import os
 from pathlib import Path
@@ -39,9 +40,47 @@ from monai.transforms import (
     ResizeWithPadOrCropd,
     ScaleIntensityRanged,
     Spacingd,
+    SpatialCropd,
 )
 
 log = logging.getLogger(__name__)
+
+
+def foreground_crop(data, *, shape):
+    """Select a supported crop in the common resampled grid."""
+    mask = torch.as_tensor(data["mask"])[0].cpu().numpy()
+    support = torch.as_tensor(data["target_support"])[0].cpu().numpy() > 0.5
+    size = np.minimum(shape, mask.shape)
+    if np.any(size != shape) or not np.any(mask):
+        return data
+    limit = np.array(mask.shape) - size
+    center = limit // 2
+    points = np.argwhere(mask > 0)
+    candidates = [center, np.clip((points.min(0) + points.max(0) - size) // 2, 0, limit)]
+    for organ in np.unique(mask[mask > 0]):
+        locations = np.argwhere(mask == organ)
+        sample = locations[np.linspace(0, len(locations) - 1, min(48, len(locations)), dtype=int)]
+        candidates.extend(np.clip(sample - size // 2, 0, limit))
+    best_start = None
+    best_score = (0, 0, 0)
+    for start in dict.fromkeys(map(tuple, candidates)):
+        region = tuple(slice(lo, lo + width) for lo, width in zip(start, size))
+        if not support[region].all():
+            continue
+        patch = mask[region]
+        count = int(np.count_nonzero(patch))
+        if not count:
+            continue
+        score = (len(np.unique(patch[patch > 0])), count, -int(np.sum((start - center) ** 2)))
+        if score > best_score:
+            best_score, best_start = score, start
+    if best_start is None:
+        raise ValueError("No sampled foreground crop has full observed target support")
+    return SpatialCropd(
+        keys=("ncct", "target", "mask", "target_support"),
+        roi_start=best_start, roi_end=tuple(np.array(best_start) + size),
+        allow_missing_keys=True,
+    )(data)
 
 
 class MultiphasePairedDataset(Dataset):
@@ -65,6 +104,7 @@ class MultiphasePairedDataset(Dataset):
         spacing_mm: float = 1.5,
         totalseg_task: Optional[str] = "gi",
         min_patch_overlap: float = 1.0,
+        crop_mode: str = "center",
     ):
         """
         Args:
@@ -74,6 +114,7 @@ class MultiphasePairedDataset(Dataset):
             target_shape (tuple): Spatial dimensions for Padding/Cropping.
             spacing_mm (float): Isotropic voxel spacing in mm.
             totalseg_task (str, optional): 'gi', 'total', 'total_v1', or None.
+            crop_mode (str): Center crop or supported foreground crop.
             min_patch_overlap (float): Minimum physical target support fraction required in cropped patch (1.0 = full support).
         """
         super().__init__()
@@ -83,7 +124,10 @@ class MultiphasePairedDataset(Dataset):
         self.target_shape = target_shape
         self.spacing_mm = spacing_mm
         self.totalseg_task = totalseg_task
+        self.crop_mode = crop_mode
         self.min_patch_overlap = min_patch_overlap
+        if crop_mode not in {"center", "foreground"}:
+            raise ValueError(f"Unknown crop_mode {crop_mode!r}")
         
         csv_p = Path(registration_csv)
         csv_path = csv_p if csv_p.is_absolute() else (self.base_dir / csv_p).resolve()
@@ -130,6 +174,7 @@ class MultiphasePairedDataset(Dataset):
                 mode=("bilinear", "bilinear", "nearest", "nearest"),
                 allow_missing_keys=True
             ),
+            *([partial(foreground_crop, shape=target_shape)] if crop_mode == "foreground" else []),
             ResizeWithPadOrCropd(
                 keys=["ncct", "target"],
                 spatial_size=target_shape,
@@ -354,6 +399,9 @@ class MultiphasePairedDataset(Dataset):
             target_tensor = torch.as_tensor(transformed["target"])
             mask_tensor = torch.as_tensor(transformed["mask"]).round().to(torch.long)
             target_supp_tensor = torch.as_tensor(transformed["target_support"])
+
+            if self.crop_mode == "foreground" and not torch.any(mask_tensor):
+                raise ValueError("Foreground conditioning is empty after resampling and crop")
 
             # Verify target support in the actual cropped patch
             patch_total = target_supp_tensor.numel()
