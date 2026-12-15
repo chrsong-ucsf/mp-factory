@@ -1,0 +1,663 @@
+{
+  "branch_status_ignored": true,
+  "config_digest_matches": true,
+  "eligible_identity_rows": 0,
+  "eligible_with_missing_identity_inputs": 0,
+  "historical_rule_test_aliases_in_stage2_train": {
+    "count": 7,
+    "percent": 100.0,
+    "total": 7
+  },
+  "identity_coverage": {
+    "canonical": {
+      "count": 0,
+      "percent": 0.0,
+      "total": 268
+    },
+    "reviewed_registration": {
+      "count": 0,
+      "percent": 0.0,
+      "total": 138
+    },
+    "session_acquisition": {
+      "count": 0,
+      "percent": 0.0,
+      "total": 268
+    },
+    "two_content_hashes": {
+      "count": 268,
+      "percent": 100.0,
+      "total": 268
+    },
+    "two_raw_hashes": {
+      "count": 268,
+      "percent": 100.0,
+      "total": 268
+    }
+  },
+  "ledger_transitions_full_identity_key": {
+    "discovery_to_archive": {
+      "common": 217,
+      "missing": 51,
+      "unexpected": 1328
+    },
+    "discovery_to_legacy": {
+      "common": 138,
+      "missing": 130,
+      "unexpected": 0
+    },
+    "discovery_to_merged": {
+      "common": 138,
+      "missing": 130,
+      "unexpected": 0
+    },
+    "discovery_to_smoke": {
+      "common": 128,
+      "missing": 140,
+      "unexpected": 0
+    },
+    "discovery_to_workers": {
+      "common": 206,
+      "missing": 62,
+      "unexpected": 0
+    },
+    "legacy_to_archive": {
+      "common": 112,
+      "missing": 26,
+      "unexpected": 1433
+    },
+    "merged_to_archive": {
+      "common": 112,
+      "missing": 26,
+      "unexpected": 1433
+    },
+    "merged_to_legacy": {
+      "common": 138,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "merged_to_smoke": {
+      "common": 128,
+      "missing": 10,
+      "unexpected": 0
+    },
+    "smoke_to_archive": {
+      "common": 102,
+      "missing": 26,
+      "unexpected": 1443
+    },
+    "smoke_to_legacy": {
+      "common": 128,
+      "missing": 0,
+      "unexpected": 10
+    },
+    "workers_to_archive": {
+      "common": 165,
+      "missing": 41,
+      "unexpected": 1380
+    },
+    "workers_to_legacy": {
+      "common": 138,
+      "missing": 68,
+      "unexpected": 0
+    },
+    "workers_to_merged": {
+      "common": 138,
+      "missing": 68,
+      "unexpected": 0
+    },
+    "workers_to_smoke": {
+      "common": 128,
+      "missing": 78,
+      "unexpected": 0
+    }
+  },
+  "mask_hash_states": {
+    "match": 128
+  },
+  "mask_provenance": {
+    "count": 0,
+    "percent": 0.0,
+    "total": 128
+  },
+  "metadata_digests_changed": 0,
+  "missing_optional_evidence": {
+    "asset_splits": {
+      "state": "usable_records_present"
+    },
+    "canonical_mapping": {
+      "state": "unconfigured"
+    },
+    "evaluation_evidence": {
+      "state": "usable_records_present"
+    },
+    "historical_splits": {
+      "state": "unconfigured"
+    },
+    "image_hashes": {
+      "state": "unconfigured"
+    },
+    "legacy_splits": {
+      "state": "usable_records_present"
+    },
+    "reference_cohort": {
+      "state": "usable_records_present"
+    },
+    "registration_evidence": {
+      "state": "unconfigured"
+    },
+    "session_evidence": {
+      "state": "unconfigured"
+    }
+  },
+  "model_exposure": {
+    "autoencoder_ablation": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "autoencoder_historical": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "diffusion_historical": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "diffusion_v2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "ensemble_phase1": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": false,
+      "checkpoint_hashed": false,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "ensemble_phase2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": false,
+      "checkpoint_hashed": false,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase1_fold_0": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase1_fold_1": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase1_fold_2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase1_fold_3": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase2_fold_0": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase2_fold_1": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase2_fold_2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "mednext_phase2_fold_3": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "pretrained_initializers": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": false,
+      "checkpoint_hashed": false,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "residual_frozen_segmenter": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": false,
+      "checkpoint_hashed": false,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "residual_historical": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "residual_smoke": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase1_fold_0": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase1_fold_1": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase1_fold_2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase1_fold_3": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "configured_missing",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase2_fold_0": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase2_fold_1": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase2_fold_2": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "swin_phase2_fold_3": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": true,
+      "checkpoint_hashed": true,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "checkpoint_bound",
+      "states": {
+        "unknown": 1
+      }
+    },
+    "totalsegmentator_teacher": {
+      "canonical_patients_covered": 0,
+      "checkpoint_exists": false,
+      "checkpoint_hashed": false,
+      "parent_teacher_ancestry": "unknown",
+      "roster_state": "unconfigured",
+      "states": {
+        "unknown": 1
+      }
+    }
+  },
+  "pair_only_report_discrepancies": {},
+  "populations": {
+    "archive": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "recorded": 1545
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 96,
+          "rows": 161,
+          "scan_aliases": 257
+        },
+        "P2_arterial_late": {
+          "patient_aliases": 90,
+          "rows": 156,
+          "scan_aliases": 246
+        },
+        "P3_venous": {
+          "patient_aliases": 379,
+          "rows": 1228,
+          "scan_aliases": 1607
+        }
+      },
+      "rows": 1545,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 1545,
+      "wrong_record_ordinals": false
+    },
+    "discovery": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "missing_from_merged": 130,
+        "recorded": 138
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 25,
+          "rows": 36,
+          "scan_aliases": 63
+        },
+        "P3_venous": {
+          "patient_aliases": 94,
+          "rows": 232,
+          "scan_aliases": 347
+        }
+      },
+      "rows": 268,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 268,
+      "wrong_record_ordinals": false
+    },
+    "legacy": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "excluded": 3,
+        "recorded": 135
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 12,
+          "rows": 16,
+          "scan_aliases": 29
+        },
+        "P3_venous": {
+          "patient_aliases": 69,
+          "rows": 122,
+          "scan_aliases": 199
+        }
+      },
+      "rows": 138,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 138,
+      "wrong_record_ordinals": false
+    },
+    "merged": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "recorded": 138
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 12,
+          "rows": 16,
+          "scan_aliases": 29
+        },
+        "P3_venous": {
+          "patient_aliases": 69,
+          "rows": 122,
+          "scan_aliases": 199
+        }
+      },
+      "rows": 138,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 138,
+      "wrong_record_ordinals": false
+    },
+    "smoke": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "recorded": 128
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 11,
+          "rows": 15,
+          "scan_aliases": 27
+        },
+        "P3_venous": {
+          "patient_aliases": 64,
+          "rows": 113,
+          "scan_aliases": 185
+        }
+      },
+      "rows": 128,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 128,
+      "wrong_record_ordinals": false
+    },
+    "workers": {
+      "blank_dispositions": 0,
+      "dispositions": {
+        "failed": 2,
+        "recorded": 204
+      },
+      "duplicates": 0,
+      "missing_in_ledger": 0,
+      "phases": {
+        "P1_arterial_early": {
+          "patient_aliases": 20,
+          "rows": 27,
+          "scan_aliases": 48
+        },
+        "P3_venous": {
+          "patient_aliases": 79,
+          "rows": 179,
+          "scan_aliases": 273
+        }
+      },
+      "rows": 206,
+      "unexpected_in_ledger": 0,
+      "unique_pair_scan_keys": 206,
+      "wrong_record_ordinals": false
+    }
+  },
+  "schema_version": 1,
+  "source_transitions_full_identity_key": {
+    "discovery_to_archive": {
+      "common": 217,
+      "missing": 51,
+      "unexpected": 1328
+    },
+    "discovery_to_legacy": {
+      "common": 138,
+      "missing": 130,
+      "unexpected": 0
+    },
+    "discovery_to_merged": {
+      "common": 138,
+      "missing": 130,
+      "unexpected": 0
+    },
+    "discovery_to_smoke": {
+      "common": 128,
+      "missing": 140,
+      "unexpected": 0
+    },
+    "discovery_to_workers": {
+      "common": 206,
+      "missing": 62,
+      "unexpected": 0
+    },
+    "legacy_to_archive": {
+      "common": 112,
+      "missing": 26,
+      "unexpected": 1433
+    },
+    "merged_to_archive": {
+      "common": 112,
+      "missing": 26,
+      "unexpected": 1433
+    },
+    "merged_to_legacy": {
+      "common": 138,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "merged_to_smoke": {
+      "common": 128,
+      "missing": 10,
+      "unexpected": 0
+    },
+    "smoke_to_archive": {
+      "common": 102,
+      "missing": 26,
+      "unexpected": 1443
+    },
+    "smoke_to_legacy": {
+      "common": 128,
+      "missing": 0,
+      "unexpected": 10
+    },
+    "workers_to_archive": {
+      "common": 165,
+      "missing": 41,
+      "unexpected": 1380
+    },
+    "workers_to_legacy": {
+      "common": 138,
+      "missing": 68,
+      "unexpected": 0
+    },
+    "workers_to_merged": {
+      "common": 138,
+      "missing": 68,
+      "unexpected": 0
+    },
+    "workers_to_smoke": {
+      "common": 128,
+      "missing": 78,
+      "unexpected": 0
+    }
+  },
+  "transitions_match": true,
+  "unexpected_ledger_populations": 0,
+  "unsupported_verified_absence_rows": 0,
+  "verification_job": "3675835",
+  "verifier_sha256": "14d2874b91972eab484e258fba37f00ddf75fdd073d53b1dd7c292019f9697be"
+}
