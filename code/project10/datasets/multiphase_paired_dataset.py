@@ -75,7 +75,16 @@ def foreground_crop(data, *, shape):
         if score > best_score:
             best_score, best_start = score, start
     if best_start is None:
-        raise ValueError("No sampled foreground crop has full observed target support")
+        from scipy.ndimage import maximum_filter, minimum_filter
+
+        supported = minimum_filter(support, size=tuple(shape), mode="constant", cval=0)
+        contains_foreground = maximum_filter(mask > 0, size=tuple(shape), mode="constant", cval=0)
+        centers = np.argwhere(supported & contains_foreground)
+        if not centers.size:
+            raise ValueError("No foreground crop has full observed target support")
+        starts = centers - size // 2
+        distances = np.sum((starts - center) ** 2, axis=1)
+        best_start = tuple(starts[np.argmin(distances)])
     return SpatialCropd(
         keys=("ncct", "target", "mask", "target_support"),
         roi_start=best_start, roi_end=tuple(np.array(best_start) + size),
