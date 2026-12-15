@@ -27,6 +27,32 @@ def sha(path):
     return h.hexdigest()
 
 
+def walk_source(root):
+    """Yield files without following links, recording every coverage gap."""
+    gaps = []
+    def onerror(error):
+        gaps.append({'kind': 'traversal_error', 'path': error.filename,
+                     'error': type(error).__name__, 'errno': error.errno})
+
+    def walk():
+        for directory, dirs, files in os.walk(root, followlinks=False, onerror=onerror):
+            parent = Path(directory)
+            for name in list(dirs):
+                path = parent / name
+                if path.is_symlink():
+                    gaps.append({'kind': 'skipped_directory_symlink', 'path': str(path),
+                                 'target': str(path.resolve())})
+                    dirs.remove(name)
+            for name in files:
+                path = parent / name
+                if path.is_symlink():
+                    gaps.append({'kind': 'skipped_file_symlink', 'path': str(path),
+                                 'target': str(path.resolve())})
+                    continue
+                yield path
+    return walk(), gaps
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', type=Path, required=True)
@@ -46,19 +72,17 @@ def main():
     source_status = []
     for root in SOURCES:
         exists = root.is_dir()
-        source_status.append({'root': str(root), 'available': exists})
+        status = {'root': str(root), 'available': exists, 'coverage_gaps': []}
+        source_status.append(status)
         if not exists:
             continue
-        # Do not follow directory symlinks outside the explicitly approved mounts.
-        for directory, _, files in os.walk(root, followlinks=False):
-            parent = Path(directory)
-            for name in files:
-                for sid in mapping:
-                    if ((parent.name == sid and name in ('ct.nii.gz', 'img.nii.gz')) or
-                        name in (f'{sid}.nii.gz', f'{sid}_ct.nii.gz')):
-                        candidate = parent / name
-                        if candidate.resolve().is_relative_to(root.resolve()):
-                            candidates[sid].append(candidate)
+        paths, gaps = walk_source(root)
+        for candidate in paths:
+            for sid in mapping:
+                if ((candidate.parent.name == sid and candidate.name in ('ct.nii.gz', 'img.nii.gz')) or
+                    candidate.name in (f'{sid}.nii.gz', f'{sid}_ct.nii.gz')):
+                    candidates[sid].append(candidate)
+        status['coverage_gaps'] = gaps
     import nibabel as nib
     import nrrd
     rows = []
@@ -90,7 +114,9 @@ def main():
                'scans_with_candidates': sum(bool(r['candidates']) for r in rows),
                'scans_without_candidates': sum(not r['candidates'] for r in rows),
                'annotation_missing': sum(not r['annotation_exists'] for r in rows),
-               'identity_and_anatomical_review': 'pending', 'sources_unavailable': sum(not r['available'] for r in source_status)}
+               'identity_and_anatomical_review': 'pending', 'sources_unavailable': sum(not r['available'] for r in source_status),
+               'coverage_gaps': sum(len(r['coverage_gaps']) for r in source_status),
+               'search_complete': all(r['available'] and not r['coverage_gaps'] for r in source_status)}
     (out / 'restricted_inventory.json').write_text(json.dumps({'sources': source_status, 'rows': rows}, indent=2))
     (out / 'aggregate.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
