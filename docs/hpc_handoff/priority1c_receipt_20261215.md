@@ -283,3 +283,96 @@ The smoke crop aggregate digest is
 ```text
 Read AGENTS.md, docs/hpc_handoff/README.md, docs/hpc_handoff/01_data.md, and the latest appended Priority 1C receipt at docs/hpc_handoff/priority1c_receipt_20261215.md. Recheck the live Slurm queue and verify the authenticated patient/session crosswalk, checkpoint and parent/teacher rosters, historical mask producer bindings, prospective reviewer criteria and anatomical decisions, and reference dispositions against the restricted CHPC evidence. Execute Priority 1D only for branches with satisfied prerequisites. Reconcile one final disposition per input, verify all referenced hashes afresh through Slurm, and publish restricted branch manifests with immutable splits and aggregate READY, DEVELOPMENT_ONLY, or BLOCKED receipts. Report current counts against 138 to 128 pairs and historical splits of 92/19/17 pairs from 47/10/7 patients. Require portal validation and evaluation coverage for residual synthesis and omit a diffusion comparison wherever checkpoint independence is unverified. Retain direct and propagated references separately and invalidate descendants if upstream hashes change. If any gate remains unresolved, record the affected branch as BLOCKED and leave its cohort unfrozen. Stop at the 1D evidence receipt. Use approved CHPC storage and Slurm CPU verification only. Do not use SSH, submit training or synthesis, or disclose raw identifiers.
 ```
+
+## Targeted 1C closure and 1D entry recheck
+
+The protected output directory for this pass is
+`results/provenance_ledger/priority1c_closure_20261215/`. The corpus,
+reference, and registration producers were read-only. The foreground crop
+was added as an opt-in dataset mode in `a023d7f`, with an exhaustive fallback in `fa6ac74`. Center remains the default
+for existing callers. The new mode operates on the common resampled grid,
+scores candidate 128³ windows first by retained GI classes and then by
+foreground volume, and requires full observed target support. The mode first scores a deterministic set of windows. If none retains foreground with full
+support, it checks every valid window center and selects the supported
+foreground window nearest the original center. Its shared spatial crop
+moves all input channels together. Slurm jobs 3683928 and 3684264 passed the supporting
+regression test.
+
+The identity diagnostic inspects the original NIfTI header fields
+`descrip`, `aux_file`, `db_name`, `intent_name`, `pixdim` and affine, joins
+the discovery records to both local CancerVerse metadata exports, and
+inventories colocated sidecars. Candidate study cluster edges include equal
+exported patient aliases, identical CT SHA-256 hashes, and high-similarity
+fingerprints. The fingerprint rule compares same-shape canonical grids with
+spacing within 0.02 mm and affine elements within 1 mm. It compares 1,728
+interior samples clipped to −1000 to 1000 HU, requiring standard deviations
+above 40 HU, mean absolute difference at most 20 HU and correlation at least
+0.995. Scanner agreement is recorded. Connected components are transitive.
+These thresholds describe a duplicate screen. It can miss repeat scans
+after acquisition geometry, contrast or anatomy changes and cannot
+authenticate institutional identity.
+
+Engineering anatomical screen criteria were set before inspecting this
+pass's outcomes. Require the prior technical PASS, a finite Jacobian range
+within [0.10, 2.00], and at least two of four GI classes with nonzero
+foreground in both phases, registered Dice ≥0.30 and a six-connected
+component-count ratio ≤5:1. These rules flag cases for development and
+review. Qualified clinical thresholds and landmark sign-off are pending.
+Protected registration montage rows show fixed CT, registered CT and their
+blend, with the mapped source GI overlay where available. The JHU montage
+shows the corrected segments superimposed on the recovered direct CT.
+
+The exact acquisition and landmark correspondence for the recovered
+reference remains pending. Its slice reversal is the index transform
+`(i,j,k) -> (i,j,670-k)`, with identical in-plane spacing and slice step
+after reversal. The overlay does not arbitrate clinical contours. The
+fourth configured root remains absent on the worker. Local path evidence
+cannot establish whether storage was retired or may be mounted later.
+
+| Closure check | Result |
+|---|---|
+| Identity | 301/301 aliases matched the second export, with 301 consistent patient aliases. The inspected distribution contains date and accession fields. The header and colocated file inventory did not supply authenticated IDs or a session timestamp. |
+| Duplicate and study clustering | 45,150 comparisons, 89 geometry matches, 24 also sharing scanner metadata, and 19 identical CT hash edges. No fingerprint or exact CT edge linked different exported aliases. There are 80 clusters, 59 spanning multiple reported exam dates, and zero conflicting cluster splits. |
+| Anatomical screen | 87/204 passed all three criteria. Counts by criterion were 148 technical, 202 determinant-range and 122 bilateral two-organ agreement. |
+| Foreground crop | 8/10 smoke exclusions recovered nonempty conditioning with full observed target support. Job 3684443 confirmed neither remaining case has a foreground 128³ window with full observed target support. |
+| Registration previews | 204 orthogonal blends, of which 192 have a mapped GI overlay. |
+| Direct reference | One `SINGLE_CASE_VERIFICATION_PENDING_REVIEW`, ten `BLOCKED_MISSING_CT`. All six declared segments are nonempty, with zero unknown nonzero labels. There was no close sibling match for the missing root. |
+
+The 80 cluster sizes, expressed as scan count → number of clusters, are
+2→34, 3→14, 4→9, 5→6, 6→8, 7→4, 8→2, 9→1, 11→1 and 13→1. The protected
+clustering artifact retains the exact pairwise edges, connected components
+and original split assignments.
+
+### Current Priority 1D disposition
+
+| Branch | Disposition |
+|---|---|
+| Priority 2 residual synthesis | **DEVELOPMENT_ONLY**. The protected immutable development manifest contains 87 pairs from 48 candidate identity clusters. It passed the cluster, source CT hash, target CT hash and registered CT hash cross-split checks and contains portal-venous pairs in every split. Authenticated external identity and qualified anatomical review remain pending. |
+| Historical Stage 2 diffusion comparison | **OMITTED / QUARANTINED**. All seven historical residual test aliases replay to Stage 2 training, and no checkpoint-bound roster establishes an independent comparison. |
+| Historical Phase 3 ensemble masks | **QUARANTINED**. Historical producer weights and probability geometry remain unverified. |
+| JHU external benchmark | **SINGLE_CASE_VERIFICATION_PENDING_REVIEW** for the recovered direct reference and **BLOCKED_MISSING_CT** for the ten remaining records. |
+| Lesion eligibility | **BLOCKED** pending verified training-only hosts and independent pilot review. |
+
+| Development split | Pairs | Candidate identity clusters | Portal-venous pairs |
+|---|---:|---:|---:|
+| Train | 61 | 37 | 52 |
+| Validation | 16 | 8 | 13 |
+| Test | 10 | 3 | 9 |
+
+These counts follow the existing hash split and the newly screened
+eligibility. The historical 92/19/17 pair and 47/10/7 patient counts refer
+to the earlier smoke cohort. The protected disposition ledger accounts for
+268 discovery inputs. It records 87 development pairs, 117 screen
+exclusions, two registration failures and 62 pairs without a registration
+record. The immutable development manifest uses `crop_mode=foreground`
+and has SHA-256
+`55b3a6f3eda23478e6015bb5eb0bc3dce3d7ef54ea028cae4adeca3029c501bb`.
+
+Slurm jobs 3683929, 3683930 and 3684179 produced the identity and
+registration results. The higher-memory retry recovered rows from the
+initial shards that exceeded their memory allocations. Jobs 3683931 and
+3684197 verified the direct reference, and job 3684151 produced the blends.
+Job 3684256 replayed unsuccessful crop attempts with the exhaustive
+fallback. Job 3684257 built the final aggregate and protected SHA-256
+index, and job 3684258 verified the index. This receipt is the stopping
+point at Priority 1D.
