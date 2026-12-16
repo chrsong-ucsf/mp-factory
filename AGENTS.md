@@ -207,7 +207,7 @@ sbatch code/slurm_scripts/run_jhu_radiologist_eval_gpu.sbatch
 - **SLURM ↔ script coupling:** Check the referenced scripts, arguments, inputs, outputs, and dependencies before submitting a job. Several historical scripts may use outdated paths or assumptions.
 - **Organ label map is fixed** (`0..4` above); keep it consistent across training, prediction, and evaluation.
 - **SLURM Execution for All Workloads (GPU & CPU):**
-  - **All jobs and heavy operations must run through Slurm, including CPU jobs and verification suites.** Running heavy audits, test suites, or verifications directly on the login node is prohibited and slow. Dedicated runners `code/slurm_scripts/run_pytest.sbatch` and `code/slurm_scripts/run_verify_production_results.sbatch` are provided.
+  - **Run every workload that can be executed as a Slurm CPU or GPU job through Slurm.** This includes short scripts, data inspection and processing, audits, profiling, tests, and verification as well as training and inference. Select CPU or GPU resources appropriate to the task. Use the login node only for operations needed to inspect, prepare, submit, or manage jobs and for interactive repository editing and Git operations. Dedicated runners `code/slurm_scripts/run_pytest.sbatch` and `code/slurm_scripts/run_verify_production_results.sbatch` are provided.
   - **CPU Cluster Partition Allocation:** Use `#SBATCH --partition=community,community_short,cpu` with `#SBATCH --qos=hpc_core` (or `#SBATCH --qos=cmnt` when community-exclusive) so CPU tasks dispatch immediately across idle cluster compute nodes (`ccpu1-*`, `gcpu2-*`).
   - **GPU Cluster Hardware & Partition Allocation (CRITICAL):**
     - **Do NOT restrict GPU jobs to `ggpu1`!** The cluster has multiple GPU hardware tiers available:
