@@ -10,13 +10,15 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from code.project10.eval_residual_metrics import (
+from code.project10.evaluation.eval_residual_metrics import (
+    PAIRED_HU_SCALE,
     HU_MAX,
     HU_MIN,
     aggregate_metrics,
+    build_foreground_dataset,
     compute_pair_metrics,
 )
-from code.project10.residual_baseline_guard import (
+from code.project10.datasets.residual_baseline_guard import (
     assert_not_quarantined,
     load_and_verify_manifest,
     stamp_dev_artifact,
@@ -117,8 +119,15 @@ def residual_loss(
     return (abs_err * weights).sum() / weights.sum().clamp_min(1.0)
 
 
+def phase_indices(phase_ids: torch.Tensor, num_phases: int) -> torch.Tensor:
+    """Translate the paired loader's contrast IDs (1–4) to model indices."""
+    if torch.any((phase_ids < 1) | (phase_ids > min(num_phases, 4))):
+        raise ValueError("Unexpected contrast phase in the frozen residual split")
+    return phase_ids - 1
+
+
 def train(args: argparse.Namespace) -> None:
-    assert_not_quarantined(args.manifest, args.out_dir)
+    assert_not_quarantined(args.manifest, args.out_dir, args.summary_json)
     seed_everything(args.seed)
 
     train_rows, manifest_sha = load_and_verify_manifest(
@@ -136,103 +145,96 @@ def train(args: argparse.Namespace) -> None:
         cluster_col=args.cluster_col,
     )
 
-    # TODO(codex): Build train_ds (61) and val_ds (16) from
-    # code/project10/datasets/multiphase_paired_dataset.py with foreground-preserving
-    # 128^3 crop enabled. Each batch dict should provide:
-    #   "ncct_hu": FloatTensor [B, 1, D, H, W]
-    #   "target_hu": FloatTensor [B, 1, D, H, W]
-    #   "phase_idx": LongTensor [B]
-    #   "gi_mask": LongTensor [B, 1, D, H, W] (optional)
-    #   "support_mask": BoolTensor [B, 1, D, H, W] (optional)
-    raise NotImplementedError("Wire MultiPhasePairedDataset train_ds / val_ds here.")
+    train_ds = build_foreground_dataset(train_rows)
+    val_ds = build_foreground_dataset(val_rows)
 
-    # Uncomment once train_ds & val_ds are wired:
-    # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    # train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
-    # val_loader = DataLoader(val_ds, batch_size=1, shuffle=False, num_workers=args.num_workers, pin_memory=True)
-    #
-    # model = ResidualUNet3D(in_channels=1, num_phases=args.num_phases, base_channels=args.base_channels).to(device)
-    # opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    # sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.epochs, 1))
-    # scaler = torch.cuda.amp.GradScaler(enabled=(device.type == "cuda"))
-    #
-    # out_dir = Path(args.out_dir)
-    # out_dir.mkdir(parents=True, exist_ok=True)
-    # best_val_mae = float("inf")
-    # history = []
-    #
-    # for epoch in range(1, args.epochs + 1):
-    #     model.train()
-    #     train_losses = []
-    #     for batch in train_loader:
-    #         ncct = batch["ncct_hu"].to(device).clamp(HU_MIN, HU_MAX) / HU_SCALE
-    #         tgt = batch["target_hu"].to(device).clamp(HU_MIN, HU_MAX) / HU_SCALE
-    #         phase = batch["phase_idx"].to(device)
-    #         gi = batch.get("gi_mask")
-    #         gi = gi.to(device) if gi is not None else None
-    #         sup = batch.get("support_mask")
-    #         sup = sup.to(device) if sup is not None else None
-    #
-    #         opt.zero_grad(set_to_none=True)
-    #         with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
-    #             pred_delta = model(ncct, phase)
-    #             loss = residual_loss(pred_delta, tgt - ncct, gi_mask=gi, support_mask=sup, gi_weight=args.gi_weight)
-    #         scaler.scale(loss).backward()
-    #         scaler.unscale_(opt)
-    #         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-    #         scaler.step(opt)
-    #         scaler.update()
-    #         train_losses.append(float(loss.item()))
-    #     sched.step()
-    #
-    #     # Validation
-    #     model.eval()
-    #     val_metrics = []
-    #     with torch.no_grad():
-    #         for batch in val_loader:
-    #             ncct_hu = batch["ncct_hu"].to(device).clamp(HU_MIN, HU_MAX)
-    #             tgt_hu = batch["target_hu"].to(device).clamp(HU_MIN, HU_MAX)
-    #             phase = batch["phase_idx"].to(device)
-    #             pred_delta_hu = model(ncct_hu / HU_SCALE, phase) * HU_SCALE
-    #             pred_hu = (ncct_hu + pred_delta_hu).clamp(HU_MIN, HU_MAX)
-    #             val_metrics.append(
-    #                 compute_pair_metrics(
-    #                     pred_hu=pred_hu[0, 0].cpu().numpy(),
-    #                     target_hu=tgt_hu[0, 0].cpu().numpy(),
-    #                     ncct_hu=ncct_hu[0, 0].cpu().numpy(),
-    #                     gi_mask=batch["gi_mask"][0, 0].numpy() if "gi_mask" in batch else None,
-    #                     support_mask=batch["support_mask"][0, 0].numpy() if "support_mask" in batch else None,
-    #                 )
-    #             )
-    #     agg = aggregate_metrics(val_metrics)
-    #     val_mae = agg["global_mae_hu"]["mean"]
-    #     history.append({"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_global_mae_hu": val_mae})
-    #
-    #     if val_mae < best_val_mae:
-    #         best_val_mae = val_mae
-    #         torch.save(
-    #             {
-    #                 "cohort_status": "DEVELOPMENT_ONLY",
-    #                 "manifest_sha256": manifest_sha,
-    #                 "epoch": epoch,
-    #                 "model_state_dict": model.state_dict(),
-    #                 "val_metrics": agg,
-    #             },
-    #             out_dir / "best_residual_unet3d.pt",
-    #         )
-    #
-    # summary = stamp_dev_artifact(
-    #     {
-    #         "experiment": "priority2_residual_unet3d",
-    #         "n_train": len(train_rows),
-    #         "n_val": len(val_rows),
-    #         "epochs": args.epochs,
-    #         "best_val_global_mae_hu": best_val_mae,
-    #         "history": history,
-    #     },
-    #     manifest_sha256=manifest_sha,
-    # )
-    # write_json(Path(args.summary_json), summary)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
+    val_loader = DataLoader(val_ds, batch_size=1, shuffle=False, num_workers=args.num_workers, pin_memory=True)
+
+    model = ResidualUNet3D(in_channels=1, num_phases=args.num_phases, base_channels=args.base_channels).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(args.epochs, 1))
+    scaler = torch.cuda.amp.GradScaler(enabled=(device.type == "cuda"))
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    best_val_mae = float("inf")
+    history = []
+
+    for epoch in range(1, args.epochs + 1):
+        model.train()
+        train_losses = []
+        for batch in train_loader:
+            ncct = (batch["ncct"].to(device) * PAIRED_HU_SCALE).clamp(HU_MIN, HU_MAX) / HU_SCALE
+            tgt = (batch["target"].to(device) * PAIRED_HU_SCALE).clamp(HU_MIN, HU_MAX) / HU_SCALE
+            phase = phase_indices(batch["phase_id"], args.num_phases).to(device)
+            gi = batch.get("mask")
+            gi = gi.to(device) if gi is not None else None
+            sup = batch.get("target_support")
+            sup = sup.to(device) if sup is not None else None
+
+            opt.zero_grad(set_to_none=True)
+            with torch.cuda.amp.autocast(enabled=(device.type == "cuda")):
+                pred_delta = model(ncct, phase)
+                loss = residual_loss(pred_delta, tgt - ncct, gi_mask=gi, support_mask=sup, gi_weight=args.gi_weight)
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(opt)
+            scaler.update()
+            train_losses.append(float(loss.item()))
+        sched.step()
+
+        # Validation
+        model.eval()
+        val_metrics = []
+        with torch.no_grad():
+            for batch in val_loader:
+                ncct_hu = (batch["ncct"].to(device) * PAIRED_HU_SCALE).clamp(HU_MIN, HU_MAX)
+                tgt_hu = (batch["target"].to(device) * PAIRED_HU_SCALE).clamp(HU_MIN, HU_MAX)
+                phase = phase_indices(batch["phase_id"], args.num_phases).to(device)
+                pred_delta_hu = model(ncct_hu / HU_SCALE, phase) * HU_SCALE
+                pred_hu = (ncct_hu + pred_delta_hu).clamp(HU_MIN, HU_MAX)
+                val_metrics.append(
+                    compute_pair_metrics(
+                        pred_hu=pred_hu[0, 0].cpu().numpy(),
+                        target_hu=tgt_hu[0, 0].cpu().numpy(),
+                        ncct_hu=ncct_hu[0, 0].cpu().numpy(),
+                        gi_mask=batch["mask"][0, 0].numpy(),
+                        support_mask=batch["target_support"][0, 0].numpy(),
+                    )
+                )
+        agg = aggregate_metrics(val_metrics)
+        val_mae = agg["global_mae_hu"]["mean"]
+        history.append({"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_global_mae_hu": val_mae})
+
+        if val_mae < best_val_mae:
+            best_val_mae = val_mae
+            torch.save(
+                {
+                    "cohort_status": "DEVELOPMENT_ONLY",
+                    "manifest_sha256": manifest_sha,
+                    "epoch": epoch,
+                    "model_state_dict": model.state_dict(),
+                    "val_metrics": agg,
+                },
+                out_dir / "best_residual_unet3d.pt",
+            )
+
+    summary = stamp_dev_artifact(
+        {
+            "experiment": "priority2_residual_unet3d",
+            "n_train": len(train_rows),
+            "n_val": len(val_rows),
+            "epochs": args.epochs,
+            "crop_mode": "foreground",
+            "best_val_global_mae_hu": best_val_mae,
+            "history": history,
+        },
+        manifest_sha256=manifest_sha,
+    )
+    write_json(Path(args.summary_json), summary)
 
 
 def parse_args() -> argparse.Namespace:

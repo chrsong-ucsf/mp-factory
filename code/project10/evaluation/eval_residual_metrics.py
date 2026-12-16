@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import csv
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from skimage.metrics import structural_similarity as ssim
 
-from code.project10.residual_baseline_guard import (
+from code.project10.datasets.residual_baseline_guard import (
+    assert_not_quarantined,
     GI_LABELS,
     load_and_verify_manifest,
     stamp_dev_artifact,
@@ -92,6 +95,47 @@ def aggregate_metrics(per_pair: list[dict[str, float]]) -> dict[str, dict[str, f
     return agg
 
 
+def build_foreground_dataset(cases: list[dict[str, Any]]):
+    """Project the selected frozen cases into the paired dataset's CSV interface."""
+    from code.project10.datasets.multiphase_paired_dataset import MultiphasePairedDataset
+    from code.project10.training.build_audited_manifest import input_paths
+
+    mask_dirs = {Path(case["paths"]["mask"]).resolve().parent for case in cases}
+    if len(mask_dirs) != 1:
+        raise ValueError("Expected one frozen TotalSegmentator mask directory")
+    mask_dir = mask_dirs.pop()
+    registration_rows = []
+    for case in cases:
+        row = case["row"]
+        expected_paths = {name: str(Path(path).resolve()) for name, path in case["paths"].items()}
+        assert_not_quarantined(*expected_paths.values())
+        if input_paths(row, mask_dir) != expected_paths:
+            raise ValueError("Paired dataset path resolution differs from the frozen manifest")
+        registration_rows.append(row)
+
+    with TemporaryDirectory(prefix="p2-paired-") as tmp:
+        manifest = Path(tmp) / "pairs.csv"
+        with manifest.open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(registration_rows[0]))
+            writer.writeheader()
+            writer.writerows(registration_rows)
+        dataset = MultiphasePairedDataset(
+            registration_csv=str(manifest),
+            base_dir=str(Path.cwd()),
+            mask_dir=str(mask_dir),
+            target_shape=(128, 128, 128),
+            totalseg_task="total",
+            crop_mode="foreground",
+        )
+    if dataset.df["pair_id"].tolist() != [row["pair_id"] for row in registration_rows]:
+        raise ValueError("Paired dataset changed the frozen split membership")
+    return dataset
+
+
+# The paired loader maps [-1000, 2000] HU to [-0.5, 1] without an offset.
+PAIRED_HU_SCALE = 2000.0
+
+
 def run_identity_baseline(args: argparse.Namespace) -> None:
     rows, manifest_sha = load_and_verify_manifest(
         manifest_path=Path(args.manifest),
@@ -102,36 +146,29 @@ def run_identity_baseline(args: argparse.Namespace) -> None:
         cluster_col=args.cluster_col,
     )
 
-    # TODO(codex): Instantiate MultiPhasePairedDataset from
-    # code/project10/datasets/multiphase_paired_dataset.py using `rows`
-    # with foreground-preserving crop enabled (128^3) and return raw HU arrays:
-    # (ncct_hu, target_hu, gi_mask, support_mask).
-    raise NotImplementedError(
-        "Wire MultiPhasePairedDataset loader here to yield (ncct_hu, target_hu, gi_mask, support_mask)."
+    dataset = build_foreground_dataset(rows)
+    per_pair = []
+    for sample in dataset:
+        ncct_hu = sample["ncct"][0].numpy() * PAIRED_HU_SCALE
+        per_pair.append(compute_pair_metrics(
+            pred_hu=ncct_hu,
+            target_hu=sample["target"][0].numpy() * PAIRED_HU_SCALE,
+            ncct_hu=ncct_hu,
+            gi_mask=sample["mask"][0].numpy(),
+            support_mask=sample["target_support"][0].numpy(),
+        ))
+    summary = stamp_dev_artifact(
+        {
+            "experiment": "priority2_identity_baseline_delta0",
+            "split": args.split,
+            "crop_mode": "foreground",
+            "n_pairs": len(per_pair),
+            "aggregate_metrics": aggregate_metrics(per_pair),
+        },
+        manifest_sha256=manifest_sha,
     )
-
-    # After wiring `dataset`, uncomment below:
-    # per_pair: list[dict[str, float]] = []
-    # for sample in dataset:
-    #     m = compute_pair_metrics(
-    #         pred_hu=sample["ncct_hu"],  # Delta HU = 0 identity baseline
-    #         target_hu=sample["target_hu"],
-    #         ncct_hu=sample["ncct_hu"],
-    #         gi_mask=sample.get("gi_mask"),
-    #         support_mask=sample.get("support_mask"),
-    #     )
-    #     per_pair.append(m)
-    #
-    # summary = stamp_dev_artifact(
-    #     {
-    #         "experiment": "priority2_identity_baseline_delta0",
-    #         "split": args.split,
-    #         "n_pairs": len(per_pair),
-    #         "aggregate_metrics": aggregate_metrics(per_pair),
-    #     },
-    #     manifest_sha256=manifest_sha,
-    # )
-    # write_json(Path(args.out_json), summary)
+    assert_not_quarantined(args.out_json)
+    write_json(Path(args.out_json), summary)
 
 
 def parse_args() -> argparse.Namespace:

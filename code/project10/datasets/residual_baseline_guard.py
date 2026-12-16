@@ -48,13 +48,14 @@ def load_and_verify_manifest(
     allow_locked_test_eval: bool = False,
     split_col: str = "split",
     cluster_col: str = "cluster_id",
-) -> tuple[list[dict[str, str]], str]:
+) -> tuple[list[dict[str, Any]], str]:
     """Load frozen 1D manifest, verify hash, enforce split lock & cluster disjointness."""
     assert_not_quarantined(manifest_path)
     if not manifest_path.exists():
         raise FileNotFoundError(f"Frozen manifest not found: {manifest_path}")
 
-    actual_sha = sha256_file(manifest_path)
+    contents = manifest_path.read_bytes()
+    actual_sha = hashlib.sha256(contents).hexdigest()
     if expected_sha256 and actual_sha != expected_sha256.strip().lower():
         raise ValueError(
             f"Manifest SHA-256 mismatch: expected {expected_sha256}, got {actual_sha}"
@@ -66,14 +67,28 @@ def load_and_verify_manifest(
             "Pass --allow-locked-test-eval only for final frozen evaluation."
         )
 
-    with manifest_path.open("r", newline="") as f:
-        rows = list(csv.DictReader(f))
+    if manifest_path.suffix.lower() == ".json":
+        manifest = json.loads(contents)
+        if (manifest["status"] != "DEVELOPMENT_ONLY"
+                or manifest["crop_mode"] != "foreground"
+                or manifest.get("excluded_from_confirmatory_use") is not True):
+            raise ValueError("Expected the frozen foreground development manifest")
+        rows = manifest["cases"]
+        for row in rows:
+            if not row.get(cluster_col) or row.get("crop_mode") != "foreground":
+                raise ValueError("Frozen case is missing its cluster or foreground crop setting")
+    else:
+        rows = list(csv.DictReader(contents.decode().splitlines(keepends=True)))
+
+    def split_name(row: dict[str, Any]) -> str:
+        value = row[split_col].strip().lower()
+        return "val" if value == "validation" else value
 
     # Verify split counts and cluster disjointness across the full manifest
     counts: dict[str, int] = {}
     split_clusters: dict[str, set[str]] = {}
     for r in rows:
-        sp = r[split_col].strip().lower()
+        sp = split_name(r)
         counts[sp] = counts.get(sp, 0) + 1
         if cluster_col in r and r[cluster_col]:
             split_clusters.setdefault(sp, set()).add(r[cluster_col].strip())
@@ -95,7 +110,7 @@ def load_and_verify_manifest(
                     f"{len(overlap)} shared clusters"
                 )
 
-    selected = [r for r in rows if r[split_col].strip().lower() == split]
+    selected = [r for r in rows if split_name(r) == split]
     return selected, actual_sha
 
 

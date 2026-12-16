@@ -4,12 +4,12 @@ from pathlib import Path
 import pytest
 import torch
 
-from code.project10.residual_baseline_guard import (
+from code.project10.datasets.residual_baseline_guard import (
     assert_not_quarantined,
     load_and_verify_manifest,
     sha256_file,
 )
-from code.project10.train_residual_unet3d import ResidualUNet3D
+from code.project10.training.train_residual_unet3d import ResidualUNet3D
 
 
 def _write_fake_manifest(path: Path, leak_cluster: bool = False) -> str:
